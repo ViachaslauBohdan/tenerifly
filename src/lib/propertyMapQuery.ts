@@ -71,6 +71,83 @@ function undoubleAddress(value: string): string {
   return compact;
 }
 
+function toGoogleMapsUrl(query: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+function placeQuery(primary: string, extras: Array<string | null>): string {
+  const parts = [primary];
+  let blob = normalizePlaceKey(primary);
+  for (const extra of extras) {
+    if (!extra) continue;
+    const key = normalizePlaceKey(extra);
+    if (!key || blob.includes(key)) continue;
+    parts.push(extra);
+    blob = `${blob} ${key}`;
+  }
+  return withIsland(parts.join(", "));
+}
+
+function googleStreetQuery(location: PropertyMapLocation): string | null {
+  const city = cleanPlaceName(location.city);
+  const region = cleanPlaceName(location.region);
+  const raw = cleanPlaceName(location.address);
+  if (!raw || !isStreetAddress(raw, city)) return null;
+
+  let address = expandStreetPrefix(raw).replace(/\([^)]*\)/g, " ");
+  address = address
+    .replace(
+      /,?\s*(?:santa cruz de tenerife|canary islands|islas canarias|canarias|spain|españa|espana)\b/gi,
+      " "
+    )
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^[, ]+|[, ]+$/g, "");
+
+  const parts = address
+    .split(",")
+    .map((part) => part.trim())
+    .filter((part) => {
+      const withoutPostal = part.replace(/\b38\d{3}\b/g, " ").trim();
+      if (!withoutPostal) return Boolean(tenerifePostal(part));
+      return !VAGUE_PLACES.has(normalizePlaceKey(withoutPostal));
+    });
+  if (!parts.length) return null;
+
+  let query = parts.join(", ");
+  const locality = city ?? region;
+  if (
+    parts.length === 1 &&
+    locality &&
+    !normalizePlaceKey(query).includes(normalizePlaceKey(locality))
+  ) {
+    query = `${query}, ${locality}`;
+  }
+  if (!tenerifePostal(address) && parts.length === 1) {
+    const fieldPostal = tenerifePostal(location.postalCode);
+    if (fieldPostal) query = `${query}, ${fieldPostal}`;
+  }
+  return withIsland(query);
+}
+
+export function googleMapsSearchUrl(location: PropertyMapLocation): string | null {
+  const street = googleStreetQuery(location);
+  if (street) return toGoogleMapsUrl(street);
+
+  const address = cleanPlaceName(location.address);
+  const city = cleanPlaceName(location.city);
+  const region = cleanPlaceName(location.region);
+  if (
+    address &&
+    (!city || normalizePlaceKey(address) !== normalizePlaceKey(city))
+  ) {
+    return toGoogleMapsUrl(placeQuery(address, [city, region]));
+  }
+  if (city) return toGoogleMapsUrl(withIsland(city));
+  if (region) return toGoogleMapsUrl(withIsland(region));
+  return null;
+}
+
 export function cleanPlaceName(value: string | null | undefined): string | null {
   if (!value) return null;
   let text = undoubleAddress(value).replace(/\s+/g, " ").trim();

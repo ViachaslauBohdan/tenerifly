@@ -118,6 +118,12 @@ describe("PropertyDetailPageClient description localization", () => {
       />
     );
 
+    const maps = screen.getByRole("link", { name: "Відкрити в Google Maps" });
+    expect(maps).toHaveAttribute("target", "_blank");
+    expect(maps.getAttribute("href")).toContain("google.com/maps");
+    expect(decodeURIComponent(maps.getAttribute("href") || "")).toContain(
+      "Playa de San Juan"
+    );
     expect(screen.getByRole("heading", { name: "Опис" })).toBeInTheDocument();
     expect(
       screen.getByText(/Sunny Duplex in Playa de San Juan Dream Homes/)

@@ -31,6 +31,7 @@ import {
 } from "@/components/requestActionButton";
 import { PropertyDescriptionBody } from "@/components/PropertyDescriptionBody";
 import { PropertyLocationMap } from "@/components/PropertyLocationMap";
+import { googleMapsSearchUrl } from "@/lib/propertyMapQuery";
 
 
 interface PropertyData {
@@ -490,6 +491,30 @@ export default function PropertyDetailPage({
                   latitude={property.location.latitude}
                   longitude={property.location.longitude}
                 />
+                {googleMapsSearchUrl({
+                  address: property.location.address,
+                  city: property.location.city,
+                  region: property.location.region,
+                  postalCode: property.location.postal_code,
+                  latitude: property.location.latitude,
+                  longitude: property.location.longitude,
+                }) ? (
+                  <a
+                    href={googleMapsSearchUrl({
+                      address: property.location.address,
+                      city: property.location.city,
+                      region: property.location.region,
+                      postalCode: property.location.postal_code,
+                      latitude: property.location.latitude,
+                      longitude: property.location.longitude,
+                    })!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex h-11 items-center rounded-xl border border-slate-200 px-4 text-sm font-semibold text-blue-700 hover:bg-slate-50"
+                  >
+                    {t.viewOnGoogleMaps}
+                  </a>
+                ) : null}
               </div>
             )}
 

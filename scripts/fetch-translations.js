@@ -378,6 +378,71 @@ const HERO_WORLD_TOURS = {
   },
 };
 
+const FAQ_BOOKING = {
+  de: {
+    question: "Warum ist eine Buchung bei uns günstiger als bei Booking?",
+    answer:
+      "In den meisten Fällen ist die direkte Buchung günstiger als bei Booking. Den Preis rechnen wir nach Ihren Daten und Nächten und nennen ihn vor der Zahlung. Das gilt nicht für jede Unterkunft.\n\nUnterkunft, Transfer, Auto und Ausflüge klären Sie in einem Gespräch. Das Team ist auf Teneriffa: Schreiben Sie per WhatsApp oder Telegram, wir beraten oder kommen vorbei. Ein Manager bleibt bis zur Abreise erreichbar. Eine Anzahlung per Karte, Apple Pay oder Google Pay hält die Daten für Sie.",
+  },
+  en: {
+    question: "Why is booking with you better value than on Booking?",
+    answer:
+      "In most cases booking direct costs less than on Booking. We calculate the price for your dates and nights and tell you before you pay. That is not true for every stay.\n\nYou arrange the stay, transfer, car and excursions in one conversation. The team is on Tenerife: message us on WhatsApp or Telegram and we will advise you or come over. One manager stays in touch until you leave. A prepayment by card, Apple Pay or Google Pay keeps the dates for you.",
+  },
+  es: {
+    question: "¿Por qué reservar con vosotros sale más rentable que en Booking?",
+    answer:
+      "En la mayoría de los casos reservar directamente sale más barato que en Booking. Calculamos el precio según sus fechas y noches y se lo decimos antes de pagar. No es así en todos los alojamientos.\n\nAlojamiento, traslado, coche y excursiones se organizan en una sola conversación. El equipo está en Tenerife: escríbanos por WhatsApp o Telegram y le orientamos o vamos. Un gestor sigue el viaje hasta la salida. La reserva se cierra con un prepago con tarjeta, Apple Pay o Google Pay.",
+  },
+  fr: {
+    question: "Pourquoi réserver chez vous est-il plus avantageux que sur Booking ?",
+    answer:
+      "Dans la plupart des cas, réserver en direct coûte moins cher que sur Booking. Nous calculons le prix selon vos dates et le nombre de nuits et nous vous le donnons avant le paiement. Ce n’est pas le cas pour chaque logement.\n\nLogement, transfert, voiture et excursions se règlent dans une seule conversation. L’équipe est à Tenerife : écrivez sur WhatsApp ou Telegram, nous vous conseillons ou nous passons. Un responsable reste joignable jusqu’au départ. Un acompte par carte, Apple Pay ou Google Pay bloque les dates pour vous.",
+  },
+  pl: {
+    question: "Dlaczego rezerwacja u was jest korzystniejsza niż na Bookingu?",
+    answer:
+      "W większości przypadków rezerwacja bezpośrednio wychodzi taniej niż na Bookingu. Cenę liczymy według dat i liczby nocy i podajemy ją przed płatnością. Nie dotyczy to każdego noclegu.\n\nNocleg, transfer, samochód i wycieczki ustala się w jednej rozmowie. Zespół jest na Teneryfie: napisz na WhatsApp lub Telegram, podpowiemy albo przyjedziemy. Jeden opiekun jest w kontakcie do wyjazdu. Daty zostają przy was po przedpłacie kartą, Apple Pay lub Google Pay.",
+  },
+  ru: {
+    question: "Почему бронировать у вас выгоднее, чем на Booking?",
+    answer:
+      "В большинстве случаев напрямую дешевле, чем на Booking. Цену считаем по вашим датам и числу ночей и называем до оплаты. Так не у каждого жилья.\n\nЖильё, трансфер, машина и экскурсии собираются в одном разговоре. Команда на Тенерифе: напишите в WhatsApp или Telegram — подскажем или приедем. Один менеджер на связи до отъезда. Даты закрываются предоплатой картой, Apple Pay или Google Pay.",
+  },
+  uk: {
+    question: "Чому бронювати у вас вигідніше, ніж на Booking?",
+    answer:
+      "У більшості випадків напряму дешевше, ніж на Booking. Ціну рахуємо за вашими датами і кількістю ночей і називаємо до оплати. Так не з кожним житлом.\n\nЖитло, трансфер, авто і екскурсії збираються в одній розмові. Команда на Тенерифе: напишіть у WhatsApp або Telegram — підкажемо або приїдемо. Один менеджер на зв’язку до від’їзду. Дати закриваються передоплатою карткою, Apple Pay або Google Pay.",
+  },
+  ua: {
+    question: "Чому бронювати у вас вигідніше, ніж на Booking?",
+    answer:
+      "У більшості випадків напряму дешевше, ніж на Booking. Ціну рахуємо за вашими датами і кількістю ночей і називаємо до оплати. Так не з кожним житлом.\n\nЖитло, трансфер, авто і екскурсії збираються в одній розмові. Команда на Тенерифе: напишіть у WhatsApp або Telegram — підкажемо або приїдемо. Один менеджер на зв’язку до від’їзду. Дати закриваються передоплатою карткою, Apple Pay або Google Pay.",
+  },
+};
+
+const VIEW_ON_GOOGLE_MAPS = {
+  de: "In Google Maps ansehen",
+  en: "View on Google Maps",
+  es: "Ver en Google Maps",
+  fr: "Voir sur Google Maps",
+  pl: "Zobacz w Google Maps",
+  ru: "Открыть в Google Maps",
+  uk: "Відкрити в Google Maps",
+  ua: "Відкрити в Google Maps",
+};
+
+function applyApartmentDetailPatches(translation) {
+  for (const [locale, label] of Object.entries(VIEW_ON_GOOGLE_MAPS)) {
+    if (!translation[locale]) continue;
+    translation[locale].viewOnGoogleMaps = label;
+  }
+  if (translation.uk && !translation.ua) {
+    translation.ua = { ...translation.uk, viewOnGoogleMaps: VIEW_ON_GOOGLE_MAPS.ua };
+  }
+  return translation;
+}
+
 function applyMainLocalePatches(translation) {
   for (const [locale, taglines] of Object.entries(HERO_TOUR_TAGLINES)) {
     if (translation[locale]?.hero) {
@@ -421,6 +486,11 @@ function applyMainLocalePatches(translation) {
   }
   if (translation.uk && !translation.ua) {
     translation.ua = JSON.parse(JSON.stringify(translation.uk));
+  }
+  for (const [locale, copy] of Object.entries(FAQ_BOOKING)) {
+    if (!translation[locale]) continue;
+    translation[locale].faq = translation[locale].faq || {};
+    translation[locale].faq.preBook = copy;
   }
 
   const enHero = translation.en?.hero;
@@ -551,6 +621,9 @@ async function saveAllTranslations(translationsData) {
         safeFileName === "tours"
       ) {
         translation = applyCatalogFilterMorePatches(translation);
+      }
+      if (safeFileName === "apartmentdetail") {
+        translation = applyApartmentDetailPatches(translation);
       }
 
       // Сохраняем только содержимое поля translation
