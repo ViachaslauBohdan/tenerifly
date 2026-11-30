@@ -7,11 +7,16 @@ describe("site features", () => {
     expect(BLOG_ENABLED).toBe(false);
   });
 
-  it("tells crawlers not to index blog URLs", () => {
+  it("lets crawlers read the editorial blog", () => {
     const spec = robots();
     const rules = Array.isArray(spec.rules) ? spec.rules[0] : spec.rules;
-    expect(rules.disallow).toEqual(
-      expect.arrayContaining(["/blog", "/en/blog", "/pl/blog"])
-    );
+    const disallow = Array.isArray(rules.disallow)
+      ? rules.disallow
+      : rules.disallow
+        ? [rules.disallow]
+        : [];
+    expect(disallow).not.toContain("/blog");
+    expect(disallow).not.toContain("/en/blog");
+    expect(disallow).not.toContain("/pl/blog");
   });
 });

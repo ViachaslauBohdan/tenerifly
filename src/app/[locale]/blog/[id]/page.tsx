@@ -7,6 +7,12 @@ import { LOCALES, type Locale } from "@/types/locale";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { assertBlogPublic } from "@/lib/assertBlogPublic";
 import { BLOG_ENABLED } from "@/lib/siteFeatures";
+import { getArticle, listArticleSlugs } from "@/content/articles/catalog";
+import {
+  assertLocale,
+  buildArticleMetadata,
+  GuideArticlePage,
+} from "@/content/articles/pages";
 import {
   blogPostingJsonLd,
   breadcrumbListJsonLd,
@@ -23,20 +29,29 @@ export const revalidate = 604800;
 
 // Генерация статических путей для всех блогов
 export async function generateStaticParams() {
-  if (!BLOG_ENABLED) return [];
+  const articles = LOCALES.flatMap((locale) =>
+    listArticleSlugs().map((slug) => ({
+      locale: locale.code,
+      id: slug,
+    }))
+  );
+  if (!BLOG_ENABLED) return articles;
   try {
     const blogs = await getAllBlogIds();
     const locales = LOCALES.map((l) => l.code);
 
-    return blogs.flatMap((blog: { documentId: string }) =>
-      locales.map((locale) => ({
-        locale,
-        id: blog.documentId,
-      }))
-    );
+    return [
+      ...articles,
+      ...blogs.flatMap((blog: { documentId: string }) =>
+        locales.map((locale) => ({
+          locale,
+          id: blog.documentId,
+        }))
+      ),
+    ];
   } catch (error) {
     console.error("Error generating static params for blogs:", error);
-    return [];
+    return articles;
   }
 }
 
@@ -46,9 +61,12 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: Locale; id: string }>;
 }): Promise<Metadata> {
+  const { locale, id } = await params;
+  if (getArticle(id) && LOCALES.some((item) => item.code === locale)) {
+    return buildArticleMetadata(locale, id);
+  }
   assertBlogPublic();
   try {
-    const { locale, id } = await params;
     const blog = await getBlogById(id);
 
     if (!blog) {
@@ -138,9 +156,12 @@ export default async function BlogDetailPage({
 }: {
   params: Promise<{ locale: Locale; id: string }>;
 }) {
+  const { id, locale } = await params;
+  if (getArticle(id)) {
+    return <GuideArticlePage locale={assertLocale(locale)} slug={id} />;
+  }
   assertBlogPublic();
   try {
-    const { id, locale } = await params;
     const blog = await getBlogById(id);
 
     if (!blog) {

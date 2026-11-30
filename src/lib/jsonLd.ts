@@ -137,6 +137,50 @@ export function detailJsonLdGraph(
   };
 }
 
+export function articleJsonLd(input: {
+  url: string;
+  headline: string;
+  description: string;
+  image: string;
+  datePublished: string;
+  inLanguage: string;
+}): Record<string, unknown> {
+  return {
+    "@type": "Article",
+    "@id": `${input.url}#article`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": input.url },
+    headline: input.headline,
+    description: stripRichTextToPlain(input.description, 500),
+    image: input.image,
+    datePublished: input.datePublished,
+    inLanguage: input.inLanguage,
+    author: {
+      "@type": "Organization",
+      name: SITE_BRAND,
+      url: SITE_URL,
+    },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
+export function faqPageJsonLd(
+  url: string,
+  questions: { question: string; answer: string }[]
+): Record<string, unknown> {
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: questions.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
 export function blogPostingJsonLd(input: {
   url: string;
   headline: string;

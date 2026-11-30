@@ -19,10 +19,21 @@ vi.mock("@/services/ssgDataService", () => ({
 import sitemap from "./sitemap";
 
 describe("sitemap without blog", () => {
-  it("does not list blog index or posts, and does not fetch blog ids", async () => {
+  it("lists the editorial blog and does not fetch the hidden CMS catalog", async () => {
     const urls = (await sitemap()).map((entry) => entry.url);
 
-    expect(urls.some((url) => url.includes("/blog"))).toBe(false);
+    expect(urls.some((url) => url.includes("/guides"))).toBe(false);
+    expect(urls.some((url) => url.endsWith("/en/blog"))).toBe(true);
+    expect(
+      urls.some((url) =>
+        url.endsWith("/en/blog/best-things-to-do-in-tenerife")
+      )
+    ).toBe(true);
+    expect(
+      urls.some((url) =>
+        url.endsWith("/ua/blog/best-things-to-do-in-tenerife")
+      )
+    ).toBe(true);
     expect(urls.some((url) => url.includes("/transfers/van-1"))).toBe(true);
     expect(urls.some((url) => url.includes("/cookies"))).toBe(true);
     expect(getAllBlogIds).not.toHaveBeenCalled();

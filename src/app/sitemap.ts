@@ -11,6 +11,7 @@ import { listAuthorTourIds } from "@/lib/authorTours";
 import { LOCALES } from "@/types/locale";
 import { absoluteUrlForLocale } from "@/lib/seo";
 import { BLOG_ENABLED } from "@/lib/siteFeatures";
+import { listArticles } from "@/content/articles/catalog";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [
@@ -37,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/tours",
     "/world-tours",
     "/cars",
-    ...(BLOG_ENABLED ? ["/blog"] : []),
+    "/blog",
     "/aviso-legal",
     "/cookies",
   ];
@@ -111,6 +112,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }))
   );
 
+  const guidePages: MetadataRoute.Sitemap = listArticles().flatMap((article) =>
+    LOCALES.map((locale) => ({
+      url: absoluteUrlForLocale(locale.code, `/blog/${article.slug}`),
+      lastModified: new Date(article.publishedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    }))
+  );
+
   const authorTourPages: MetadataRoute.Sitemap = listAuthorTourIds().flatMap(
     (id) =>
       LOCALES.map((locale) => ({
@@ -137,6 +147,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...carPages,
     ...tourPages,
     ...blogPages,
+    ...guidePages,
     ...transferPages,
     ...authorTourPages,
   ];
