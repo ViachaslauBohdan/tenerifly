@@ -77,9 +77,9 @@ export function availableIsoDates(
           .map((raw, index) => {
             const iso = yyyymmddToIso(raw);
             if (!iso) return null;
-            const cap = limitsArr[index];
-            const taken = used[index] ?? 0;
-            if (typeof cap === "number" && cap > 0 && taken >= cap) return null;
+            const cap = Number(limitsArr[index]);
+            const taken = Number(used[index] ?? 0);
+            if (Number.isFinite(cap) && cap > 0 && taken >= cap) return null;
             return iso;
           })
           .filter((iso): iso is string => Boolean(iso))

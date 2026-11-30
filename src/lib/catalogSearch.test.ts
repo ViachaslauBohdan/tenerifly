@@ -3,6 +3,7 @@ import {
   catalogSearchQuery,
   matchesCatalogName,
   matchesCatalogSearch,
+  matchesTourSearch,
 } from "./catalogSearch";
 
 describe("matchesCatalogSearch", () => {
@@ -45,5 +46,16 @@ describe("matchesCatalogSearch", () => {
   it("reads the query as text even when the URL parsed it as a number", () => {
     expect(catalogSearchQuery(30)).toBe("30");
     expect(matchesCatalogSearch(catalogSearchQuery(30), ["30 m²"])).toBe(true);
+  });
+});
+
+describe("matchesTourSearch", () => {
+  it("matches partial tour names and descriptions", () => {
+    expect(matchesTourSearch("j", ["Jungle Park", "Guided excursion"])).toBe(true);
+    expect(matchesTourSearch("mas", ["Teide Masca"])).toBe(true);
+    expect(matchesTourSearch("boat park", ["Dolphin boat tour", "Theme park"])).toBe(
+      true
+    );
+    expect(matchesTourSearch("not-found", ["Jungle Park"])).toBe(false);
   });
 });

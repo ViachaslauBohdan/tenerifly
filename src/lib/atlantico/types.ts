@@ -69,9 +69,9 @@ export type AtlanticoLoadLimitsResponse = {
   code?: number;
   quote?: string;
   dates: {
-    limit?: number[];
+    limit?: Array<number | string>;
     date?: string[];
-    used?: number[];
+    used?: Array<number | string>;
     wdays?: number[];
   };
   sessions?: Record<string, AtlanticoSessionItem[]>;

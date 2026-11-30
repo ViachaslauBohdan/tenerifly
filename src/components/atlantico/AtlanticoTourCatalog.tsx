@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { CatalogSearchField } from "@/components/CatalogSearchField";
-import { catalogSearchCopy, matchesCatalogSearch } from "@/lib/catalogSearch";
+import {
+  catalogSearchCopy,
+  matchesCatalogSearch,
+  matchesTourSearch,
+} from "@/lib/catalogSearch";
 import { useSearchParams } from "next/navigation";
 import { AtlanticoExcursionCard } from "@/components/AtlanticoExcursionCard";
 import { AtlanticoCategoriesHeading } from "./AtlanticoCategoriesHeading";
@@ -103,6 +107,41 @@ function AtlanticoTourCatalogApi({ locale }: AtlanticoTourCatalogProps) {
     };
   }, [categoryId, locale]);
 
+  useEffect(() => {
+    if (categoryId) return;
+    if (!query.trim()) {
+      setTours([]);
+      setLoadingTours(false);
+      return;
+    }
+
+    let cancelled = false;
+
+    async function searchAllTours() {
+      setLoadingTours(true);
+      try {
+        const res = await fetch(
+          `/api/atlantico/tours?locale=${encodeURIComponent(String(locale))}`
+        );
+        if (res.status === 503) {
+          if (!cancelled) setUnavailable(true);
+          return;
+        }
+        const data = (await res.json()) as { tours?: AtlanticoTourSummary[] };
+        if (!cancelled) setTours(res.ok ? data.tours ?? [] : []);
+      } catch {
+        if (!cancelled) setTours([]);
+      } finally {
+        if (!cancelled) setLoadingTours(false);
+      }
+    }
+
+    void searchAllTours();
+    return () => {
+      cancelled = true;
+    };
+  }, [categoryId, locale, query]);
+
   const searchCopy = catalogSearchCopy(String(locale));
   const visibleClassifications = classifications.filter(
     (classification) =>
@@ -110,7 +149,7 @@ function AtlanticoTourCatalogApi({ locale }: AtlanticoTourCatalogProps) {
       matchesCatalogSearch(query, [classification.name, classification.desc])
   );
   const visibleTours = tours.filter((tour) =>
-    matchesCatalogSearch(query, [tour.name, tour.desc, tour.duration])
+    matchesTourSearch(query, [tour.name, tour.desc, tour.duration])
   );
 
   const selectedCategory = classifications.find(
@@ -129,7 +168,22 @@ function AtlanticoTourCatalogApi({ locale }: AtlanticoTourCatalogProps) {
       <div>
         <AtlanticoCategoriesHeading locale={String(locale)} as="h1" />
         <CatalogSearchField locale={String(locale)} value={query} onChange={setQuery} />
-        {loadingCategories ? (
+        {query.trim() ? loadingTours ? (
+          <p className="py-16 text-center text-gray-500">{copy.loadingTours}</p>
+        ) : visibleTours.length === 0 ? (
+          <p className="py-16 text-center text-gray-500">{searchCopy.empty}</p>
+        ) : (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {visibleTours.map((tour) => (
+              <AtlanticoTourCard
+                key={tour.code || tour.id}
+                tour={tour}
+                locale={locale}
+                href={createLocaleLink(`/tours/${tour.code || tour.id}`)}
+              />
+            ))}
+          </div>
+        ) : loadingCategories ? (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((index) => (
               <div

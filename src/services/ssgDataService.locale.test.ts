@@ -137,6 +137,93 @@ describe("ssgDataService locale fetch", () => {
     expect(property?.description).toBe("English apartment description");
   });
 
+  it("getTourById requests the requested locale for excursion content", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/excursions/tour-pl-1?") && url.includes("locale=pl")) {
+        return jsonResponse({
+          documentId: "tour-pl-1",
+          name: "Wycieczka z delfinami",
+          description: "Polski opis wycieczki",
+          locale: "pl",
+        });
+      }
+      return jsonResponse(null, 404);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { getTourById } = await import("./ssgDataService");
+    const tour = await getTourById("tour-pl-1", "pl");
+
+    expect(tour.title).toBe("Wycieczka z delfinami");
+    expect(tour.description).toBe("Polski opis wycieczki");
+    expect(tour.descriptionNeedsTranslation).toBe(false);
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes("locale=pl"))).toBe(
+      true
+    );
+  });
+
+  it("getTourById fills missing localized description from English", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/excursions/tour-empty-pl?") && url.includes("locale=pl")) {
+        return jsonResponse({
+          documentId: "tour-empty-pl",
+          name: "Rejs z delfinami",
+          description: " ",
+          locale: "pl",
+        });
+      }
+      if (url.includes("/excursions/tour-empty-pl?") && url.includes("locale=en")) {
+        return jsonResponse({
+          documentId: "tour-empty-pl",
+          name: "Dolphin Watching Cruise",
+          description: "Sail in search of whales and dolphins.",
+          locale: "en",
+        });
+      }
+      return jsonResponse(null, 404);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { getTourById } = await import("./ssgDataService");
+    const tour = await getTourById("tour-empty-pl", "pl");
+
+    expect(tour.title).toBe("Rejs z delfinami");
+    expect(tour.description).toBe("Sail in search of whales and dolphins.");
+    expect(tour.descriptionNeedsTranslation).toBe(true);
+  });
+
+  it("marks an unchanged English CMS description for translation", async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes("/excursions/tour-copy-pl?") && url.includes("locale=pl")) {
+        return jsonResponse({
+          documentId: "tour-copy-pl",
+          name: "Rejs z delfinami",
+          description: "Sail in search of whales and dolphins.",
+          locale: "pl",
+        });
+      }
+      if (url.includes("/excursions/tour-copy-pl?") && url.includes("locale=en")) {
+        return jsonResponse({
+          documentId: "tour-copy-pl",
+          name: "Dolphin Watching Cruise",
+          description: "Sail in search of whales and dolphins.",
+          locale: "en",
+        });
+      }
+      return jsonResponse(null, 404);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { getTourById } = await import("./ssgDataService");
+    const tour = await getTourById("tour-copy-pl", "pl");
+
+    expect(tour.title).toBe("Rejs z delfinami");
+    expect(tour.descriptionNeedsTranslation).toBe(true);
+  });
+
   it("getAllProperties keeps EN catalog size when ru has only a stub", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);

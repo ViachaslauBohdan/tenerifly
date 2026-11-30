@@ -97,6 +97,20 @@ export function matchesCatalogSearch(
   return tokens.every((token) => haystack.has(token));
 }
 
+export function matchesTourSearch(
+  query: string,
+  parts: Array<string | number | null | undefined>
+): boolean {
+  const tokens = catalogSearchWords(query);
+  if (tokens.length === 0) return true;
+  const words = catalogSearchWords(
+    parts
+      .filter((part) => part !== undefined && part !== null && String(part).trim() !== "")
+      .join(" ")
+  );
+  return tokens.every((token) => words.some((word) => word.includes(token)));
+}
+
 /** Letter sequence inside an apartment title. Description and area are ignored. */
 export function matchesCatalogName(query: string, name: unknown): boolean {
   const needle = catalogSearchQuery(query);

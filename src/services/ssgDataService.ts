@@ -662,19 +662,90 @@ export async function getBlogById(id: string) {
 }
 
 // Получение экскурсии по documentId (коллекция `excursions` или legacy `tours`)
-export async function getTourById(id: string): Promise<NormalizedExcursionTour> {
-  const ex = await fetchWithCacheMaybe(
-    `/excursions/${id}?populate=*`,
-    `excursion-${id}`
-  );
-  if (ex != null) {
-    return normalizeExcursionDocumentToTourCard(ex);
+export async function getTourById(
+  id: string,
+  locale: Locale | string = "en"
+): Promise<NormalizedExcursionTour> {
+  const cmsKey = cmsLocale(locale);
+  const localized = (await fetchWithCacheMaybe(
+    `/excursions/${id}?populate=*&locale=${cmsKey}`,
+    `excursion-${id}-${cmsKey}`
+  )) as Record<string, unknown> | null;
+
+  if (localized) {
+    const localizedName = String(localized.name ?? "").trim();
+    const localizedDescription = String(localized.description ?? "").trim();
+    if (cmsKey === "en") {
+      return {
+        ...normalizeExcursionDocumentToTourCard(localized),
+        descriptionNeedsTranslation: false,
+      };
+    }
   }
-  const raw = await fetchWithCache(
-    `/tours/${id}?populate=*`,
-    `tour-legacy-${id}`
-  );
-  return normalizeExcursionDocumentToTourCard(raw);
+
+  const fallback = (await fetchWithCacheMaybe(
+    `/excursions/${id}?populate=*&locale=en`,
+    `excursion-${id}-en`
+  )) as Record<string, unknown> | null;
+
+  if (
+    localized &&
+    String(localized.name ?? "").trim() &&
+    String(localized.description ?? "").trim() &&
+    (!fallback ||
+      String(localized.description).trim() !==
+        String(fallback.description ?? "").trim())
+  ) {
+    return {
+      ...normalizeExcursionDocumentToTourCard(localized),
+      descriptionNeedsTranslation: false,
+    };
+  }
+
+  if (localized || fallback) {
+    return {
+      ...normalizeExcursionDocumentToTourCard({
+      ...fallback,
+      ...localized,
+      name: String(localized?.name ?? "").trim() || fallback?.name,
+      description:
+        String(localized?.description ?? "").trim() || fallback?.description,
+      }),
+      descriptionNeedsTranslation:
+        cmsKey !== "en" &&
+        (!String(localized?.description ?? "").trim() ||
+          String(localized?.description).trim() ===
+            String(fallback?.description ?? "").trim()),
+    };
+  }
+
+  const legacyLocalized = (await fetchWithCacheMaybe(
+    `/tours/${id}?populate=*&locale=${cmsKey}`,
+    `tour-legacy-${id}-${cmsKey}`
+  )) as Record<string, unknown> | null;
+  if (legacyLocalized && cmsKey === "en") {
+    return normalizeExcursionDocumentToTourCard(legacyLocalized);
+  }
+
+  const legacyFallback = (await fetchWithCache(
+    `/tours/${id}?populate=*&locale=en`,
+    `tour-legacy-${id}-en`
+  )) as Record<string, unknown>;
+  return {
+    ...normalizeExcursionDocumentToTourCard({
+    ...legacyFallback,
+    ...legacyLocalized,
+    name: String(legacyLocalized?.name ?? "").trim() || legacyFallback.name,
+    description:
+      String(legacyLocalized?.description ?? "").trim() ||
+      legacyFallback.description,
+    }),
+    descriptionNeedsTranslation:
+      cmsKey !== "en" &&
+      (!String(legacyLocalized?.description ?? "").trim() ||
+        String(legacyLocalized?.description).trim() ===
+          String(legacyFallback.description ?? "").trim()),
+  };
 }
 
 export async function getTransferById(

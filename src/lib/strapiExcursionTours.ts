@@ -35,6 +35,7 @@ export type NormalizedExcursionTour = {
   };
   contact: null;
   category?: string;
+  descriptionNeedsTranslation?: boolean;
   features?: unknown;
   available?: boolean;
   isPopular?: boolean;

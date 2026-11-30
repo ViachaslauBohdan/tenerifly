@@ -78,7 +78,7 @@ export async function generateMetadata({
       };
     }
 
-    const tour = await getTourById(id);
+    const tour = await getTourById(id, locale);
 
     if (!tour) {
       return {
@@ -178,7 +178,7 @@ export default async function TourDetailPage({
       );
     }
 
-    const tour = await getTourById(id);
+    const tour = await getTourById(id, locale);
 
     if (!tour) {
       notFound();

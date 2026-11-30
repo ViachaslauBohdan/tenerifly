@@ -63,6 +63,19 @@ describe("availableIsoDates", () => {
     ).toEqual(["2026-10-20"]);
   });
 
+  it("filters full dates when limits are returned as numeric strings", () => {
+    expect(
+      availableIsoDates({
+        id: "184",
+        dates: {
+          date: ["20261128", "20261129"],
+          limit: ["10", "5000"],
+          used: ["10", "8"],
+        },
+      })
+    ).toEqual(["2026-11-29"]);
+  });
+
   it("returns nothing when every weekday is closed", () => {
     expect(
       availableIsoDates(

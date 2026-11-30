@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useTranslation } from "@/hooks/useTranslation";
 import { pickLocaleBundle, type Locale } from "@/types/locale";
@@ -23,6 +23,7 @@ interface TourData {
   title: string;
   slug: string;
   description: string;
+  descriptionNeedsTranslation?: boolean;
   duration: string;
   language: string;
   available_days: string | null;
@@ -107,6 +108,29 @@ const PARTNER_OFFERS_FALLBACK: Record<
 export default function TourDetailPageClient({ tour }: { tour: TourData }) {
   const { locale, createLocaleLink } = useTranslation();
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  const [description, setDescription] = useState(tour.description);
+
+  useEffect(() => {
+    setDescription(tour.description);
+    if (!tour.descriptionNeedsTranslation || locale === "en") return;
+
+    let cancelled = false;
+    fetch(
+      `/api/tours/${encodeURIComponent(tour.documentId)}/description?locale=${encodeURIComponent(locale)}`
+    )
+      .then(async (response) => {
+        if (!response.ok) return null;
+        return (await response.json()) as { description?: string };
+      })
+      .then((data) => {
+        if (!cancelled && data?.description) setDescription(data.description);
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, tour.description, tour.descriptionNeedsTranslation, tour.documentId]);
 
   const t = pickLocaleBundle(translations, locale);
   type TourStringsWithPartners = (typeof translations)["en"] & {
@@ -251,7 +275,7 @@ export default function TourDetailPageClient({ tour }: { tour: TourData }) {
                 {t.description}
               </h2>
               <p className="text-gray-600 leading-relaxed">
-                {tour.description}
+                {description}
               </p>
             </div>
 
