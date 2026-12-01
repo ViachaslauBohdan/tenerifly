@@ -11,7 +11,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("next/script", () => ({
-  default: ({
+  default: function MockScript({
     id,
     src,
     children,
@@ -19,16 +19,19 @@ vi.mock("next/script", () => ({
     id?: string;
     src?: string;
     children?: string;
-  }) => (
-    <script id={id} src={src} data-testid={id ?? "google-ads-loader"}>
-      {children}
-    </script>
-  ),
+  }) {
+    return (
+      <div id={id} data-src={src} data-testid={id ?? "google-ads-loader"}>
+        {children}
+      </div>
+    );
+  },
 }));
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  vi.unstubAllEnvs();
 });
 
 function renderConsent() {
@@ -46,14 +49,14 @@ describe("Google Ads tag consent", () => {
     renderConsent();
 
     await screen.findByRole("dialog", { name: "Cookies" });
-    expect(document.querySelector('script[src*="googletagmanager.com"]')).toBeNull();
+    expect(document.querySelector('[data-src*="googletagmanager.com"]')).toBeNull();
 
     await user.click(screen.getByRole("button", { name: "Reject" }));
 
     await waitFor(() => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     });
-    expect(document.querySelector('script[src*="googletagmanager.com"]')).toBeNull();
+    expect(document.querySelector('[data-src*="googletagmanager.com"]')).toBeNull();
   });
 
   it("loads the ads tag after accept", async () => {
@@ -65,7 +68,7 @@ describe("Google Ads tag consent", () => {
 
     await waitFor(() => {
       expect(
-        document.querySelector('script[src*="googletagmanager.com/gtag/js?id=AW-679583815"]')
+        document.querySelector('[data-src*="googletagmanager.com/gtag/js?id=AW-679583815"]')
       ).not.toBeNull();
     });
     expect(screen.getByTestId("google-ads").textContent).toContain(
@@ -79,8 +82,23 @@ describe("Google Ads tag consent", () => {
 
     await waitFor(() => {
       expect(
-        document.querySelector('script[src*="googletagmanager.com/gtag/js?id=AW-679583815"]')
+        document.querySelector('[data-src*="googletagmanager.com/gtag/js?id=AW-679583815"]')
       ).not.toBeNull();
     });
+  });
+
+  it("loads GA4 with automatic page-view measurement", async () => {
+    vi.stubEnv("NEXT_PUBLIC_GA_ID", "G-TEST123456");
+    vi.resetModules();
+    localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, "accepted");
+    const { GoogleAdsTag: GoogleTagsWithAnalytics } = await import("./GoogleAdsTag");
+    render(<GoogleTagsWithAnalytics />);
+
+    await waitFor(() => {
+      expect(document.querySelector('[data-src*="id=G-TEST123456"]')).not.toBeNull();
+    });
+    expect(screen.getByTestId("google-ads").textContent).toContain(
+      "gtag('config', 'G-TEST123456')"
+    );
   });
 });

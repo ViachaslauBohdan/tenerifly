@@ -6,7 +6,7 @@ import {
   COOKIE_CONSENT_EVENT,
   readCookieConsent,
 } from "@/lib/cookieConsent";
-import { GOOGLE_ADS_ID } from "@/lib/gtag";
+import { GOOGLE_ADS_ID, GOOGLE_ANALYTICS_ID } from "@/lib/gtag";
 
 export function GoogleAdsTag() {
   const [enabled, setEnabled] = useState(false);
@@ -16,6 +16,12 @@ export function GoogleAdsTag() {
       const accepted = readCookieConsent(window.localStorage) === "accepted";
       setEnabled(accepted);
       document.documentElement.dataset.cookieAds = accepted ? "on" : "off";
+      window.gtag?.("consent", "update", {
+        analytics_storage: accepted ? "granted" : "denied",
+        ad_storage: accepted ? "granted" : "denied",
+        ad_user_data: accepted ? "granted" : "denied",
+        ad_personalization: accepted ? "granted" : "denied",
+      });
     };
     sync();
     window.addEventListener(COOKIE_CONSENT_EVENT, sync);
@@ -26,11 +32,12 @@ export function GoogleAdsTag() {
   }, []);
 
   if (!enabled) return null;
+  if (!GOOGLE_ANALYTICS_ID && !GOOGLE_ADS_ID) return null;
 
   return (
     <>
       <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID || GOOGLE_ADS_ID}`}
         strategy="afterInteractive"
       />
       <Script id="google-ads" strategy="afterInteractive">
@@ -38,6 +45,7 @@ export function GoogleAdsTag() {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
+          ${GOOGLE_ANALYTICS_ID ? `gtag('config', '${GOOGLE_ANALYTICS_ID}');` : ""}
           gtag('config', '${GOOGLE_ADS_ID}');
         `}
       </Script>

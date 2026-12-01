@@ -7,6 +7,7 @@ declare global {
 }
 
 export const GOOGLE_ADS_ID = "AW-679583815";
+export const GOOGLE_ANALYTICS_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
 
 export const gtagReportConversion = (url?: string) => {
     if (readCookieConsent(window.localStorage) !== "accepted") {

@@ -24,7 +24,7 @@ describe("CookieConsentBanner", () => {
     render(<CookieConsentBanner />);
 
     const dialog = await screen.findByRole("dialog", { name: "Cookies" });
-    expect(dialog).toHaveTextContent("measure advertising");
+    expect(dialog).toHaveTextContent("measure site visits and advertising");
     expect(screen.getByRole("link", { name: "Cookie policy" })).toHaveAttribute(
       "href",
       "/en/cookies"
@@ -50,12 +50,12 @@ describe("CookieConsentBanner", () => {
     await user.click(screen.getByRole("button", { name: "Accept" }));
     await user.click(screen.getByRole("button", { name: "Cookie settings" }));
 
-    expect(screen.getByText("Advertising cookies are on.")).toBeInTheDocument();
+    expect(screen.getByText("Analytics and advertising measurement are on.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Reject" }));
 
     expect(localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY)).toBe("rejected");
     await user.click(screen.getByRole("button", { name: "Cookie settings" }));
-    expect(screen.getByText("Advertising cookies are off.")).toBeInTheDocument();
+    expect(screen.getByText("Analytics and advertising measurement are off.")).toBeInTheDocument();
   });
 
   it("shows the banner again when a choice is already stored", async () => {
@@ -63,7 +63,7 @@ describe("CookieConsentBanner", () => {
     render(<CookieConsentBanner />);
 
     expect(await screen.findByRole("dialog", { name: "Cookies" })).toBeInTheDocument();
-    expect(await screen.findByText("Advertising cookies are on.")).toBeInTheDocument();
+    expect(await screen.findByText("Analytics and advertising measurement are on.")).toBeInTheDocument();
   });
 
   it("shows the banner when the stored value is not a real choice", async () => {
@@ -71,7 +71,7 @@ describe("CookieConsentBanner", () => {
     render(<CookieConsentBanner />);
 
     expect(await screen.findByRole("dialog", { name: "Cookies" })).toBeInTheDocument();
-    expect(screen.queryByText("Advertising cookies are on.")).not.toBeInTheDocument();
+    expect(screen.queryByText("Analytics and advertising measurement are on.")).not.toBeInTheDocument();
   });
 
   it("uses the locale from the URL", async () => {
