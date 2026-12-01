@@ -153,4 +153,31 @@ describe("SimpleBookingPopup mobile layout", () => {
     );
     expect(screen.queryByText("✕")).not.toBeInTheDocument();
   });
+
+  it("keeps a compact excursion summary and one mobile send action", () => {
+    render(
+      <MantineProvider>
+        <SimpleBookingPopup
+          opened
+          onClose={vi.fn()}
+          item={{ name: "Jungle Park", details: "2 часа", price: "€42/person" }}
+          mode="contact"
+          variant="excursion"
+          currentLocale="ru"
+        />
+      </MantineProvider>
+    );
+
+    const summary = screen.getByTestId("booking-item-summary");
+    const scroll = screen.getByTestId("simple-booking-scroll");
+    const actions = screen.getByTestId("simple-booking-actions");
+    const send = screen.getByRole("button", { name: /Связаться с офисом/i });
+
+    expect(summary).toContainElement(screen.getByText("Jungle Park"));
+    expect(summary).toContainElement(screen.getByText("2 часа"));
+    expect(scroll).toHaveStyle({ overflowY: "auto" });
+    expect(actions).toContainElement(send);
+    expect(scroll).not.toContainElement(send);
+    expect(send).toHaveClass("w-full");
+  });
 });

@@ -670,13 +670,13 @@ ${comments ? `Дополнительная информация: ${comments}` : 
           padding: 0,
           display: "flex",
           flexDirection: "column",
-          maxHeight: "min(90dvh, 920px)",
+          maxHeight: "min(94dvh, 920px)",
           overflow: "hidden",
         },
         content: {
           width: "min(880px, 95vw)",
           maxWidth: "min(880px, 95vw)",
-          maxHeight: "min(90dvh, 920px)",
+          maxHeight: "min(94dvh, 920px)",
           borderRadius: "12px",
           overflow: "hidden",
           display: "flex",
@@ -685,40 +685,41 @@ ${comments ? `Дополнительная информация: ${comments}` : 
           border: "1px solid #e2e8f0",
         },
         inner: {
-          padding: "max(0.75rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left))",
+          padding: "max(0.25rem, env(safe-area-inset-top)) max(0.25rem, env(safe-area-inset-right)) max(0.25rem, env(safe-area-inset-bottom)) max(0.25rem, env(safe-area-inset-left))",
           alignItems: "center",
         },
       }}
     >
       <Box
-        px="md"
-        pt="md"
-        pb="xs"
+        px={{ base: "xs", sm: "md" }}
+        pt={{ base: 8, sm: "md" }}
+        pb={{ base: 6, sm: "xs" }}
         style={{ flexShrink: 0, borderBottom: "1px solid #edf2f7" }}
       >
         <Group justify="space-between" align="center" wrap="nowrap">
-          <Text size="lg" fw={600} c="#1a202c">
+          <Text size="lg" fw={700} c="#1a202c" className="text-base sm:text-lg">
             {modalTitle}
           </Text>
           <ActionIcon
             type="button"
             variant="subtle"
             color="gray"
-            size={38}
+            size={36}
             radius="xl"
             onClick={onClose}
             aria-label={t.close}
             title={t.close}
+            className="shrink-0 bg-slate-100 hover:bg-slate-200"
           >
-            <IconX size={19} stroke={1.8} />
+            <IconX size={18} stroke={2} />
           </ActionIcon>
         </Group>
         {apartmentCopy ? (
           <Text
             size="xs"
             c="dimmed"
-            mt={6}
-            style={{ lineHeight: 1.4 }}
+            mt={4}
+            style={{ lineHeight: 1.35 }}
             data-testid="apartment-booking-steps"
           >
             {apartmentCopy.steps}
@@ -739,9 +740,9 @@ ${comments ? `Дополнительная информация: ${comments}` : 
       ) : (
         <>
           <Box
-            px="md"
-            pt="sm"
-            pb="md"
+            px={{ base: "xs", sm: "md" }}
+            pt={{ base: 6, sm: "sm" }}
+            pb={{ base: 8, sm: "md" }}
             style={{
               flex: 1,
               minHeight: 0,
@@ -750,43 +751,44 @@ ${comments ? `Дополнительная информация: ${comments}` : 
             }}
             data-testid="simple-booking-scroll"
           >
-            <div className="grid gap-6 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:gap-8">
+            <div className="grid gap-3 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:gap-8">
               <Box
-                p="lg"
+                px={{ base: "xs", sm: "lg" }}
+                py={{ base: 8, sm: "lg" }}
                 className="rounded-lg bg-slate-50"
                 data-testid="booking-item-summary"
               >
-                <Group gap="xs" align="center" mb="sm">
-                  <IconMapPin size={17} color="#3182ce" />
+                <Group gap="xs" align="center" mb={{ base: 4, sm: "sm" }}>
+                  <IconMapPin size={15} color="#3182ce" />
                   <Text size="xs" fw={700} tt="uppercase" c="dimmed">
                     {t.itemName}
                   </Text>
                 </Group>
-                <Text size="xl" fw={700} c="#172554" lh={1.2}>
+                <Text size="xl" fw={700} c="#172554" lh={1.15} className="text-base sm:text-xl">
                   {item.name}
                 </Text>
                 {item.details ? (
-                  <Text size="sm" c="dimmed" mt="sm">
+                  <Text size="xs" c="dimmed" mt={4}>
                     {item.details}
                   </Text>
                 ) : null}
                 {displayedPrice ? (
-                  <Text size="lg" fw={700} c="blue.7" mt="md">
+                  <Text size="lg" fw={700} c="blue.7" mt={{ base: 4, sm: "md" }} className="text-sm sm:text-lg">
                     {displayedPrice}
                   </Text>
                 ) : null}
                 {packageNote ? (
-                  <Text size="xs" c="dimmed" mt="sm" style={{ lineHeight: 1.5 }}>
+                  <Text size="xs" c="dimmed" mt={4} style={{ lineHeight: 1.35 }} className="hidden sm:block">
                     {packageNote}
                   </Text>
                 ) : apartmentCopy && item.price ? (
-                  <Text size="xs" c="dimmed" mt="sm" style={{ lineHeight: 1.5 }}>
+                  <Text size="xs" c="dimmed" mt={4} style={{ lineHeight: 1.35 }} className="hidden sm:block">
                     {apartmentCopy.priceDisclaimer}
                   </Text>
                 ) : null}
               </Box>
 
-              <Stack gap="sm">
+              <Stack gap="sm" className="gap-1.5 sm:gap-3">
                 <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
                   <TextInput
                     label={t.fullName}
@@ -875,23 +877,28 @@ ${comments ? `Дополнительная информация: ${comments}` : 
             </div>
           </Box>
           <Box
-            px="md"
-            py="sm"
+            px={{ base: "xs", sm: "md" }}
+            py={{ base: 8, sm: "sm" }}
             style={{
               flexShrink: 0,
               borderTop: "1px solid #edf2f7",
               background: "#fff",
-              paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
+              paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))",
             }}
             data-testid="simple-booking-actions"
           >
-            <Group justify="space-between">
-              <Button variant="subtle" color="gray" onClick={onClose}>
+            <Group justify="space-between" gap="xs">
+              <Button
+                variant="subtle"
+                color="gray"
+                onClick={onClose}
+                className="hidden sm:flex"
+              >
                 {t.close}
               </Button>
               <Button
                 type="button"
-                className={"test-book"}
+                className="test-book w-full sm:w-auto"
                 leftSection={<IconSend size={16} />}
                 onClick={handleSend}
                 disabled={!isFormValid || isSending}
