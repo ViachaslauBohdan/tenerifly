@@ -65,17 +65,33 @@ describe("SimpleBookingPopup mobile layout", () => {
     expect(scroll).toHaveStyle({ overflowY: "auto" });
   });
 
-  it("shows apartment request steps, disclaimer, and localized country-first phone placeholder", () => {
+  it("defaults the phone country to Spain for apartment, car, and excursion requests", () => {
+    for (const variant of ["apartment", "car", "excursion"] as const) {
+      cleanup();
+      const onClose = vi.fn();
+      render(
+        <MantineProvider>
+          <SimpleBookingPopup
+            opened
+            onClose={onClose}
+            item={{ name: "Tenerife booking" }}
+            mode="contact"
+            variant={variant}
+            currentLocale="ru"
+          />
+        </MantineProvider>
+      );
+
+      expect(screen.getByText("Spain")).toBeInTheDocument();
+    }
+  });
+
+  it("shows apartment request steps and disclaimer", () => {
     renderPopup("apartment");
     expect(screen.getByTestId("apartment-booking-steps")).toHaveTextContent(
       /Вы отправляете запрос/
     );
-    expect(
-      screen.getByText(/Ориентировочная цена/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByPlaceholderText(/Сначала выберите страну/i)
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Ориентировочная цена/i)).toBeInTheDocument();
   });
 
   it("keeps the country list above the booking modal", () => {
@@ -179,5 +195,23 @@ describe("SimpleBookingPopup mobile layout", () => {
     expect(actions).toContainElement(send);
     expect(scroll).not.toContainElement(send);
     expect(send).toHaveClass("w-full");
+  });
+
+  it("restores a previously saved applicant profile on the next open", () => {
+    window.localStorage.setItem(
+      "tenerifly-booking-applicant",
+      JSON.stringify({
+        fullName: "Alex Smith",
+        email: "alex@example.com",
+        phone: "+34612345678",
+        phoneCountry: "ES",
+      })
+    );
+
+    renderPopup("apartment");
+
+    expect(screen.getByDisplayValue("Alex Smith")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("alex@example.com")).toBeInTheDocument();
+    expect(screen.getByText("Spain")).toBeInTheDocument();
   });
 });

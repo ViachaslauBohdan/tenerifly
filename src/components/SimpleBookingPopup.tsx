@@ -32,11 +32,12 @@ import {
   type Country,
 } from "@/components/PhoneNumberInput";
 import type { E164Number } from "libphonenumber-js";
-import {gtagReportConversion} from "@/lib/gtag";
-import {captureUtm} from "@/lib/utm";
-import {stayDateFromPicker} from "@/lib/bitrix24Lead";
+import { gtagReportConversion } from "@/lib/gtag";
+import { captureUtm } from "@/lib/utm";
+import { stayDateFromPicker } from "@/lib/bitrix24Lead";
 import { getApartmentBookingCopy } from "@/lib/apartmentBookingCopy";
 import { getAuthorTourBundle } from "@/lib/authorTours";
+import { readBookingApplicantProfile, saveBookingApplicantProfile } from "@/lib/bookingApplicantProfile";
 
 const SELECT_COUNTRY_FIRST: Partial<Record<Locale, string>> = {
   en: "Select country first",
@@ -79,7 +80,7 @@ export function SimpleBookingPopup({
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [comments, setComments] = useState("");
   const [fullName, setFullName] = useState("");
-  const [phoneCountry, setPhoneCountry] = useState<Country | undefined>();
+  const [phoneCountry, setPhoneCountry] = useState<Country | undefined>("ES");
   const [phone, setPhone] = useState<E164Number | undefined>();
   const [email, setEmail] = useState("");
   const [isSending, setIsSending] = useState(false);
@@ -90,8 +91,11 @@ export function SimpleBookingPopup({
     if (opened) {
       setSendError(null);
       setShowSuccess(false);
-      setPhoneCountry(undefined);
-      setPhone(undefined);
+      const profile = readBookingApplicantProfile();
+      setFullName(profile?.fullName ?? "");
+      setEmail(profile?.email ?? "");
+      setPhoneCountry(profile?.phoneCountry ?? "ES");
+      setPhone(profile?.phone ?? undefined);
     }
   }, [opened]);
 
@@ -326,6 +330,47 @@ export function SimpleBookingPopup({
     },
   };
 
+  const EXCURSION_PLACEHOLDERS: Record<
+    Locale,
+    { fullName: string; email: string; comments: string }
+  > = {
+    en: {
+      fullName: "e.g. Alex Smith",
+      email: "name@email.com",
+      comments: "Number of guests, pickup hotel, special requests",
+    },
+    ru: {
+      fullName: "Например: Алексей Иванов",
+      email: "name@email.com",
+      comments: "Количество гостей, отель для встречи, пожелания",
+    },
+    ua: {
+      fullName: "Наприклад: Олексій Іванов",
+      email: "name@email.com",
+      comments: "Кількість гостей, готель для зустрічі, побажання",
+    },
+    pl: {
+      fullName: "np. Jan Kowalski",
+      email: "name@email.com",
+      comments: "Liczba osób, hotel odbioru, specjalne życzenia",
+    },
+    fr: {
+      fullName: "Ex. Jean Dupont",
+      email: "name@email.com",
+      comments: "Nombre de participants, hôtel, demandes spéciales",
+    },
+    de: {
+      fullName: "z. B. Max Müller",
+      email: "name@email.com",
+      comments: "Teilnehmerzahl, Hotel für Abholung, besondere Wünsche",
+    },
+    es: {
+      fullName: "Ej. Alex García",
+      email: "name@email.com",
+      comments: "Número de personas, hotel de recogida, peticiones",
+    },
+  };
+
   const bookingTranslations = {
     en: {
       title: "Pre-book",
@@ -394,7 +439,7 @@ export function SimpleBookingPopup({
       close: "Zamknij",
       send: "Rezerwuj",
       success:
-        "Dziękujemy za Twoją prośbę o przedwstępną rezerwację. Nasz zespół Tenerife Joy przeanalizuje ją i odpowie wkrótce",
+        "Dziękujemy za Twoją prośbę o przedвstępną rezerwację. Nasz zespół Tenerife Joy przeanalizuje ją i odpowie wkrótce",
       emailError: "Proszę wprowadzić poprawny adres email",
       phoneError:
         "Proszę wprowadzić poprawny numer telefonu (co najmniej 10 cyfr)",
@@ -537,6 +582,10 @@ export function SimpleBookingPopup({
   });
   const selectCountryFirst =
     SELECT_COUNTRY_FIRST[currentLocale] ?? SELECT_COUNTRY_FIRST.en!;
+  const excursionPlaceholders =
+    variant === "excursion"
+      ? EXCURSION_PLACEHOLDERS[currentLocale]
+      : null;
 
   const handleSend = async () => {
     if (!isFormValid) return;
@@ -593,7 +642,12 @@ ${comments ? `Дополнительная информация: ${comments}` : 
 
       if (data.success) {
         setShowSuccess(true);
-        // Reset form after successful submission
+        saveBookingApplicantProfile({
+          fullName: fullName.trim(),
+          email: email.trim(),
+          phone: phone as E164Number,
+          phoneCountry: phoneCountry as Country,
+        });
         setTimeout(() => {
           setShowSuccess(false);
           onClose();
@@ -603,7 +657,7 @@ ${comments ? `Дополнительная информация: ${comments}` : 
           setComments("");
           setFullName("");
           setPhone(undefined);
-          setPhoneCountry(undefined);
+          setPhoneCountry("ES");
           setEmail("");
           gtagReportConversion();
         }, 2000);
