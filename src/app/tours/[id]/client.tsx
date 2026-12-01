@@ -491,12 +491,14 @@ export default function TourDetailPageClient({ tour }: { tour: TourData }) {
             onClose={handleCloseBookingModal}
             item={{
               name: tour.title,
+              details: getDurationText(tour.duration),
               price: tour.price
                 ? `${tour.price.currency} ${tour.price.amount.toLocaleString()}/${tour.price.period || "total"}`
                 : undefined,
               currency: tour.price?.currency,
               contactEmail: tour.contact?.email,
             }}
+            variant="excursion"
             currentLocale={locale}
           />
         )}

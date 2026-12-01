@@ -11,6 +11,8 @@ import {
   TextInput,
   Box,
   Alert,
+  ActionIcon,
+  SimpleGrid,
 } from "@mantine/core";
 import { DatePickerInput, DatesProvider } from "@mantine/dates";
 import type { DatesRangeValue } from "@mantine/dates";
@@ -20,6 +22,7 @@ import {
   IconCalendar,
   IconCheck,
   IconMapPin,
+  IconX,
 } from "@tabler/icons-react";
 import type { Locale } from "@/types/locale";
 import { dayjsLocale, getDateValueFormat } from "@/lib/dateLocale";
@@ -55,10 +58,11 @@ interface SimpleBookingPopupProps {
     contactEmail?: string;
     /** Town or area copied into the CRM district field when it is a real place. */
     district?: string;
+    details?: string;
   };
   mode?: "contact" | "booking";
   /** Apartment, car, or packaged author-tour request. */
-  variant?: "default" | "apartment" | "car" | "package";
+  variant?: "default" | "apartment" | "car" | "package" | "excursion";
   /** Current locale for translations. Defaults to "en" if not provided. */
   currentLocale?: Locale;
 }
@@ -277,6 +281,51 @@ export function SimpleBookingPopup({
     },
   };
 
+  const EXCURSION_COPY: Record<
+    Locale,
+    {
+      itemName: string;
+      selectDates: string;
+      rentPeriodPlaceholder: string;
+    }
+  > = {
+    en: {
+      itemName: "Excursion",
+      selectDates: "Preferred date",
+      rentPeriodPlaceholder: "Choose your preferred date",
+    },
+    ru: {
+      itemName: "Экскурсия",
+      selectDates: "Желаемые даты",
+      rentPeriodPlaceholder: "Выберите удобные даты",
+    },
+    ua: {
+      itemName: "Екскурсія",
+      selectDates: "Бажані дати",
+      rentPeriodPlaceholder: "Оберіть зручні дати",
+    },
+    pl: {
+      itemName: "Wycieczka",
+      selectDates: "Preferowany termin",
+      rentPeriodPlaceholder: "Wybierz preferowany termin",
+    },
+    fr: {
+      itemName: "Excursion",
+      selectDates: "Dates souhaitées",
+      rentPeriodPlaceholder: "Choisissez vos dates",
+    },
+    de: {
+      itemName: "Ausflug",
+      selectDates: "Wunschtermin",
+      rentPeriodPlaceholder: "Wählen Sie Ihren Wunschtermin",
+    },
+    es: {
+      itemName: "Excursión",
+      selectDates: "Fechas preferidas",
+      rentPeriodPlaceholder: "Elija las fechas que prefiera",
+    },
+  };
+
   const bookingTranslations = {
     en: {
       title: "Pre-book",
@@ -464,11 +513,15 @@ export function SimpleBookingPopup({
   };
 
   // Select translations based on mode
-  const translations =
+  const translationBundle =
     mode === "contact" ? contactTranslations : bookingTranslations;
 
   // Use current locale; fallback to English if locale not in map
-  const t = translations[currentLocale] ?? translations.en;
+  const baseCopy = translationBundle[currentLocale] ?? translationBundle.en;
+  const t =
+    variant === "excursion"
+      ? { ...baseCopy, ...EXCURSION_COPY[currentLocale] }
+      : baseCopy;
   const apartmentCopy =
     variant === "apartment" || variant === "car" || variant === "package"
       ? getApartmentBookingCopy(currentLocale)
@@ -597,12 +650,18 @@ ${comments ? `Дополнительная информация: ${comments}` : 
     label: { fontWeight: 500, color: "#4a5568", marginBottom: "4px" },
   };
 
+  const displayedPrice = item.price
+    ? variant === "package" || item.price.startsWith("≈")
+      ? item.price
+      : `≈ ${item.price}`
+    : null;
+
   return (
     <Modal
       opened={opened}
       onClose={onClose}
       title={null}
-      size="md"
+      size="xl"
       centered
       withCloseButton={false}
       zIndex={1100}
@@ -615,7 +674,8 @@ ${comments ? `Дополнительная информация: ${comments}` : 
           overflow: "hidden",
         },
         content: {
-          maxWidth: "min(520px, 95vw)",
+          width: "min(880px, 95vw)",
+          maxWidth: "min(880px, 95vw)",
           maxHeight: "min(90dvh, 920px)",
           borderRadius: "12px",
           overflow: "hidden",
@@ -636,13 +696,22 @@ ${comments ? `Дополнительная информация: ${comments}` : 
         pb="xs"
         style={{ flexShrink: 0, borderBottom: "1px solid #edf2f7" }}
       >
-        <Group justify="space-between" align="center">
+        <Group justify="space-between" align="center" wrap="nowrap">
           <Text size="lg" fw={600} c="#1a202c">
             {modalTitle}
           </Text>
-          <Button variant="subtle" color="gray" size="sm" onClick={onClose}>
-            ✕
-          </Button>
+          <ActionIcon
+            type="button"
+            variant="subtle"
+            color="gray"
+            size={38}
+            radius="xl"
+            onClick={onClose}
+            aria-label={t.close}
+            title={t.close}
+          >
+            <IconX size={19} stroke={1.8} />
+          </ActionIcon>
         </Group>
         {apartmentCopy ? (
           <Text
@@ -681,116 +750,129 @@ ${comments ? `Дополнительная информация: ${comments}` : 
             }}
             data-testid="simple-booking-scroll"
           >
-            <Stack gap="sm">
-              <Group gap="xs" mb={4} align="flex-start" wrap="nowrap">
-                <IconMapPin size={16} color="#3182ce" style={{ marginTop: 2 }} />
-                <div>
-                  <Text size="sm" fw={500} c="dimmed">
-                    {item.name}
-                    {item.price
-                      ? ` · ${
-                          variant === "package" || item.price.startsWith("≈")
-                            ? item.price
-                            : `≈ ${item.price}`
-                        }`
-                      : ""}
-                  </Text>
-                  {packageNote ? (
-                    <Text size="xs" c="dimmed" mt={4} style={{ lineHeight: 1.35 }}>
-                      {packageNote}
-                    </Text>
-                  ) : apartmentCopy && item.price ? (
-                    <Text size="xs" c="dimmed" mt={4} style={{ lineHeight: 1.35 }}>
-                      {apartmentCopy.priceDisclaimer}
-                    </Text>
-                  ) : null}
-                </div>
-              </Group>
-              <TextInput
-                label={t.fullName}
-                placeholder={t.fullName}
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                required
-                withAsterisk
-                styles={inputStyles}
-              />
-              <PhoneNumberInput
-                label={t.phone}
-                required
-                country={phoneCountry}
-                value={phone}
-                onCountryChange={setPhoneCountry}
-                onChange={setPhone}
-                placeholder="612 345 678"
-                emptyCountryPlaceholder={selectCountryFirst}
-                error={
-                  (phone || phoneCountry) && !phoneIsValid
-                    ? t.phoneError
-                    : undefined
-                }
-                styles={inputStyles}
-              />
-              <TextInput
-                label={t.email}
-                placeholder={t.email}
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                withAsterisk
-                error={email && !isValidEmail(email) ? t.emailError : undefined}
-                styles={inputStyles}
-              />
-              <DatesProvider
-                settings={{
-                  locale: dayjsLocale(currentLocale),
-                  firstDayOfWeek: 1,
-                  weekendDays: [0, 6],
-                }}
+            <div className="grid gap-6 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:gap-8">
+              <Box
+                p="lg"
+                className="rounded-lg bg-slate-50"
+                data-testid="booking-item-summary"
               >
-                <DatePickerInput
-                  type="range"
-                  label={t.selectDates}
-                  placeholder={t.rentPeriodPlaceholder}
-                  value={[startDate, endDate]}
-                  onChange={(range: DatesRangeValue) => {
-                    const [start, end] = range ?? [null, null];
-                    setStartDate(start);
-                    setEndDate(end);
-                  }}
-                  leftSection={<IconCalendar size={16} />}
-                  clearable
-                  allowSingleDateInRange
-                  numberOfColumns={isWideDatePicker ? 2 : 1}
-                  valueFormat={getDateValueFormat(currentLocale)}
-                  minDate={new Date()}
-                  maxDate={
-                    new Date(new Date().getFullYear() + 1, 11, 31)
+                <Group gap="xs" align="center" mb="sm">
+                  <IconMapPin size={17} color="#3182ce" />
+                  <Text size="xs" fw={700} tt="uppercase" c="dimmed">
+                    {t.itemName}
+                  </Text>
+                </Group>
+                <Text size="xl" fw={700} c="#172554" lh={1.2}>
+                  {item.name}
+                </Text>
+                {item.details ? (
+                  <Text size="sm" c="dimmed" mt="sm">
+                    {item.details}
+                  </Text>
+                ) : null}
+                {displayedPrice ? (
+                  <Text size="lg" fw={700} c="blue.7" mt="md">
+                    {displayedPrice}
+                  </Text>
+                ) : null}
+                {packageNote ? (
+                  <Text size="xs" c="dimmed" mt="sm" style={{ lineHeight: 1.5 }}>
+                    {packageNote}
+                  </Text>
+                ) : apartmentCopy && item.price ? (
+                  <Text size="xs" c="dimmed" mt="sm" style={{ lineHeight: 1.5 }}>
+                    {apartmentCopy.priceDisclaimer}
+                  </Text>
+                ) : null}
+              </Box>
+
+              <Stack gap="sm">
+                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+                  <TextInput
+                    label={t.fullName}
+                    placeholder={t.fullName}
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    required
+                    withAsterisk
+                    styles={inputStyles}
+                  />
+                  <TextInput
+                    label={t.email}
+                    placeholder={t.email}
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    withAsterisk
+                    error={email && !isValidEmail(email) ? t.emailError : undefined}
+                    styles={inputStyles}
+                  />
+                </SimpleGrid>
+                <PhoneNumberInput
+                  label={t.phone}
+                  required
+                  country={phoneCountry}
+                  value={phone}
+                  onCountryChange={setPhoneCountry}
+                  onChange={setPhone}
+                  placeholder="612 345 678"
+                  emptyCountryPlaceholder={selectCountryFirst}
+                  error={
+                    (phone || phoneCountry) && !phoneIsValid
+                      ? t.phoneError
+                      : undefined
                   }
-                  popoverProps={{ withinPortal: true, zIndex: 1200 }}
                   styles={inputStyles}
                 />
-              </DatesProvider>
-              <Textarea
-                label={t.comments}
-                placeholder={t.commentsPlaceholder}
-                value={comments}
-                onChange={(e) => setComments(e.target.value)}
-                minRows={2}
-                maxRows={3}
-                autosize
-                styles={{
-                  ...inputStyles,
-                  input: { ...inputStyles.input, resize: "none" },
-                }}
-              />
-              {sendError && (
-                <Alert color="red" variant="light">
-                  {sendError}
-                </Alert>
-              )}
-            </Stack>
+                <DatesProvider
+                  settings={{
+                    locale: dayjsLocale(currentLocale),
+                    firstDayOfWeek: 1,
+                    weekendDays: [0, 6],
+                  }}
+                >
+                  <DatePickerInput
+                    type="range"
+                    label={t.selectDates}
+                    placeholder={t.rentPeriodPlaceholder}
+                    value={[startDate, endDate]}
+                    onChange={(range: DatesRangeValue) => {
+                      const [start, end] = range ?? [null, null];
+                      setStartDate(start);
+                      setEndDate(end);
+                    }}
+                    leftSection={<IconCalendar size={16} />}
+                    clearable
+                    allowSingleDateInRange
+                    numberOfColumns={isWideDatePicker ? 2 : 1}
+                    valueFormat={getDateValueFormat(currentLocale)}
+                    minDate={new Date()}
+                    maxDate={new Date(new Date().getFullYear() + 1, 11, 31)}
+                    popoverProps={{ withinPortal: true, zIndex: 1200 }}
+                    styles={inputStyles}
+                  />
+                </DatesProvider>
+                <Textarea
+                  label={t.comments}
+                  placeholder={t.commentsPlaceholder}
+                  value={comments}
+                  onChange={(e) => setComments(e.currentTarget.value)}
+                  minRows={2}
+                  maxRows={3}
+                  autosize
+                  styles={{
+                    ...inputStyles,
+                    input: { ...inputStyles.input, resize: "none" },
+                  }}
+                />
+                {sendError && (
+                  <Alert color="red" variant="light">
+                    {sendError}
+                  </Alert>
+                )}
+              </Stack>
+            </div>
           </Box>
           <Box
             px="md"

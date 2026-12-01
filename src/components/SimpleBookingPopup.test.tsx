@@ -119,4 +119,38 @@ describe("SimpleBookingPopup mobile layout", () => {
       /Вы отправляете запрос/
     );
   });
+
+  it("shows excursion details, preferred-date wording, and an accessible close icon", () => {
+    render(
+      <MantineProvider>
+        <SimpleBookingPopup
+          opened
+          onClose={vi.fn()}
+          item={{
+            name: "Jungle Park",
+            details: "2 часа",
+            price: "€42/person",
+          }}
+          mode="contact"
+          variant="excursion"
+          currentLocale="ru"
+        />
+      </MantineProvider>
+    );
+
+    expect(screen.getByTestId("booking-item-summary")).toHaveTextContent(
+      "Экскурсия"
+    );
+    expect(screen.getByTestId("booking-item-summary")).toHaveTextContent(
+      "Jungle Park"
+    );
+    expect(screen.getByTestId("booking-item-summary")).toHaveTextContent(
+      "2 часа"
+    );
+    expect(screen.getByLabelText("Желаемые даты")).toBeInTheDocument();
+    expect(screen.getByLabelText("Закрыть")).toContainElement(
+      screen.getByLabelText("Закрыть").querySelector("svg")
+    );
+    expect(screen.queryByText("✕")).not.toBeInTheDocument();
+  });
 });
