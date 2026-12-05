@@ -69,13 +69,19 @@ describe("best things to do in Tenerife", () => {
     const path = `/blog/${GUIDE_SLUG}`;
     const languages = hreflangAlternates(path);
     expect(Object.keys(languages).sort()).toEqual(
-      [...LOCALES.map((locale) => locale.code), "x-default"].sort()
+      [
+        ...LOCALES.map((locale) =>
+          locale.code === "ua" ? "uk-UA" : locale.code
+        ),
+        "x-default",
+      ].sort()
     );
     expect(languages["x-default"]).toBe(languages.en);
     for (const locale of LOCALES) {
       const metadata = buildArticleMetadata(locale.code, GUIDE_SLUG);
+      const hreflang = locale.code === "ua" ? "uk-UA" : locale.code;
       const canonical = metadata.alternates?.canonical;
-      expect(canonical).toBe(languages[locale.code]);
+      expect(canonical).toBe(languages[hreflang]);
       expect(canonical).toContain(`/${locale.code}/blog/${GUIDE_SLUG}`);
       expect(metadata.alternates?.languages).toEqual(languages);
     }
