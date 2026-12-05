@@ -9,7 +9,7 @@ interface FilterPanelProps {
     bedrooms: string;
     maxGuests: string;
   };
-  onFilterChange: (key: string, value: any) => void;
+  onFilterChange: (key: string, value: string | boolean | [number, number]) => void;
   onReset: () => void;
 }
 

@@ -1,5 +1,5 @@
 import { Locale } from "@/types/locale";
-import { getExchangeRates, convertCurrency } from "@/services/exchangeRatesAPI";
+import { convertCurrency } from "@/services/exchangeRatesAPI";
 
 // Валюты по локалям
 const localeCurrencies: Record<Locale, string> = {

@@ -2,7 +2,7 @@ import React from "react";
 import { X } from "lucide-react";
 
 interface ActiveFiltersProps {
-  filters: Record<string, any>;
+  filters: Record<string, unknown>;
   onRemoveFilter: (key: string) => void;
   onClearAll: () => void;
   translations: {
@@ -18,7 +18,7 @@ export const ActiveFilters: React.FC<ActiveFiltersProps> = ({
   translations,
 }) => {
   // Получаем только активные (непустые) фильтры
-  const activeFilters = Object.entries(filters).filter(([key, value]) => {
+  const activeFilters = Object.entries(filters).filter(([, value]) => {
     if (value === undefined || value === null || value === "") return false;
     if (typeof value === "boolean" && !value) return false;
     if (Array.isArray(value) && value.length === 0) return false;
@@ -29,7 +29,7 @@ export const ActiveFilters: React.FC<ActiveFiltersProps> = ({
     return null;
   }
 
-  const formatFilterValue = (key: string, value: any): string => {
+  const formatFilterValue = (value: unknown): string => {
     if (typeof value === "boolean") {
       return value ? "Да" : "Нет";
     }
@@ -39,7 +39,7 @@ export const ActiveFilters: React.FC<ActiveFiltersProps> = ({
     if (Array.isArray(value)) {
       return value.join(" - ");
     }
-    return value.toString();
+    return String(value);
   };
 
   const getFilterLabel = (key: string): string => {
@@ -122,7 +122,7 @@ export const ActiveFilters: React.FC<ActiveFiltersProps> = ({
             className="inline-flex items-center gap-1 px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm"
           >
             <span className="font-medium">{getFilterLabel(key)}:</span>
-            <span>{formatFilterValue(key, value)}</span>
+            <span>{formatFilterValue(value)}</span>
             <button
               onClick={() => onRemoveFilter(key)}
               className="ml-1 hover:bg-blue-200 rounded-full p-0.5"

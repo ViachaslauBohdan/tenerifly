@@ -1,5 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import Link from "next/link";
 import { AtlanticoTourDetail } from "./AtlanticoTourDetail";
 
 vi.mock("@/hooks/useTranslation", () => ({
@@ -10,7 +11,7 @@ vi.mock("@/hooks/useTranslation", () => ({
 }));
 
 vi.mock("@/components/CatalogBackLink", () => ({
-  CatalogBackLink: ({ label }: { label: string }) => <a href="/tours">{label}</a>,
+  CatalogBackLink: ({ label }: { label: string }) => <Link href="/tours">{label}</Link>,
 }));
 
 vi.mock("@/components/CatalogDetailShell", () => ({

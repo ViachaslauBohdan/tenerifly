@@ -24,14 +24,11 @@ import {
   IconBath,
   IconRuler,
   IconMapPin,
-  IconCar,
   IconBrandWhatsapp,
-  IconSearch,
   IconFilter,
   IconEye
 } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
-import { useTranslation } from '@/hooks/useTranslation';
 import { openWhatsApp } from '@/utils/whatsapp';
 import { propertiesAPI } from '@/services/api';
 import { Property } from '@/types/strapi';
@@ -41,6 +38,18 @@ import { BackToHome } from '@/components/BackToHome';
 interface AccommodationPageContentProps {
   params: Promise<{ locale: Locale }>;
 }
+
+type AccommodationData = Awaited<ReturnType<typeof propertiesAPI.getAll>>["data"][number] & {
+  specifications: Awaited<ReturnType<typeof propertiesAPI.getAll>>["data"][number]["specifications"] & {
+    furnished?: boolean;
+  };
+  features?: {
+    has_garage?: boolean;
+    has_pool?: boolean;
+    has_garden?: boolean;
+    has_terrace?: boolean;
+  };
+};
 
 interface PropertyFilters {
   city: string;
@@ -60,10 +69,9 @@ interface PropertyFilters {
 
 export function AccommodationPageContent({ params }: AccommodationPageContentProps) {
   const router = useRouter();
-  const { t } = useTranslation();
   const [mounted, setMounted] = useState(false);
   const [currentLocale, setCurrentLocale] = useState<Locale>('en');
-  const [properties, setProperties] = useState<Property[]>([]);
+  const [properties, setProperties] = useState<AccommodationData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);

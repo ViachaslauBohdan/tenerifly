@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { carsAPI } from '@/services/api';
-import { Car } from '@/types/strapi';
 import { Locale } from '@/types/locale';
 import { openWhatsApp } from '@/utils/whatsapp';
 import { carTransmissionLabel } from '@/lib/carSpecLabels';
@@ -10,6 +9,10 @@ import { carTransmissionLabel } from '@/lib/carSpecLabels';
 interface ClassicCarsPageClientProps {
   params: Promise<{ locale: Locale }>;
 }
+
+type ClassicCarData = Awaited<ReturnType<typeof carsAPI.getAll>>["data"][number] & {
+  short_description?: string;
+};
 
 const getLoadingText = (locale: Locale): string => {
   const texts = {
@@ -41,7 +44,7 @@ const getResetFiltersText = (locale: Locale): string => {
 export function ClassicCarsPageClient({ params }: ClassicCarsPageClientProps) {
   const [mounted, setMounted] = useState(false);
   const [currentLocale, setCurrentLocale] = useState<Locale>('en');
-  const [cars, setCars] = useState<Car[]>([]);
+  const [cars, setCars] = useState<ClassicCarData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -190,64 +193,6 @@ export function ClassicCarsPageClient({ params }: ClassicCarsPageClientProps) {
     }
   }, [currentLocale, filters, page]);
 
-  // Функция для преобразования фильтров в формат API
-  const buildApiFilters = useCallback((filterValues: typeof filters) => {
-    const apiFilters: Record<string, any> = {};
-
-    if (filterValues.make) {
-      apiFilters['specifications.make'] = { $containsi: filterValues.make };
-    }
-
-    if (filterValues.model) {
-      apiFilters['specifications.model'] = { $containsi: filterValues.model };
-    }
-
-    if (filterValues.year) {
-      apiFilters['specifications.year'] = { $eq: parseInt(filterValues.year) };
-    }
-
-    if (filterValues.priceRange[0] > 0 || filterValues.priceRange[1] < 200) {
-      apiFilters['rental_prices.day_1'] = {
-        $gte: filterValues.priceRange[0],
-        $lte: filterValues.priceRange[1]
-      };
-    }
-
-    if (filterValues.fuelType) {
-      apiFilters['specifications.fuel'] = { $eq: filterValues.fuelType };
-    }
-
-    if (filterValues.transmission) {
-      apiFilters['specifications.transmission'] = { $eq: filterValues.transmission };
-    }
-
-    if (filterValues.bodyType) {
-      apiFilters['specifications.body_type'] = { $eq: filterValues.bodyType };
-    }
-
-    if (filterValues.color) {
-      apiFilters['specifications.color'] = { $containsi: filterValues.color };
-    }
-
-    if (filterValues.location) {
-      apiFilters['location'] = { $containsi: filterValues.location };
-    }
-
-    if (filterValues.airConditioning) {
-      apiFilters['features.air_conditioning'] = { $eq: true };
-    }
-
-    if (filterValues.backupCamera) {
-      apiFilters['features.backup_camera'] = { $eq: true };
-    }
-
-    if (filterValues.multimediaSystem) {
-      apiFilters['features.bluetooth'] = { $eq: true };
-    }
-
-    return apiFilters;
-  }, []);
-
   useEffect(() => {
     if (mounted) {
       fetchCars();
@@ -283,7 +228,7 @@ export function ClassicCarsPageClient({ params }: ClassicCarsPageClientProps) {
   };
 
   // Обработка контакта
-  const handleContact = (car: Car) => {
+  const handleContact = (car: ClassicCarData) => {
     const make = car.specifications?.make || '';
     const model = car.specifications?.model || '';
     const price = car.rental_prices?.day_1 ? `€${car.rental_prices.day_1}/день` : 'Цена по запросу';
@@ -297,7 +242,7 @@ export function ClassicCarsPageClient({ params }: ClassicCarsPageClientProps) {
   };
 
   // Получение URL изображения
-  const getImageUrl = (car: Car): string => {
+  const getImageUrl = (car: ClassicCarData): string => {
     const STRAPI_URL = 'http://127.0.0.1:1337';
 
     if (car.images && car.images.length > 0) {

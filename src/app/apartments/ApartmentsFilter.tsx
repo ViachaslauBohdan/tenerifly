@@ -8,13 +8,39 @@ import { catalogSearchQuery, matchesCatalogName } from "@/lib/catalogSearch";
 // Используем ApartmentFilterParams из utils
 type FilterState = ApartmentFilterParams;
 
-interface ApartmentsFilterProps {
+interface ApartmentFilterRecord {
+  id: number;
+  title: string;
+  category?: string;
+  type?: string;
+  property_status?: string;
+  price?: { amount?: number } | null;
+  specifications?: {
+    bedrooms?: number;
+    total_area?: number;
+    floor?: number;
+    year_built?: number | null;
+  } | null;
+  location?: { city?: string; region?: string } | null;
+  features?: {
+    has_terrace?: boolean;
+    has_garden?: boolean;
+    has_garage?: boolean;
+    furnished?: boolean;
+    has_air_conditioning?: boolean;
+    has_internet?: boolean;
+    has_heating?: boolean;
+    has_security?: boolean;
+  } | null;
+}
+
+interface ApartmentsFilterProps<T extends ApartmentFilterRecord> {
   filters: FilterState;
   onFilterChange: (key: string, value: string | boolean) => void;
   onResetFilters: () => void;
-  onApartmentsUpdate: (apartments: any[]) => void;
+  onApartmentsUpdate: (apartments: T[]) => void;
   translations: Record<string, string>;
-  allApartments: any[]; // Добавляем проп для всех апартаментов
+  allApartments: T[];
 }
 
 interface FilterOptions {
@@ -24,14 +50,14 @@ interface FilterOptions {
   conditions: string[];
 }
 
-export default function ApartmentsFilter({
+export default function ApartmentsFilter<T extends ApartmentFilterRecord>({
   filters,
   onFilterChange,
   onResetFilters,
   onApartmentsUpdate,
   translations: t,
-  allApartments, // Используем переданные данные
-}: ApartmentsFilterProps) {
+  allApartments,
+}: ApartmentsFilterProps<T>) {
   const [filterOptions, setFilterOptions] = useState<FilterOptions>({
     cities: [],
     districts: [],
@@ -80,13 +106,13 @@ export default function ApartmentsFilter({
   // Загрузка опций фильтров из переданных данных
   useEffect(() => {
     if (allApartments && allApartments.length > 0) {
-      const properties: any[] = allApartments;
+      const properties = allApartments;
 
       // Извлекаем уникальные значения для фильтров
       const cities: string[] = [
         ...new Set(
           properties
-            .map((property: any) => property.location?.city)
+            .map((property) => property.location?.city)
             .filter(
               (value): value is string =>
                 Boolean(value) && typeof value === "string"
@@ -97,7 +123,7 @@ export default function ApartmentsFilter({
       const districts: string[] = [
         ...new Set(
           properties
-            .map((property: any) => property.location?.region)
+            .map((property) => property.location?.region)
             .filter(
               (value): value is string =>
                 Boolean(value) && typeof value === "string"
@@ -108,7 +134,7 @@ export default function ApartmentsFilter({
       const propertyTypes: string[] = [
         ...new Set(
           properties
-            .map((property: any) => property.category)
+            .map((property) => property.category)
             .filter(
               (value): value is string =>
                 Boolean(value) && typeof value === "string"
@@ -129,7 +155,7 @@ export default function ApartmentsFilter({
 
   // Мемоизированная функция фильтрации
   const applyFiltersToData = useCallback(
-    (apartments: any[], filterState: FilterState): any[] => {
+    (apartments: T[], filterState: FilterState): T[] => {
       const query = catalogSearchQuery(filterState.q);
       return apartments.filter((property) => {
         if (!matchesCatalogName(query, property.title)) {

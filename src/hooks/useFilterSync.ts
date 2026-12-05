@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import {
   BaseFilterParams,
   filtersToUrlParams,
@@ -20,7 +20,6 @@ export const useFilterSync = ({
   onFiltersChanged,
 }: UseFilterSyncOptions) => {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const pathname = usePathname();
 
   // Получаем локаль из пути

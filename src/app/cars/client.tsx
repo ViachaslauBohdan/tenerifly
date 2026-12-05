@@ -102,7 +102,7 @@ function carFiltersFromSearchParams(
   };
 }
 
-interface CarData {
+export interface CarData {
   id: number;
   documentId: string;
   title: string;
@@ -151,6 +151,7 @@ interface CarData {
     bluetooth: boolean;
     navigation: boolean;
     parking_sensors: boolean;
+    backup_camera?: boolean;
     other_features?: string;
   } | null;
   location?: {

@@ -72,7 +72,8 @@ describe("POST /api/admin/properties/import", () => {
     vi.mocked(cookies).mockResolvedValue(
       cookieJar(adminSessionToken("correct-horse")) as never
     );
-    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      void _input;
       const method = init?.method || "GET";
       if (method === "GET") {
         return new Response(JSON.stringify({ data: [] }), { status: 200 });

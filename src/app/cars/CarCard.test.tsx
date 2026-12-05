@@ -98,7 +98,7 @@ describe("CarCard transmission locale", () => {
         cars={[
           {
             ...automaticCar,
-            rental_prices: { day_1: 0, month: 0, currency: "EUR" },
+            rental_prices: { day_1: 0, currency: "EUR" },
           },
         ]}
       />

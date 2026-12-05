@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { CatalogFilterMoreToggle } from "@/components/CatalogFilterMoreToggle";
 import { catalogSearchQuery, matchesCatalogSearch } from "@/lib/catalogSearch";
 import { carSeatsFilterLabel, carTransmissionLabel } from "@/lib/carSpecLabels";
+import carsTranslations from "@/i18n/cars.json";
 
 interface FilterState {
   brand: string;
@@ -32,29 +33,12 @@ interface FilterState {
   q: string;
 }
 
-interface CarsFilterProps {
-  filters: FilterState;
-  onFilterChange: (key: string, value: string | boolean) => void;
-  onResetFilters: () => void;
-  onCarsUpdate: (cars: any[]) => void;
-  translations: any;
-  locale?: string;
-  allCars: any[]; // Добавляем проп для всех автомобилей
-}
-
-interface FilterOptions {
-  brands: string[];
-  models: string[];
-  fuels: string[];
-  transmissions: string[];
-  seats: string[];
-}
-
-// Интерфейс для данных автомобиля из API
-interface CarData {
+export interface CarFilterRecord {
   id: number;
-  documentId: string;
   title: string;
+  description?: string;
+  type?: string;
+  car_status?: string;
   specifications?: {
     make?: string;
     model?: string;
@@ -67,29 +51,45 @@ interface CarData {
     doors?: number;
     seats?: number;
     body_type?: string;
-    [key: string]: any;
-  };
-  location?: {
-    city?: string;
-    region?: string;
-    [key: string]: any;
-  };
-  rental_prices?: {
-    day_1?: number;
-    [key: string]: any;
-  };
+  } | null;
+  location?: { city?: string; region?: string | null } | null;
+  rental_prices?: { day_1?: number } | null;
   features?: {
     air_conditioning?: boolean;
     parking_sensors?: boolean;
     bluetooth?: boolean;
-    [key: string]: any;
-  };
-  type?: string;
-  car_status?: string;
-  [key: string]: any;
+  } | null;
 }
 
-export default function CarsFilter({
+type CarsTranslationKey = Exclude<
+  keyof (typeof carsTranslations)["en"],
+  "tenerifeLocations"
+>;
+export type CarsTranslations = Partial<Record<CarsTranslationKey, string>>;
+
+function isCarsTranslationKey(key: string): key is CarsTranslationKey {
+  return key !== "tenerifeLocations" && key in carsTranslations.en;
+}
+
+interface CarsFilterProps<T extends CarFilterRecord> {
+  filters: FilterState;
+  onFilterChange: (key: string, value: string | boolean) => void;
+  onResetFilters: () => void;
+  onCarsUpdate: (cars: T[]) => void;
+  translations: CarsTranslations;
+  locale?: string;
+  allCars: T[];
+}
+
+interface FilterOptions {
+  brands: string[];
+  models: string[];
+  fuels: string[];
+  transmissions: string[];
+  seats: string[];
+}
+
+export default function CarsFilter<T extends CarFilterRecord>({
   filters,
   onFilterChange,
   onResetFilters,
@@ -97,7 +97,7 @@ export default function CarsFilter({
   translations: t,
   locale = "en",
   allCars,
-}: CarsFilterProps) {
+}: CarsFilterProps<T>) {
   const [filterOptions, setFilterOptions] = useState<FilterOptions>({
     brands: [],
     models: [],
@@ -132,13 +132,13 @@ export default function CarsFilter({
   // Загрузка опций фильтров из переданных данных
   useEffect(() => {
     if (allCars && allCars.length > 0) {
-      const cars: CarData[] = allCars;
+      const cars = allCars;
 
       // Извлекаем уникальные значения для фильтров
       const brands: string[] = [
         ...new Set(
           cars
-            .map((car: CarData) => car.specifications?.make)
+            .map((car) => car.specifications?.make)
             .filter(
               (value): value is string =>
                 Boolean(value) && typeof value === "string"
@@ -149,7 +149,7 @@ export default function CarsFilter({
       const models: string[] = [
         ...new Set(
           cars
-            .map((car: CarData) => car.specifications?.model)
+            .map((car) => car.specifications?.model)
             .filter(
               (value): value is string =>
                 Boolean(value) && typeof value === "string"
@@ -160,7 +160,7 @@ export default function CarsFilter({
       const fuels: string[] = [
         ...new Set(
           cars
-            .map((car: CarData) => car.specifications?.fuel)
+            .map((car) => car.specifications?.fuel)
             .filter(
               (value): value is string =>
                 Boolean(value) && typeof value === "string"
@@ -171,7 +171,7 @@ export default function CarsFilter({
       const transmissions: string[] = [
         ...new Set(
           cars
-            .map((car: CarData) => car.specifications?.transmission)
+            .map((car) => car.specifications?.transmission)
             .filter(
               (value): value is string =>
                 Boolean(value) && typeof value === "string"
@@ -182,7 +182,7 @@ export default function CarsFilter({
       const seats: string[] = [
         ...new Set(
           cars
-            .map((car: CarData) => car.specifications?.seats)
+            .map((car) => car.specifications?.seats)
             .filter((value): value is number => typeof value === "number")
             .map((value) => String(value))
         ),
@@ -200,7 +200,7 @@ export default function CarsFilter({
 
   // Мемоизированная функция фильтрации
   const applyFiltersToData = useCallback(
-    (cars: CarData[], filterState: FilterState): CarData[] => {
+    (cars: T[], filterState: FilterState): T[] => {
       const query = catalogSearchQuery(filterState.q);
       return cars.filter((car) => {
         if (
@@ -390,7 +390,7 @@ export default function CarsFilter({
   const visibleModels = filters.brand
     ? [
         ...new Set(
-          (allCars as CarData[])
+          allCars
             .filter((car) => car.specifications?.make === filters.brand)
             .map((car) => car.specifications?.model)
             .filter((value): value is string => Boolean(value))
@@ -404,7 +404,7 @@ export default function CarsFilter({
 
   const fuelLabel = (value: string) => {
     const key = value.trim().toLowerCase();
-    return t?.[key] || value;
+    return (isCarsTranslationKey(key) && t[key]) || value;
   };
 
   return (
@@ -466,8 +466,8 @@ export default function CarsFilter({
 
         <CatalogFilterMoreToggle
           expanded={filtersExpanded}
-          showMoreLabel={t.showMoreFilters}
-          showLessLabel={t.showLessFilters}
+          showMoreLabel={t.showMoreFilters ?? ""}
+          showLessLabel={t.showLessFilters ?? ""}
           onToggle={() => setFiltersExpanded((open) => !open)}
           className="h-11 shrink-0 rounded-xl border border-slate-200 px-4 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
         />

@@ -20,8 +20,8 @@ export interface FilterConfig {
 
 export interface FilterPanelProps {
   config: FilterConfig[];
-  values: Record<string, any>;
-  onChange: (id: string, value: any) => void;
+  values: Record<string, string | string[] | [number, number] | null | undefined>;
+  onChange: (id: string, value: string | [number, number] | null) => void;
   onReset: () => void;
 }
 
@@ -34,7 +34,13 @@ export function FilterPanel({ config, values, onChange, onReset }: FilterPanelPr
           Filters
         </Text>
 
-        {config.map((filter) => (
+        {config.map((filter) => {
+          const value = values[filter.id];
+          const rangeValue: [number, number] =
+            Array.isArray(value) && value.length === 2 && value.every((item) => typeof item === 'number')
+              ? [value[0], value[1]]
+              : [filter.min ?? 0, filter.max ?? 100];
+          return (
           <div key={filter.id}>
             <Text size="sm" fw={500} mb="xs">
               {filter.label}
@@ -43,7 +49,7 @@ export function FilterPanel({ config, values, onChange, onReset }: FilterPanelPr
             {filter.type === 'select' && (
               <Select
                 data={filter.options || []}
-                value={values[filter.id]}
+                value={typeof value === 'string' ? value : null}
                 onChange={(value) => onChange(filter.id, value)}
                 clearable
                 placeholder={`Select ${filter.label.toLowerCase()}`}
@@ -55,13 +61,13 @@ export function FilterPanel({ config, values, onChange, onReset }: FilterPanelPr
                 min={filter.min}
                 max={filter.max}
                 step={filter.step}
-                value={values[filter.id]}
+                value={rangeValue}
                 onChange={(value) => onChange(filter.id, value)}
                 label={(value) => `€${value}`}
               />
             )}
           </div>
-        ))}
+        );})}
 
         <Button variant="light" onClick={onReset}>
           Reset Filters

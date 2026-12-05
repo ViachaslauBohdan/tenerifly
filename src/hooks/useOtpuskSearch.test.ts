@@ -144,7 +144,7 @@ describe("useOtpuskSearch", () => {
           searchContainer: "#otpusk-world-search-container",
           tourContainer: "#otpusk-world-tour-container",
         }),
-      { initialProps: { language: "ua" as const } }
+      { initialProps: { language: "ua" as "ua" | "de" } }
     );
 
     await waitFor(() => {

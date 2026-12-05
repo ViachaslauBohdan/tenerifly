@@ -5,9 +5,7 @@ import { Container, Grid, Title, Text, Image, Badge, Button, Group, Stack, Paper
 import { Carousel } from '@mantine/carousel';
 import { IconAlertCircle, IconCar, IconUsers, IconGasStation, IconSettings, IconPhone, IconMapPin } from '@tabler/icons-react';
 import { BackToHome } from '@/components/BackToHome';
-import { useTranslation } from '@/hooks/useTranslation';
 import { carsAPI } from '@/services/api';
-import { Car } from '@/types/strapi';
 import { Locale } from '@/types/locale';
 import { carTransmissionLabel } from '@/lib/carSpecLabels';
 
@@ -15,13 +13,16 @@ interface CarDetailPageClientProps {
   params: Promise<{ locale: Locale; id: string }>;
 }
 
+type CarDetailData = Awaited<ReturnType<typeof carsAPI.getById>>["data"] & {
+  short_description?: string;
+};
+
 export function CarDetailPageClient({ params }: CarDetailPageClientProps) {
-  const { t } = useTranslation();
   const [mounted, setMounted] = useState(false);
   const [currentLocale, setCurrentLocale] = useState<Locale>('en');
   const [carId, setCarId] = useState<string>('');
   
-  const [car, setCar] = useState<Car | null>(null);
+  const [car, setCar] = useState<CarDetailData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -272,7 +273,7 @@ export function CarDetailPageClient({ params }: CarDetailPageClientProps) {
                   </Stack>
                 ) : (
                   <Text size="xl" fw={700} ta="center" c="blue.6">
-                    €{car.price?.amount || 'По запросу'}
+                    €{car.price || 'По запросу'}
                   </Text>
                 )}
 

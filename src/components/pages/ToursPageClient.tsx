@@ -6,9 +6,7 @@ import { IconAlertCircle, IconMapPin } from '@tabler/icons-react';
 import { AdvancedFilterPanel } from '@/components/filters/AdvancedFilterPanel';
 import { TourTile } from '@/components/tiles/TourTile';
 import { BackToHome } from '@/components/BackToHome';
-import { useTranslation } from '@/hooks/useTranslation';
 import { toursAPI } from '@/services/api';
-import { Tour } from '@/types/strapi';
 import { Locale } from '@/types/locale';
 import { tourFilters } from '@/config/filters';
 
@@ -16,12 +14,21 @@ interface ToursPageClientProps {
   params: Promise<{ locale: Locale }>;
 }
 
+type TourListData = Awaited<ReturnType<typeof toursAPI.getAll>>["data"][number] & {
+  short_description?: string;
+  rating?: number;
+  difficulty_level?: "easy" | "moderate" | "hard";
+  includes_transport?: boolean;
+  includes_food?: boolean;
+  includes_tickets?: boolean;
+  suitable_for_children?: boolean;
+};
+
 export function ToursPageClient({ params }: ToursPageClientProps) {
-  const { t } = useTranslation();
   const [mounted, setMounted] = useState(false);
   const [currentLocale, setCurrentLocale] = useState<Locale>('en');
   
-  const [tours, setTours] = useState<Tour[]>([]);
+  const [tours, setTours] = useState<TourListData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   
@@ -89,8 +96,6 @@ export function ToursPageClient({ params }: ToursPageClientProps) {
           sortedTours.sort((a, b) => a.price.amount - b.price.amount);
         } else if (sortBy === 'price.amount:desc') {
           sortedTours.sort((a, b) => b.price.amount - a.price.amount);
-        } else if (sortBy === 'rating:desc') {
-          sortedTours.sort((a, b) => (b.rating || 5) - (a.rating || 5));
         }
         
         const totalCount = sortedTours.length;

@@ -60,7 +60,7 @@ const getLoadingPropertiesText = (locale: string) => {
 };
 
 // Определяем интерфейс для недвижимости
-interface PropertyData {
+export interface PropertyData {
   id: number;
   documentId: string;
   title: string;

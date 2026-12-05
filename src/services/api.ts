@@ -15,12 +15,22 @@ import { cmsLocale } from '@/types/locale';
 const API_URL = process.env.NEXT_PUBLIC_STRAPI_API_URL || 'http://localhost:1337/api';
 const API_TOKEN = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
 
+type FilterRange = { min: string | number; max: string | number };
+type FilterValue =
+  | string
+  | number
+  | boolean
+  | Array<string | number>
+  | FilterRange
+  | null
+  | undefined;
+
 // Интерфейс для параметров фильтрации (адаптированный под новую структуру)
 interface FilterParams {
   page?: number;
   pageSize?: number;
   sort?: string;
-  filters?: Record<string, any>;
+  filters?: Record<string, FilterValue>;
   populate?: string;
   locale?: string;
 }
@@ -55,7 +65,13 @@ function buildFilterParams(params: FilterParams = {}): string {
           value.forEach((item, index) => {
             searchParams.append(`filters[${key}][$in][${index}]`, item.toString());
           });
-        } else if (typeof value === 'object' && value.min !== undefined && value.max !== undefined) {
+        } else if (
+          typeof value === "object" &&
+          !Array.isArray(value) &&
+          value !== null &&
+          "min" in value &&
+          "max" in value
+        ) {
           searchParams.append(`filters[${key}][$gte]`, value.min.toString());
           searchParams.append(`filters[${key}][$lte]`, value.max.toString());
         } else if (typeof value === 'boolean') {
@@ -137,7 +153,7 @@ function transformCarToUnified(car: CarLegacy) {
 
 // API для автомобилей (адаптированный для новой структуры)
 export const carsAPI = {
-  getAll: async (locale: string = 'en', filters: Record<string, any> = {}, page: number = 1, pageSize: number = 25): Promise<{ data: any[] }> => {
+  getAll: async (locale: string = 'en', filters: Record<string, FilterValue> = {}, page: number = 1, pageSize: number = 25) => {
     try {
       const params = buildFilterParams({
         locale,
@@ -159,7 +175,7 @@ export const carsAPI = {
     }
   },
 
-  getById: async (id: number | string, locale: string = 'en'): Promise<{ data: any }> => {
+  getById: async (id: number | string, locale: string = 'en') => {
     try {
       const params = buildFilterParams({
         locale,
@@ -178,7 +194,7 @@ export const carsAPI = {
     }
   },
 
-  getFeatured: async (locale: string = 'en'): Promise<{ data: any[] }> => {
+  getFeatured: async (locale: string = 'en') => {
     try {
       const params = buildFilterParams({
         locale,
@@ -214,7 +230,7 @@ export const carsAPI = {
 
 // API для экскурсий (адаптированный под новую структуру)
 export const excursionsAPI = {
-  getAll: async (locale: string = 'en', filters: Record<string, any> = {}, page: number = 1, pageSize: number = 25): Promise<{ data: any[] }> => {
+  getAll: async (locale: string = 'en', filters: Record<string, FilterValue> = {}, page: number = 1, pageSize: number = 25) => {
     try {
       const params = buildFilterParams({
         locale,
@@ -281,7 +297,7 @@ export const excursionsAPI = {
     }
   },
 
-  getById: async (id: number | string, locale: string = 'en'): Promise<{ data: any }> => {
+  getById: async (id: number | string, locale: string = 'en') => {
     try {
       const params = buildFilterParams({
         locale,
@@ -339,7 +355,7 @@ export const excursionsAPI = {
     }
   },
 
-  getFeatured: async (locale: string = 'en'): Promise<{ data: any[] }> => {
+  getFeatured: async (locale: string = 'en') => {
     try {
       const params = buildFilterParams({
         locale,
@@ -371,7 +387,7 @@ export const excursionsAPI = {
 
 // API для недвижимости (адаптированный для новой структуры)
 export const propertiesAPI = {
-  getAll: async (locale: string = 'en', filters: Record<string, any> = {}, page: number = 1, pageSize: number = 25): Promise<{ data: any[] }> => {
+  getAll: async (locale: string = 'en', filters: Record<string, FilterValue> = {}, page: number = 1, pageSize: number = 25) => {
     try {
       const params = buildFilterParams({
         locale,
@@ -426,7 +442,7 @@ export const propertiesAPI = {
     }
   },
 
-  getFeatured: async (locale: string = 'en'): Promise<{ data: any[] }> => {
+  getFeatured: async (locale: string = 'en') => {
     try {
       const params = buildFilterParams({
         locale,
@@ -464,7 +480,7 @@ export const propertiesAPI = {
 
 // API для блога (адаптированный для новой структуры)
 export const blogAPI = {
-  getAll: async (locale: string = 'en'): Promise<{ data: any[] }> => {
+  getAll: async (locale: string = 'en') => {
     try {
       const params = buildFilterParams({
         locale,
@@ -501,7 +517,7 @@ export const blogAPI = {
     }
   },
 
-  getBySlug: async (slug: string, locale: string = 'en'): Promise<{ data: any }> => {
+  getBySlug: async (slug: string, locale: string = 'en') => {
     try {
       const params = buildFilterParams({
         locale,

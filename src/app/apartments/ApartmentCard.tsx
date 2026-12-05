@@ -218,7 +218,7 @@ const ApartmentCard = ({
   }, [providedApartments]);
 
   const router = useRouter();
-  const { createLocaleLink, locale } = useTranslation();
+  const { createLocaleLink } = useTranslation();
 
   const handleViewDetails = (propertyDocumentId: string) => {
     router.push(createLocaleLink(`/apartments/${propertyDocumentId}`));

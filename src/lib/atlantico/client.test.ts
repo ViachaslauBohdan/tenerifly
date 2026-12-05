@@ -63,7 +63,8 @@ describe("Atlantico client (mocked network)", () => {
       "https://atlantico.fallback.invalid"
     );
     vi.resetModules();
-    const fetchMock = vi.fn(async (input: RequestInfo) => {
+    const fetchMock = vi.fn(async (input: RequestInfo, _init: RequestInit) => {
+      void _init;
       const url = String(input);
       expect(url).not.toMatch(REAL_SUPPLIER_HOST);
       if (url.startsWith("https://atlantico.primary.invalid/")) {
@@ -87,7 +88,8 @@ describe("Atlantico client (mocked network)", () => {
   });
 
   it("posts /confirm/ only to the mocked fetch, never a live supplier host", async () => {
-    const fetchMock = vi.fn(async (input: RequestInfo) => {
+    const fetchMock = vi.fn(async (input: RequestInfo, _init: RequestInit) => {
+      void _init;
       const url = String(input);
       expect(url).not.toMatch(REAL_SUPPLIER_HOST);
       expect(url).toBe("https://atlantico.test.invalid/confirm/");
@@ -103,7 +105,7 @@ describe("Atlantico client (mocked network)", () => {
       message: undefined,
     });
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [, init] = fetchMock.mock.calls[0] as [RequestInfo, RequestInit];
+    const [, init] = fetchMock.mock.calls[0];
     expect(init.method).toBe("POST");
     expect(JSON.parse(String(init.body))).toMatchObject({
       userId: "3726",
@@ -190,7 +192,7 @@ describe("Atlantico client (mocked network)", () => {
           ok: false,
           status: 404,
           headers: { get: () => "text/html" },
-          text: async () => "Not Found",
+          text: async (): Promise<string> => "Not Found",
         };
       }
       expect(url).toBe("https://atlantico.fallback.invalid/payment/");
@@ -203,7 +205,7 @@ describe("Atlantico client (mocked network)", () => {
               ? "https://pay.example/checkout/fallback"
               : null,
         },
-        text: async () => "",
+        text: async (): Promise<string> => "",
       };
     });
     vi.stubGlobal("fetch", fetchMock);

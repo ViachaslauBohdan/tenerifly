@@ -1,26 +1,34 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Container, Grid, Title, Text, Image, Badge, Button, Group, Stack, Paper, LoadingOverlay, Alert, Card, List, Divider, rem, Rating } from '@mantine/core';
+import { Container, Grid, Title, Text, Image, Badge, Button, Group, Stack, Paper, LoadingOverlay, Alert, Card, Divider, rem, Rating } from '@mantine/core';
 import { Carousel } from '@mantine/carousel';
 import { IconAlertCircle, IconMapPin, IconClock, IconUsers, IconPhone, IconBabyCarriage } from '@tabler/icons-react';
 import { BackToHome } from '@/components/BackToHome';
-import { useTranslation } from '@/hooks/useTranslation';
 import { toursAPI } from '@/services/api';
-import { Tour } from '@/types/strapi';
 import { Locale } from '@/types/locale';
 
 interface TourDetailPageClientProps {
   params: Promise<{ locale: Locale; id: string }>;
 }
 
+type TourDetailData = Awaited<ReturnType<typeof toursAPI.getById>>["data"] & {
+  difficulty_level?: "easy" | "moderate" | "hard";
+  suitable_for_children?: boolean;
+  rating?: number;
+  reviews_count?: number;
+  short_description?: string;
+  guide_languages?: string[];
+  location?: { city?: string; address?: string } | null;
+  contact?: { phone?: string; email?: string; whatsapp?: string } | null;
+};
+
 export function TourDetailPageClient({ params }: TourDetailPageClientProps) {
-  const { t } = useTranslation();
   const [mounted, setMounted] = useState(false);
   const [currentLocale, setCurrentLocale] = useState<Locale>('en');
   const [tourId, setTourId] = useState<number>(0);
   
-  const [tour, setTour] = useState<Tour | null>(null);
+  const [tour, setTour] = useState<TourDetailData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -200,10 +208,10 @@ export function TourDetailPageClient({ params }: TourDetailPageClientProps) {
                     </Text>
                   </Group>
                 </Grid.Col>
-                {tour.min_age && (
+                {tour.minAge && (
                   <Grid.Col span={6}>
                     <Text size="sm">
-                      <strong>Мин. возраст:</strong> {tour.min_age} лет
+                      <strong>Мин. возраст:</strong> {tour.minAge} лет
                     </Text>
                   </Grid.Col>
                 )}

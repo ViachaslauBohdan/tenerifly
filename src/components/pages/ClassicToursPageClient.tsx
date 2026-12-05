@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { toursAPI } from '@/services/api';
 import { Tour } from '@/types/strapi';
 import { Locale } from '@/types/locale';
 import { openWhatsApp } from '@/utils/whatsapp';
@@ -131,48 +130,6 @@ export function ClassicToursPageClient({ params }: ClassicToursPageClientProps) 
       setLoading(false);
     }
   }, [currentLocale, filters, page]);
-
-  // Функция для преобразования фильтров в формат API
-  const buildApiFilters = useCallback((filterValues: typeof filters) => {
-    const apiFilters: Record<string, any> = {};
-
-    if (filterValues.location) {
-      apiFilters['location.city'] = { $containsi: filterValues.location };
-    }
-
-    if (filterValues.category) {
-      apiFilters.category = { $eq: filterValues.category };
-    }
-
-    if (filterValues.priceRange[0] > 0 || filterValues.priceRange[1] < 1000) {
-      apiFilters['price.amount'] = {
-        $gte: filterValues.priceRange[0],
-        $lte: filterValues.priceRange[1]
-      };
-    }
-
-    if (filterValues.duration) {
-      apiFilters.duration = { $containsi: filterValues.duration };
-    }
-
-    if (filterValues.difficulty) {
-      apiFilters.difficulty_level = { $eq: filterValues.difficulty };
-    }
-
-    if (filterValues.forChildren) {
-      apiFilters.suitable_for_children = { $eq: true };
-    }
-
-    if (filterValues.includesTransport) {
-      apiFilters.includes_transport = { $eq: true };
-    }
-
-    if (filterValues.includesFood) {
-      apiFilters.includes_food = { $eq: true };
-    }
-
-    return apiFilters;
-  }, []);
 
   useEffect(() => {
     if (mounted) {

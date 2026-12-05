@@ -21,11 +21,20 @@ import {
   IconChevronUp,
 } from "@tabler/icons-react";
 
+export type FilterValue =
+  | string
+  | number
+  | boolean
+  | string[]
+  | [number, number]
+  | Date
+  | null;
+
 export interface FilterConfig {
   key: string;
   type: "select" | "multiselect" | "range" | "text" | "boolean" | "date";
   label: string;
-  options?: { value: any; label: string }[];
+  options?: { value: string | number; label: string }[];
   min?: number;
   max?: number;
   step?: number;
@@ -34,8 +43,8 @@ export interface FilterConfig {
 
 export interface AdvancedFilterPanelProps {
   filters: FilterConfig[];
-  values: Record<string, any>;
-  onChange: (values: Record<string, any>) => void;
+  values: Record<string, FilterValue>;
+  onChange: (values: Record<string, FilterValue>) => void;
   onClear: () => void;
 }
 
@@ -47,7 +56,7 @@ export function AdvancedFilterPanel({
 }: AdvancedFilterPanelProps) {
   const [opened, setOpened] = useState(false);
 
-  const handleFilterChange = (key: string, value: any) => {
+  const handleFilterChange = (key: string, value: FilterValue | undefined) => {
     const newValues = { ...values };
 
     if (
@@ -74,8 +83,11 @@ export function AdvancedFilterPanel({
             key={filter.key}
             label={filter.label}
             placeholder={`Выберите ${filter.label.toLowerCase()}`}
-            data={filter.options || []}
-            value={value || null}
+            data={filter.options?.map((option) => ({
+              value: String(option.value),
+              label: option.label,
+            })) || []}
+            value={typeof value === "string" || typeof value === "number" ? String(value) : null}
             onChange={(val) => handleFilterChange(filter.key, val)}
             clearable
           />
@@ -87,8 +99,11 @@ export function AdvancedFilterPanel({
             key={filter.key}
             label={filter.label}
             placeholder={`Выберите ${filter.label.toLowerCase()}`}
-            data={filter.options || []}
-            value={value || []}
+            data={filter.options?.map((option) => ({
+              value: String(option.value),
+              label: option.label,
+            })) || []}
+            value={Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : []}
             onChange={(val) => handleFilterChange(filter.key, val)}
             clearable
           />
@@ -96,7 +111,7 @@ export function AdvancedFilterPanel({
 
       case "range":
         const rangeValue: [number, number] =
-          Array.isArray(value) && value.length === 2
+          Array.isArray(value) && value.length === 2 && value.every((item) => typeof item === "number")
             ? [value[0], value[1]]
             : [filter.min || 0, filter.max || 100];
         return (
@@ -122,7 +137,7 @@ export function AdvancedFilterPanel({
             placeholder={
               filter.placeholder || `Введите ${filter.label.toLowerCase()}`
             }
-            value={value || ""}
+            value={typeof value === "string" || typeof value === "number" ? String(value) : ""}
             onChange={(event) =>
               handleFilterChange(filter.key, event.currentTarget.value)
             }
@@ -147,7 +162,7 @@ export function AdvancedFilterPanel({
             key={filter.key}
             label={filter.label}
             placeholder={`Выберите ${filter.label.toLowerCase()}`}
-            value={value ? new Date(value) : null}
+            value={value instanceof Date ? value : typeof value === "string" || typeof value === "number" ? new Date(value) : null}
             onChange={(date) =>
               handleFilterChange(filter.key, date?.toISOString())
             }

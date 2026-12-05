@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { E164Number } from "libphonenumber-js";
 import {
   isPhoneNumberValid,
   nationalFromE164,
@@ -23,7 +24,7 @@ describe("toE164", () => {
 
 describe("nationalFromE164", () => {
   it("drops the calling code for the input field", () => {
-    expect(nationalFromE164("ES", "+34612345678")).toBe("612345678");
+    expect(nationalFromE164("ES", "+34612345678" as E164Number)).toBe("612345678");
   });
 });
 
@@ -43,11 +44,11 @@ describe("parsePastedPhone", () => {
 
 describe("isPhoneNumberValid", () => {
   it("accepts a valid Spanish mobile", () => {
-    expect(isPhoneNumberValid("ES", "+34612345678")).toBe(true);
+    expect(isPhoneNumberValid("ES", "+34612345678" as E164Number)).toBe(true);
   });
 
   it("rejects a missing or short number", () => {
     expect(isPhoneNumberValid("ES", undefined)).toBe(false);
-    expect(isPhoneNumberValid("ES", "+34612")).toBe(false);
+    expect(isPhoneNumberValid("ES", "+34612" as E164Number)).toBe(false);
   });
 });

@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import {
   Modal,
   Text,
-  TextInput,
   Button,
   Stack,
   Group,
@@ -11,7 +10,6 @@ import {
 import { DateInput } from "@mantine/dates";
 import { IconCalendar, IconMessage, IconSend } from "@tabler/icons-react";
 import { SITE_WHATSAPP_DIGITS } from "@/lib/siteContact";
-import { openWhatsApp } from "@/utils/whatsapp";
 import { Locale } from "@/types/locale";
 
 interface BookingModalProps {
@@ -104,7 +102,6 @@ const translations = {
 export function BookingModal({
   opened,
   onClose,
-  itemType,
   title,
   price,
   currentLocale,
@@ -140,7 +137,7 @@ export function BookingModal({
     };
 
     // Create a custom message for booking
-    const message = createBookingMessage(bookingDetails, currentLocale);
+    const message = createBookingMessage(bookingDetails);
 
     // Send to WhatsApp
     const phoneNumber = SITE_WHATSAPP_DIGITS;
@@ -164,7 +161,12 @@ export function BookingModal({
     }, 2000);
   };
 
-  const createBookingMessage = (details: any, locale: Locale) => {
+  const createBookingMessage = (details: {
+    title: string;
+    price?: string;
+    dateRange: string;
+    comments: string;
+  }) => {
     const baseMessage = `Hi! I would like to book "${details.title}"`;
 
     let message = baseMessage;

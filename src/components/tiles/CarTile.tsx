@@ -1,4 +1,4 @@
-import { Card, Image, Text, Badge, Button, Group, Stack, rem } from '@mantine/core';
+import { Card, Image, Text, Badge, Button, Group, Stack } from '@mantine/core';
 import { IconCar, IconUsers, IconGasStation, IconSettings, IconPhone, IconEye } from '@tabler/icons-react';
 import { Locale } from '@/types/locale';
 import { useRouter } from 'next/navigation';

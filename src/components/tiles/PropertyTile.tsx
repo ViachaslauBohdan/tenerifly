@@ -53,7 +53,6 @@ export function PropertyTile({
   specifications,
   location,
   features,
-  onContact,
   currentLocale = 'en'
 }: PropertyTileProps) {
   const router = useRouter();

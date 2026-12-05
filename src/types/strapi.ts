@@ -108,7 +108,7 @@ export interface TourImage {
   url: string;
   previewUrl: string | null;
   provider: string;
-  provider_metadata: Record<string, any>;
+  provider_metadata: Record<string, unknown>;
   createdAt: string;
   updatedAt: string;
   publishedAt: string;
@@ -230,7 +230,7 @@ export interface CarImage {
   url: string;
   previewUrl: string | null;
   provider: string;
-  provider_metadata: Record<string, any>;
+  provider_metadata: Record<string, unknown>;
   createdAt: string;
   updatedAt: string;
   publishedAt: string;
@@ -334,7 +334,7 @@ export interface PropertySaleTerms {
   hoa_fees: number;
   financing_available: boolean;
   mortgage_available?: boolean;
-  payment_methods?: any;
+  payment_methods?: string[];
 }
 
 export interface Property {

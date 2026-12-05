@@ -81,9 +81,11 @@ describe("sendBitrix24Lead", () => {
 
   it("creates a web lead with the name, phone, and property email", async () => {
     process.env.BITRIX24_WEBHOOK_URL = "https://example.bitrix24.com/rest/1/secret/";
-    const fetchImpl = vi.fn(async () =>
-      new Response(JSON.stringify({ result: 42 }), { status: 200 })
-    );
+    const fetchImpl = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => {
+      void _input;
+      void _init;
+      return new Response(JSON.stringify({ result: 42 }), { status: 200 });
+    });
 
     const result = await sendBitrix24Lead(
       {
@@ -97,9 +99,9 @@ describe("sendBitrix24Lead", () => {
 
     expect(result).toBe(42);
     expect(fetchImpl).toHaveBeenCalledTimes(2);
-    const [url, init] = fetchImpl.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("https://example.bitrix24.com/rest/1/secret/crm.lead.add.json");
-    const body = JSON.parse(String(init.body));
+    const [url, init] = fetchImpl.mock.calls[0];
+    expect(String(url)).toBe("https://example.bitrix24.com/rest/1/secret/crm.lead.add.json");
+    const body = JSON.parse(String(init?.body));
     expect(body.fields).toMatchObject({
       TITLE: "New Pre-Book request - Villa El Duque",
       NAME: "Ana Costa",
@@ -116,9 +118,9 @@ describe("sendBitrix24Lead", () => {
     expect(body.fields.COMMENTS).not.toContain("Ana Costa");
     expect(body.fields.UTM_SOURCE).toBeUndefined();
 
-    const [updateUrl, updateInit] = fetchImpl.mock.calls[1] as [string, RequestInit];
-    expect(updateUrl).toBe("https://example.bitrix24.com/rest/1/secret/crm.lead.update.json");
-    const updateBody = JSON.parse(String(updateInit.body));
+    const [updateUrl, updateInit] = fetchImpl.mock.calls[1];
+    expect(String(updateUrl)).toBe("https://example.bitrix24.com/rest/1/secret/crm.lead.update.json");
+    const updateBody = JSON.parse(String(updateInit?.body));
     expect(updateBody.id).toBe(42);
     expect(updateBody.fields.COMMENTS).toContain("(ID: 42)");
     expect(updateBody.fields.COMMENTS).not.toContain("owner@example.com");
@@ -126,9 +128,11 @@ describe("sendBitrix24Lead", () => {
 
   it("sends campaign tags on the lead fields Bitrix stores for UTM", async () => {
     process.env.BITRIX24_WEBHOOK_URL = "https://example.bitrix24.com/rest/1/secret";
-    const fetchImpl = vi.fn(async () =>
-      new Response(JSON.stringify({ result: 7 }), { status: 200 })
-    );
+    const fetchImpl = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => {
+      void _input;
+      void _init;
+      return new Response(JSON.stringify({ result: 7 }), { status: 200 });
+    });
 
     await sendBitrix24Lead(
       {
@@ -146,7 +150,7 @@ describe("sendBitrix24Lead", () => {
       fetchImpl
     );
 
-    const body = JSON.parse(String((fetchImpl.mock.calls[0] as [string, RequestInit])[1].body));
+    const body = JSON.parse(String(fetchImpl.mock.calls[0][1]?.body));
     expect(body.fields).toMatchObject({
       UTM_SOURCE: "google",
       UTM_MEDIUM: "cpc",
@@ -157,16 +161,18 @@ describe("sendBitrix24Lead", () => {
     expect(body.fields.COMMENTS).not.toContain("utm_source");
     expect(body.fields.COMMENTS).not.toContain("extra");
     const updateBody = JSON.parse(
-      String((fetchImpl.mock.calls[1] as [string, RequestInit])[1].body)
+      String(fetchImpl.mock.calls[1][1]?.body)
     );
     expect(updateBody.fields.COMMENTS).not.toContain("utm_source");
   });
 
   it("sends the portal source, language, customer note, and stay dates", async () => {
     process.env.BITRIX24_WEBHOOK_URL = "https://example.bitrix24.com/rest/1/secret";
-    const fetchImpl = vi.fn(async () =>
-      new Response(JSON.stringify({ result: 8 }), { status: 200 })
-    );
+    const fetchImpl = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => {
+      void _input;
+      void _init;
+      return new Response(JSON.stringify({ result: 8 }), { status: 200 });
+    });
 
     await sendBitrix24Lead(
       {
@@ -183,7 +189,7 @@ describe("sendBitrix24Lead", () => {
       fetchImpl
     );
 
-    const body = JSON.parse(String((fetchImpl.mock.calls[0] as [string, RequestInit])[1].body));
+    const body = JSON.parse(String(fetchImpl.mock.calls[0][1]?.body));
     expect(body.fields).toMatchObject({
       SOURCE_ID: "54",
       SOURCE_DESCRIPTION: "tenerifejoy.com",
@@ -202,7 +208,8 @@ describe("sendBitrix24Lead", () => {
 
   it("keeps the created lead when the comment id cannot be written", async () => {
     process.env.BITRIX24_WEBHOOK_URL = "https://example.bitrix24.com/rest/1/secret";
-    const fetchImpl = vi.fn(async (url: string) => {
+    const fetchImpl = vi.fn(async (url: RequestInfo | URL, _init?: RequestInit) => {
+      void _init;
       if (String(url).includes("crm.lead.update")) {
         return new Response(
           JSON.stringify({ error: "UPDATE_FAILED", error_description: "nope" }),

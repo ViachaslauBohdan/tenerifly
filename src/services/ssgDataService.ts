@@ -1,4 +1,4 @@
-import { cmsLocale, localeContentKey, type Locale } from "@/types/locale";
+import { cmsLocale, type Locale } from "@/types/locale";
 // Сервис для получения данных на сервере для SSG
 
 import {
@@ -673,8 +673,6 @@ export async function getTourById(
   )) as Record<string, unknown> | null;
 
   if (localized) {
-    const localizedName = String(localized.name ?? "").trim();
-    const localizedDescription = String(localized.description ?? "").trim();
     if (cmsKey === "en") {
       return {
         ...normalizeExcursionDocumentToTourCard(localized),

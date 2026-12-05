@@ -114,10 +114,13 @@ describe("ApartmentCard localized copy", () => {
   });
 
   it("fetches the catalog with the mapped CMS locale", async () => {
-    const fetchMock = vi.fn(async () => ({
-      ok: true,
-      json: async () => ({ data: [polishRentProperty] }),
-    }));
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      void input;
+      return {
+        ok: true,
+        json: async () => ({ data: [polishRentProperty] }),
+      };
+    });
     vi.stubGlobal("fetch", fetchMock);
 
     const ApartmentCard = (await import("./ApartmentCard")).default;

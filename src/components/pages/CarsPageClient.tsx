@@ -10,7 +10,7 @@ interface CarsPageClientProps {
 }
 
 export function CarsPageClient({ params, initialCars = [] }: CarsPageClientProps) {
-  const { t, locale } = useTranslation();
+  const { t } = useTranslation();
   const [mounted, setMounted] = useState(false);
   const [currentLocale, setCurrentLocale] = useState<Locale>('en');
   const [cars] = useState(initialCars);

@@ -52,7 +52,7 @@ vi.mock("@/components/home/HomeExcursionsSection", () => ({
 }));
 
 vi.mock("@/components/home/HomeBlogSection", () => ({
-  HomeBlogSection: (props: unknown) => homeBlogSection(props),
+  HomeBlogSection: () => homeBlogSection(),
 }));
 
 vi.mock("@/components/home/HomeFaqSection", () => ({

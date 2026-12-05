@@ -7,7 +7,7 @@ import { openWhatsApp } from '@/utils/whatsapp';
 import { useTranslation } from '@/hooks/useTranslation';
 
 export function WhatsAppButton() {
-  const { locale, t } = useTranslation();
+  const { locale } = useTranslation();
   
   const handleClick = () => {
     openWhatsApp('general', { title: 'Tenerife Joy Services' }, locale);

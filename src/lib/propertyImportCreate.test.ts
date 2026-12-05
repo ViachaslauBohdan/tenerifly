@@ -122,9 +122,11 @@ describe("createNewProperties", () => {
   });
 
   it("skips a slug that already exists and does not post it", async () => {
-    const fetchImpl = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) =>
-      jsonResponse({ data: [{ id: 8, documentId: "old" }] })
-    );
+    const fetchImpl = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => {
+      void _input;
+      void _init;
+      return jsonResponse({ data: [{ id: 8, documentId: "old" }] });
+    });
 
     const outcome = await createNewProperties(JSON.stringify(villa), {
       apiUrl: "https://strapi.test",
@@ -185,7 +187,8 @@ describe("createNewProperties", () => {
           : { locale, status: "written", title: `title ${locale}` }
       ),
     });
-    const fetchImpl = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const fetchImpl = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      void _input;
       const method = init?.method || "GET";
       if (method === "GET") return jsonResponse({ data: [] });
       if (method === "POST") return jsonResponse({ data: { id: 12, documentId: "new" } });
@@ -222,6 +225,7 @@ describe("createNewProperties", () => {
       })),
     });
     const fetchImpl = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      void _input;
       const method = init?.method || "GET";
       if (method === "GET") return jsonResponse({ data: [] });
       if (method === "POST") return jsonResponse({ data: { id: 12, documentId: "new" } });
@@ -255,6 +259,7 @@ describe("createNewProperties", () => {
       ),
     });
     const fetchImpl = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      void _input;
       const method = init?.method || "GET";
       if (method === "GET") return jsonResponse({ data: [] });
       if (method === "POST") return jsonResponse({ data: { id: 12, documentId: "new" } });
@@ -276,7 +281,7 @@ describe("createNewProperties", () => {
   });
 
   it("does not localize a property that Strapi rejected", async () => {
-    const fetchImpl = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const fetchImpl = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
       const method = init?.method || "GET";
       if (method === "GET") return jsonResponse({ data: [] });
       return jsonResponse({ error: "no" }, 500);
@@ -299,7 +304,8 @@ describe("createNewProperties", () => {
       .mockRejectedValueOnce(new Error("translator down"))
       .mockResolvedValueOnce(writtenLocales());
     const second = { ...villa, title: "Second Villa", slug: "second-villa" };
-    const fetchImpl = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const fetchImpl = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      void _input;
       const method = init?.method || "GET";
       if (method === "GET") return jsonResponse({ data: [] });
       if (method === "POST") return jsonResponse({ data: { id: 20, documentId: "doc-20" } });

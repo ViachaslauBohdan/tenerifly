@@ -9,6 +9,7 @@ import { bookingDistrict } from "@/lib/bitrix24Lead";
 import { ApartmentManagerContactPopup } from "@/components/ApartmentManagerContactPopup";
 import { carTransmissionLabel } from "@/lib/carSpecLabels";
 import { getApartmentBookingCopy } from "@/lib/apartmentBookingCopy";
+import type { CarsTranslations } from "./CarsFilter";
 import { IconBrandTelegram, IconBrandWhatsapp } from "@tabler/icons-react";
 import {
   managerContactButtonClass,
@@ -74,7 +75,7 @@ interface CarData {
 
 interface CarCardProps {
   // Переводы приходят из Strapi и могут меняться по структуре
-  translations: any;
+  translations: CarsTranslations;
   language: string;
   cars?: CarData[]; // Добавляем пропс для отфильтрованных машин
 }
@@ -227,16 +228,6 @@ const CarCard = ({
     return `${symbol}${amount}${perDay[language] || perDay.en}`;
   };
 
-  const getLocation = (car: CarData) => {
-    if (car.location && car.location.city) {
-      if (car.location.region) {
-        return `${car.location.city}, ${car.location.region}`;
-      }
-      return car.location.city;
-    }
-    return "—";
-  };
-
   const getTransmission = (car: CarData) =>
     carTransmissionLabel(car.specifications?.transmission, language);
 
@@ -259,23 +250,9 @@ const CarCard = ({
     return "—";
   };
 
-  const getDoors = (car: CarData) => {
-    if (car.specifications && car.specifications.doors) {
-      return car.specifications.doors;
-    }
-    return "—";
-  };
-
   const getSeats = (car: CarData) => {
     if (car.specifications && car.specifications.seats) {
       return car.specifications.seats;
-    }
-    return "—";
-  };
-
-  const getPower = (car: CarData) => {
-    if (car.specifications && car.specifications.power) {
-      return car.specifications.power;
     }
     return "—";
   };
@@ -317,39 +294,6 @@ const CarCard = ({
     }
   };
 
-  const getPowerUnit = () => {
-    switch (language) {
-      case "en":
-        return "hp";
-      case "ru":
-        return "л.с.";
-      case "pl":
-        return "KM";
-      case "fr":
-        return "ch";
-      case "ua":
-        return "к.с.";
-      default:
-        return "hp";
-    }
-  };
-
-  const getDoorsText = () => {
-    switch (language) {
-      case "en":
-        return "doors";
-      case "ru":
-        return "двери";
-      case "pl":
-        return "drzwi";
-      case "fr":
-        return "portes";
-      case "ua":
-        return "двері";
-      default:
-        return "doors";
-    }
-  };
   const getSeatsText = () => {
     switch (language) {
       case "en":
@@ -365,22 +309,6 @@ const CarCard = ({
       default:
         return "seats";
     }
-  };
-
-  const getFeatures = (car: CarData) => {
-    const features = [];
-    if (car.features) {
-      if (car.features.air_conditioning) features.push("Air Conditioner");
-      if (car.features.bluetooth) features.push("Bluetooth");
-      if (car.features.navigation) features.push("Navigation");
-      if (car.features.parking_sensors) features.push("Parking Sensors");
-    }
-
-    if (features.length === 0) {
-      return ["—"];
-    }
-
-    return features;
   };
 
   if (loading) {

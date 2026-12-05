@@ -330,47 +330,6 @@ export function SimpleBookingPopup({
     },
   };
 
-  const EXCURSION_PLACEHOLDERS: Record<
-    Locale,
-    { fullName: string; email: string; comments: string }
-  > = {
-    en: {
-      fullName: "e.g. Alex Smith",
-      email: "name@email.com",
-      comments: "Number of guests, pickup hotel, special requests",
-    },
-    ru: {
-      fullName: "Например: Алексей Иванов",
-      email: "name@email.com",
-      comments: "Количество гостей, отель для встречи, пожелания",
-    },
-    ua: {
-      fullName: "Наприклад: Олексій Іванов",
-      email: "name@email.com",
-      comments: "Кількість гостей, готель для зустрічі, побажання",
-    },
-    pl: {
-      fullName: "np. Jan Kowalski",
-      email: "name@email.com",
-      comments: "Liczba osób, hotel odbioru, specjalne życzenia",
-    },
-    fr: {
-      fullName: "Ex. Jean Dupont",
-      email: "name@email.com",
-      comments: "Nombre de participants, hôtel, demandes spéciales",
-    },
-    de: {
-      fullName: "z. B. Max Müller",
-      email: "name@email.com",
-      comments: "Teilnehmerzahl, Hotel für Abholung, besondere Wünsche",
-    },
-    es: {
-      fullName: "Ej. Alex García",
-      email: "name@email.com",
-      comments: "Número de personas, hotel de recogida, peticiones",
-    },
-  };
-
   const bookingTranslations = {
     en: {
       title: "Pre-book",
@@ -582,11 +541,6 @@ export function SimpleBookingPopup({
   });
   const selectCountryFirst =
     SELECT_COUNTRY_FIRST[currentLocale] ?? SELECT_COUNTRY_FIRST.en!;
-  const excursionPlaceholders =
-    variant === "excursion"
-      ? EXCURSION_PLACEHOLDERS[currentLocale]
-      : null;
-
   const handleSend = async () => {
     if (!isFormValid) return;
 

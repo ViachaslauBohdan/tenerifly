@@ -31,8 +31,8 @@ describe("CompactSearchField", () => {
       </CompactSearchField>
     );
 
-    const label = container.querySelector('label[for="hero-leisure"]');
-    const select = container.querySelector("#hero-leisure");
+    const label = container.querySelector<HTMLLabelElement>('label[for="hero-leisure"]');
+    const select = container.querySelector<HTMLSelectElement>("#hero-leisure");
     expect(label).not.toBeNull();
     expect(label).toContainElement(select);
     expect(label?.className).toMatch(/cursor-pointer/);

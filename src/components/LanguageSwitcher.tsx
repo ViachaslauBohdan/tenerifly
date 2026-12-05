@@ -15,7 +15,10 @@ export function LanguageSwitcher() {
   return (
     <Select
       value={locale}
-      onChange={(value) => value && switchLocale(value as any)}
+      onChange={(value) => {
+        const selectedLocale = locales.find((item) => item.code === value);
+        if (selectedLocale) switchLocale(selectedLocale.code);
+      }}
       data={languageOptions}
       leftSection={<IconLanguage size={20} />}
       variant="filled"

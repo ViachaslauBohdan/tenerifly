@@ -36,7 +36,7 @@ export interface StrapiImageAttributes {
   url: string;
   previewUrl: string | null;
   provider: string;
-  provider_metadata: any;
+  provider_metadata: Record<string, unknown> | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -87,6 +87,7 @@ export interface CarFeaturesLegacy {
   navigation: boolean;
   bluetooth: boolean;
   parking_sensors: boolean;
+  backup_camera?: boolean;
   other_features: string;
 }
 

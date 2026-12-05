@@ -838,7 +838,7 @@ export function getFiltersByType(type: 'property' | 'car' | 'tour' | 'main'): Fi
 }
 
 // Функция для валидации значения фильтра
-export function validateFilterValue(filter: FilterConfig, value: any): boolean {
+export function validateFilterValue(filter: FilterConfig, value: unknown): boolean {
   if (value === null || value === undefined) return true;
   
   switch (filter.type) {
@@ -860,8 +860,8 @@ export function validateFilterValue(filter: FilterConfig, value: any): boolean {
 }
 
 // Функция для очистки недопустимых значений фильтров
-export function sanitizeFilters(filters: FilterConfig[], values: Record<string, any>): Record<string, any> {
-  const sanitized: Record<string, any> = {};
+export function sanitizeFilters(filters: FilterConfig[], values: Record<string, unknown>): Record<string, unknown> {
+  const sanitized: Record<string, unknown> = {};
   
   Object.entries(values).forEach(([key, value]) => {
     const filter = filters.find(f => f.key === key);
