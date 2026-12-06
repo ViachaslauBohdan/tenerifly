@@ -86,7 +86,7 @@ export const SEO_HOME: Record<Locale, PageSeo> = {
   en: {
     title: `${SITE_BRAND} — Tenerife travel: fly, stay & explore the Canary Islands`,
     description:
-      `Flying to Tenerife? Plan your whole trip on ${SITE_BRAND}: rent apartments and villas, hire a car, and book tours across Tenerife—Spain’s largest Canary Island. Search Tenerife holidays with local hosts.`,
+      `Flying to Tenerife? Plan your trip on ${SITE_BRAND}: apartments and villas, car hire and tours across Spain’s largest Canary Island, booked with local hosts.`,
     keywords: [
       "Tenerife",
       "fly to Tenerife",
@@ -197,7 +197,7 @@ export const SEO_APARTMENTS: Record<Locale, PageSeo> = {
   en: {
     title: `Tenerife apartments for rent | holiday lets & short stays | ${SITE_BRAND}`,
     description:
-      "Rent an apartment in Tenerife for your holiday or longer stay. Browse holiday lets, flats, and villas—Tenerife apartment rental with direct booking from local hosts in the Canary Islands.",
+      "Rent an apartment in Tenerife for a holiday or longer stay: flats, villas and holiday lets with direct booking from local hosts in the Canary Islands.",
     keywords: [
       "Tenerife rent apartment",
       "rent apartment Tenerife",
@@ -214,7 +214,7 @@ export const SEO_APARTMENTS: Record<Locale, PageSeo> = {
   pl: {
     title: `Wynajem apartamentu na Teneryfie | noclegi i krótkie pobyty | ${SITE_BRAND}`,
     description:
-      "Wynajem apartamentu na Teneryfie — wakacje i dłuższe pobyty. Przeglądaj oferty: apartamenty, wille i domy. Rezerwacja u lokalnych gospodarzy na Wyspach Kanaryjskich.",
+      "Wynajem apartamentu na Teneryfie na wakacje i dłuższe pobyty: apartamenty, wille i domy z rezerwacją u lokalnych gospodarzy na Wyspach Kanaryjskich.",
     keywords: [
       "wynajem apartamentu Teneryfa",
       "apartament Teneryfa wynajem",

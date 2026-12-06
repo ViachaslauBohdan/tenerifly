@@ -7,10 +7,10 @@ afterEach(() => {
 });
 
 describe("AtlanticoCategoriesHeading", () => {
-  it("renders the two-tone main categories title", () => {
+  it("renders the two-tone excursions title", () => {
     render(<AtlanticoCategoriesHeading locale="en" />);
     expect(
-      screen.getByRole("heading", { name: /main categories/i })
+      screen.getByRole("heading", { name: /tenerife excursions/i })
     ).toBeInTheDocument();
     expect(
       screen.getByText(/every corner of Tenerife/i)
