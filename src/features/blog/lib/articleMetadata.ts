@@ -146,3 +146,9 @@ export function assertLocale(value: string): Locale {
   if (!isSiteLocale(value)) notFound();
   return value;
 }
+
+export function localeHref(locale: Locale, path: string): string {
+  if (/^https?:\/\//.test(path)) return path;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `/${locale}${normalized}`;
+}

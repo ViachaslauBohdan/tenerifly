@@ -37,7 +37,7 @@ export const useFilterSync = ({
 
   // Обработка изменения фильтров
   const handleFilterChange = useCallback(
-    (key: string, value: any) => {
+    (key: string, value: BaseFilterParams[string]) => {
       const newFilters = { ...filters, [key]: value };
       onFiltersChange(newFilters);
       updateUrl(newFilters);

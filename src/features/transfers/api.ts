@@ -29,7 +29,7 @@ export async function getAllTransfers() {
       "/transfers?populate=*&pagination[pageSize]=100"
     );
     return Array.isArray(transfers) ? transfers : [];
-  } catch (error) {
+  } catch {
     return [];
   }
 }
@@ -54,7 +54,7 @@ export async function getAllTransferIds() {
       "/transfers?fields=id&pagination[pageSize]=1000"
     );
     if (Array.isArray(transfers)) return transfers;
-  } catch (error) {
+  } catch {
     // Ignore and return empty list below.
   }
   return [];

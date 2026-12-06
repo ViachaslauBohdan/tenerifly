@@ -1,4 +1,5 @@
 import type { Locale } from "@/types/locale";
+import type tourDetailTranslations from "@/i18n/tourDetail.json";
 
 export interface TourData {
   id: number;
@@ -108,3 +109,6 @@ export type TourListFilterInput = {
   duration?: string;
   language?: string;
 };
+
+/** Tour detail page copy for one locale. */
+export type TourDetailCopy = (typeof tourDetailTranslations)["en"];

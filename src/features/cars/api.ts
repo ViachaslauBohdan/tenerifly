@@ -2,6 +2,7 @@ import type { Locale } from "@/types/locale";
 import { CMS_CACHE_TAGS } from "@/lib/cmsCache";
 import { hybridLocalizedRow } from "@/lib/cmsLocalizedContent";
 import { API_URL, fetchCacheOptions, fetchWithCache, getAuthHeaders, getCmsDocumentById } from "@/lib/strapi";
+import type { CarData } from "@/features/cars/types";
 import type { CmsDocument } from "@/types/cms";
 
 // Получение всех автомобилей через Documents API (правильное отображение записей)
@@ -170,15 +171,16 @@ export async function getAllCarsAllLocales() {
 }
 
 // Получение машины по ID через Documents API (locale → Strapi; EN text fallback)
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function getCarById(
   id: string,
   locale?: Locale | string
-): Promise<any> {
-  return getCmsDocumentById("cars", id, locale, [
+): Promise<CarData | null> {
+  // Strapi returns the cars document unvalidated; the detail page treats it as CarData.
+  const document = await getCmsDocumentById("cars", id, locale, [
     CMS_CACHE_TAGS.cars,
     CMS_CACHE_TAGS.carsAll,
   ]);
+  return document as CarData | null;
 }
 
 // Получение всех ID автомобилей для генерации статических путей через Documents API

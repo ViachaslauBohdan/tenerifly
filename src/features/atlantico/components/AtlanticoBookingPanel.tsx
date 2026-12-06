@@ -1,24 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { PhoneNumberInput, isPhoneNumberValid } from "@/features/booking/components/PhoneNumberInput";
 import type { Country } from "@/features/booking/types";
 import { getAtlanticoUiCopy } from "@/features/atlantico/lib/atlanticoCopy";
-import { sessionsForIsoDate, weekdayTimeForIsoDate } from "@/features/atlantico/lib/availability";
+import { useAtlanticoAvailability } from "@/features/atlantico/hooks/useAtlanticoAvailability";
 import { toAtlanticoLanguage } from "@/features/atlantico/lib/language";
 import { estimateBookingTotal } from "@/features/atlantico/lib/prices";
 import { submitPaymentForm } from "@/features/atlantico/lib/paymentForm";
 import { isValidEmail } from "@/features/atlantico/lib/parse";
 import { gtagReportConversion } from "@/lib/gtag";
 import { formatTileAmount } from "@/components/TilePriceBadge";
-import type {
-  AtlanticoEventDetails,
-  AtlanticoLoadLimitsResponse,
-  AtlanticoPaymentForm,
-  ParsedPrices,
-} from "@/features/atlantico/types";
+import type { AtlanticoEventDetails, AtlanticoPaymentForm } from "@/features/atlantico/types";
 import type { Locale } from "@/types/locale";
 import type { E164Number } from "libphonenumber-js";
+import { GuestStepper } from "./GuestStepper";
 
 type AtlanticoBookingPanelProps = {
   tourCode: string;
@@ -27,41 +23,6 @@ type AtlanticoBookingPanelProps = {
   locale: Locale | string;
 };
 
-function GuestStepper({
-  label,
-  value,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  onChange: (next: number) => void;
-}) {
-  return (
-    <div className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 px-3 py-2">
-      <span className="text-sm text-gray-700">{label}</span>
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          className="h-8 w-8 rounded-full border border-gray-300 text-lg leading-none text-gray-700 hover:bg-gray-50"
-          onClick={() => onChange(Math.max(0, value - 1))}
-          aria-label={`${label} -`}
-        >
-          −
-        </button>
-        <span className="w-6 text-center text-sm font-medium">{value}</span>
-        <button
-          type="button"
-          className="h-8 w-8 rounded-full border border-gray-300 text-lg leading-none text-gray-700 hover:bg-gray-50"
-          onClick={() => onChange(value + 1)}
-          aria-label={`${label} +`}
-        >
-          +
-        </button>
-      </div>
-    </div>
-  );
-}
-
 export function AtlanticoBookingPanel({
   tourCode,
   events,
@@ -69,10 +30,6 @@ export function AtlanticoBookingPanel({
 }: AtlanticoBookingPanelProps) {
   const copy = getAtlanticoUiCopy(locale);
   const [eventCode, setEventCode] = useState(events[0]?.code || events[0]?.id || "");
-  const [dates, setDates] = useState<string[]>([]);
-  const [limits, setLimits] = useState<AtlanticoLoadLimitsResponse | null>(null);
-  const [tourDate, setTourDate] = useState("");
-  const [sesTime, setSesTime] = useState("00:00");
   const [adults, setAdults] = useState(2);
   const [childs, setChilds] = useState(0);
   const [infants, setInfants] = useState(0);
@@ -82,8 +39,6 @@ export function AtlanticoBookingPanel({
   const [phone, setPhone] = useState<E164Number | undefined>();
   const [notes, setNotes] = useState("");
   const [hotel, setHotel] = useState("");
-  const [prices, setPrices] = useState<ParsedPrices | null>(null);
-  const [loadingAvailability, setLoadingAvailability] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [attempted, setAttempted] = useState(false);
@@ -92,90 +47,22 @@ export function AtlanticoBookingPanel({
     (event) => event.code === eventCode || event.id === eventCode
   );
 
-  const sessions = useMemo(
-    () => (tourDate ? sessionsForIsoDate(limits, tourDate) : []),
-    [limits, tourDate]
-  );
-
-  useEffect(() => {
-    if (!eventCode) return;
-    let cancelled = false;
-
-    async function loadAvailability() {
-      setLoadingAvailability(true);
-      setError(null);
-      setPrices(null);
-      setTourDate("");
-      try {
-        const res = await fetch(
-          `/api/atlantico/availability?code=${encodeURIComponent(eventCode)}&locale=${encodeURIComponent(String(locale))}`
-        );
-        const data = (await res.json()) as {
-          dates?: string[];
-          limits?: AtlanticoLoadLimitsResponse;
-          error?: string;
-        };
-        if (!res.ok) {
-          throw new Error(data.error || copy.errorGeneric);
-        }
-        if (!cancelled) {
-          const nextDates = data.dates ?? [];
-          setDates(nextDates);
-          setLimits(data.limits ?? null);
-          setTourDate(nextDates[0] ?? "");
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setDates([]);
-          setLimits(null);
-          setError(err instanceof Error ? err.message : copy.errorGeneric);
-        }
-      } finally {
-        if (!cancelled) setLoadingAvailability(false);
-      }
-    }
-
-    void loadAvailability();
-    return () => {
-      cancelled = true;
-    };
-  }, [copy.errorGeneric, eventCode, locale]);
-
-  useEffect(() => {
-    if (!eventCode || !tourDate) {
-      setPrices(null);
-      return;
-    }
-    let cancelled = false;
-    const pProd = selectedEvent?.pProd
-      ? `&pProd=${encodeURIComponent(String(selectedEvent.pProd))}`
-      : "";
-
-    async function loadPrices() {
-      try {
-        const res = await fetch(
-          `/api/atlantico/prices?code=${encodeURIComponent(eventCode)}&date=${encodeURIComponent(tourDate)}${pProd}`
-        );
-        const data = (await res.json()) as {
-          prices?: ParsedPrices | null;
-        };
-        if (!cancelled) setPrices(res.ok ? data.prices ?? null : null);
-      } catch {
-        if (!cancelled) setPrices(null);
-      }
-    }
-
-    const firstSession = sessionsForIsoDate(limits, tourDate)[0];
-    setSesTime(
-      firstSession?.time ||
-        weekdayTimeForIsoDate(selectedEvent?.times, tourDate) ||
-        "00:00"
-    );
-    void loadPrices();
-    return () => {
-      cancelled = true;
-    };
-  }, [eventCode, limits, selectedEvent?.pProd, selectedEvent?.times, tourDate]);
+  const {
+    dates,
+    tourDate,
+    setTourDate,
+    sesTime,
+    setSesTime,
+    sessions,
+    prices,
+    loadingAvailability,
+  } = useAtlanticoAvailability({
+    eventCode,
+    selectedEvent,
+    locale,
+    errorMessage: copy.errorGeneric,
+    setError,
+  });
 
   const total = estimateBookingTotal(prices, adults, childs, infants);
   const phoneValid = isPhoneNumberValid(phoneCountry, phone);

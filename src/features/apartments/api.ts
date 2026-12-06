@@ -3,6 +3,7 @@ import type { Locale } from "@/types/locale";
 import { CMS_CACHE_TAGS } from "@/lib/cmsCache";
 import { mergeLocalizedCatalog } from "@/lib/cmsLocalizedContent";
 import { fetchWithCache, getCmsDocumentById } from "@/lib/strapi";
+import type { PropertyData } from "@/features/apartments/types";
 import type { CmsDocument } from "@/types/cms";
 
 export async function fetchPropertiesForCmsLocale(cmsKey: string) {
@@ -79,14 +80,14 @@ export async function getAllPropertyIds() {
 }
 
 // Получение апартамента по ID (locale → Strapi; EN text fallback)
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export async function getPropertyById(
   id: string,
   locale?: Locale | string
-  // Strapi documents are loosely shaped; callers expect the previous any payload.
-): Promise<any> {
-  return getCmsDocumentById("properties", id, locale, [
+): Promise<PropertyData | null> {
+  // Strapi returns the properties document unvalidated; the detail page treats it as PropertyData.
+  const document = await getCmsDocumentById("properties", id, locale, [
     CMS_CACHE_TAGS.properties,
     CMS_CACHE_TAGS.apartments,
   ]);
+  return document as PropertyData | null;
 }

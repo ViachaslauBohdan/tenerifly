@@ -3,9 +3,8 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import Link from "next/link";
 // CreditCard used by commented Pay button below.
-import { ChevronDown, /* CreditCard, */ Languages, Menu, X } from "lucide-react";
+import { /* CreditCard, */ Menu, X } from "lucide-react";
 import { SiteSocialLinks } from "@/components/SiteSocialLinks";
-import { localeDisplayCode, LOCALES } from "@/lib/locale";
 import worldToursJson from "@/i18n/worldTours.json";
 import mainJson from "@/i18n/main.json";
 import { pickLocaleBundle } from "@/lib/locale";
@@ -13,52 +12,10 @@ import { navShortFaqLabel } from "@/lib/navShortLabels";
 import { BLOG_ENABLED } from "@/lib/siteFeatures";
 import type { MainHeaderBundle } from "@/types/siteHeader";
 import type { Locale } from "@/types/locale";
+import { headerNavHome, headerNavTransfers, headerNavExcursions, headerNavAuthorTours } from "@/lib/siteHeaderNavLabels";
+import { SiteLanguageSelect } from "@/components/SiteLanguageSelect";
 
 export type SiteHeaderLanguage = Locale;
-
-const headerNavHome: Record<string, string> = {
-  en: "Home",
-  ru: "Главная",
-  pl: "Start",
-  fr: "Accueil",
-  uk: "Головна",
-  ua: "Головна",
-  de: "Start",
-  es: "Inicio",
-};
-
-const headerNavTransfers: Record<string, string> = {
-  en: "Transfers",
-  ru: "Трансферы",
-  pl: "Transfery",
-  fr: "Transferts",
-  uk: "Трансфери",
-  ua: "Трансфери",
-  de: "Transfers",
-  es: "Traslados",
-};
-
-const headerNavExcursions: Record<string, string> = {
-  en: "Excursions",
-  ru: "Экскурсии",
-  pl: "Wycieczki",
-  fr: "Excursions",
-  uk: "Екскурсії",
-  ua: "Екскурсії",
-  de: "Ausflüge",
-  es: "Excursiones",
-};
-
-const headerNavAuthorTours: Record<string, string> = {
-  en: "Author tours",
-  ru: "Авторские туры",
-  pl: "Wycieczki autorskie",
-  fr: "Circuits auteur",
-  uk: "Авторські тури",
-  ua: "Авторські тури",
-  de: "Autorentouren",
-  es: "Tours de autor",
-};
 
 const headerAnchorClass =
   "touch-manipulation whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-medium text-white/90 transition-colors hover:bg-white/10 hover:text-white lg:px-2.5";
@@ -186,43 +143,11 @@ export function SiteHeader({
   // ) : null;
 
   const languageSelector = (
-    <div
-      className="relative shrink-0 [color-scheme:dark]"
-      title={LOCALES.find((l) => l.code === language)?.name}
-    >
-      <div className="flex h-9 items-stretch overflow-hidden rounded-full border border-white/20 bg-black/25 shadow-sm backdrop-blur-md">
-        <span
-          className="flex items-center border-r border-white/10 bg-white/[0.06] px-2 text-white/70"
-          aria-hidden
-        >
-          <Languages className="h-4 w-4" />
-        </span>
-        <div className="relative min-w-[3.15rem]">
-          <select
-            value={language}
-            onChange={(e) =>
-              onLanguageChange(e.target.value as SiteHeaderLanguage)
-            }
-            aria-label={selectLanguageLabel}
-            className="h-full w-full min-w-[3.15rem] cursor-pointer appearance-none bg-transparent py-0 pl-2 pr-7 text-sm font-semibold uppercase tracking-wide text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/25"
-          >
-            {LOCALES.map((lang) => (
-              <option
-                key={lang.code}
-                value={lang.code}
-                className="bg-slate-900 text-white"
-              >
-                {`${lang.flag} ${localeDisplayCode(lang.code)}`}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            aria-hidden
-            className="pointer-events-none absolute right-1.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/45"
-          />
-        </div>
-      </div>
-    </div>
+    <SiteLanguageSelect
+      language={language}
+      onLanguageChange={onLanguageChange}
+      label={selectLanguageLabel}
+    />
   );
 
   const socialLinks = (

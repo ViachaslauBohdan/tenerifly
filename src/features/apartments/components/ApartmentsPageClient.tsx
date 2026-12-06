@@ -8,7 +8,7 @@ import { parseUrlParamsExcludingPagination, filtersToUrlParams } from "@/lib/fil
 import type { ApartmentFilterParams } from "@/types/filters";
 import { useFilterSync } from "@/hooks/useFilterSync";
 import { useTranslation } from "@/hooks/useTranslation";
-import { pickLocaleBundle, cmsLocale } from "@/lib/locale";
+import { pickLocaleBundle } from "@/lib/locale";
 import { CatalogBackLink } from "@/components/CatalogBackLink";
 import { CatalogDetailShell } from "@/components/CatalogDetailShell";
 import { CatalogSearchField } from "@/components/CatalogSearchField";
@@ -18,6 +18,7 @@ import type { PropertyData } from "@/features/apartments/types";
 import { CatalogPaginationControls } from "@/components/CatalogPaginationControls";
 import { apartmentsPaginationLabels } from "@/features/apartments/lib/apartmentsPaginationCopy";
 import { DEFAULT_APARTMENT_FILTERS, getLoadingPropertiesText } from "@/features/apartments/lib/apartmentsCatalog";
+import { fetchApartmentsForLocale } from "@/features/apartments/lib/fetchApartments";
 
 interface ApartmentsPageClientProps {
   initialProperties?: PropertyData[];
@@ -89,14 +90,6 @@ export default function ApartmentsPageClient({
   const [itemsPerPage] = useState(12); // Show 12 apartments per page
   const [filtersChanged, setFiltersChanged] = useState(false);
 
-  // Функция для создания заголовков с авторизацией
-  const getAuthHeaders = () => {
-    const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
-    return {
-      "Content-Type": "application/json",
-      ...(token && { Authorization: `Bearer ${token}` }),
-    };
-  };
 
   // SSG data initialization - use server data if available
   useEffect(() => {
@@ -110,24 +103,11 @@ export default function ApartmentsPageClient({
       console.log("⚠️ No SSG data, loading on client as fallback");
       const loadAllApartments = async () => {
         try {
-          const apiUrl =
-            process.env.NEXT_PUBLIC_STRAPI_API_URL ||
-            "https://tenerifly-strapi-production.up.railway.app";
+          const properties = await fetchApartmentsForLocale(locale);
 
-          const response = await fetch(
-            `${apiUrl}/api/properties?populate=*&pagination[pageSize]=1000&locale=${cmsLocale(locale)}`,
-            { headers: getAuthHeaders() }
-          );
-
-          if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-          }
-
-          const data = await response.json();
-
-          if (data.data) {
-            setAllApartments(data.data);
-            setFilteredApartments(data.data);
+          if (properties) {
+            setAllApartments(properties);
+            setFilteredApartments(properties);
           }
         } catch (error) {
           console.error("Error loading properties:", error);

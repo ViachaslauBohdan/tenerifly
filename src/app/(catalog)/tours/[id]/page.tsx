@@ -204,7 +204,7 @@ export default async function TourDetailPage({
     return (
       <>
         <JsonLd data={structuredData} />
-        <TourDetailPageClient tour={tour as any} />
+        <TourDetailPageClient tour={tour} />
       </>
     );
   } catch (error) {

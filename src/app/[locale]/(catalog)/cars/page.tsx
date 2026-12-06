@@ -58,11 +58,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function CarsPage({
-  params: _params,
-}: {
-  params: Promise<{ locale: Locale }>;
-}) {
+export default async function CarsPage() {
   // Получаем автомобили для всех поддерживаемых локалей с группировкой
   const carsByLocale = await getAllCarsAllLocales();
 

@@ -1,3 +1,4 @@
+import type blogTranslations from "@/i18n/blog.json";
 import type { Locale } from "@/types/locale";
 
 export type ArticleImageId =
@@ -148,3 +149,6 @@ export type GuideIndexItem = {
   imageAlt: string;
   href: string;
 };
+
+/** Blog list page copy for one locale. */
+export type BlogPageCopy = (typeof blogTranslations)["en"];

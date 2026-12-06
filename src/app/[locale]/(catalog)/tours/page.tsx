@@ -57,11 +57,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ToursPage({
-  params: _params,
-}: {
-  params: Promise<{ locale: Locale }>;
-}) {
+export default async function ToursPage() {
   return (
     <Suspense fallback={null}>
       <ToursPageClient />

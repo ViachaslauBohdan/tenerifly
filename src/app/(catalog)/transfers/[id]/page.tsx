@@ -74,7 +74,7 @@ export async function generateMetadata({
         languages: hreflangAlternates(`/transfers/${id}`),
       },
     };
-  } catch (error) {
+  } catch {
     return {
       title: `Airport Transfer | ${SITE_BRAND}`,
       description: "Private airport transfer in Tenerife",

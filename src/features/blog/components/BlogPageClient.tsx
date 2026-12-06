@@ -4,30 +4,29 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslation } from "@/hooks/useTranslation";
-import { localeDisplayCode, pickLocaleBundle, LOCALES } from "@/lib/locale";
+import { pickLocaleBundle } from "@/lib/locale";
 import translations from "@/i18n/blog.json";
 import type { BlogPostSummary } from "@/features/blog/types";
-// Языки с флагами
+import type { Locale } from "@/types/locale";
+import { getCategoryText, formatDate, getImageUrl } from "@/features/blog/lib/blogListLabels";
+import { BlogLanguageSwitcher } from "./BlogLanguageSwitcher";
+
 interface BlogPageClientProps {
-  initialBlogs?: any[];
+  initialBlogs?: BlogPostSummary[];
 }
 
 export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
   const { locale, switchLocale, createLocaleLink } = useTranslation();
-  const [language, setLanguage] = useState<
-    "en" | "ru" | "pl" | "fr" | "ua" | "de" | "es"
-  >(locale as "en" | "ru" | "pl" | "fr" | "ua" | "de" | "es");
-  const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
+  const [language, setLanguage] = useState<Locale>(locale);
   const [blogPosts, setBlogPosts] = useState<BlogPostSummary[]>(initialBlogs || []);
   const [loading, setLoading] = useState(!initialBlogs);
   const [error, setError] = useState<string | null>(null);
 
   const t = pickLocaleBundle(translations, language);
-  const currentLanguage = LOCALES.find((lang) => lang.code === language);
 
   // Синхронизируем язык с URL
   useEffect(() => {
-    setLanguage(locale as "en" | "ru" | "pl" | "fr" | "ua" | "de" | "es");
+    setLanguage(locale);
   }, [locale]);
 
   // Загрузка блогов только если нет initialBlogs
@@ -74,38 +73,9 @@ export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
     fetchBlogs();
   }, [language, initialBlogs]);
 
-  // Переключение языка через URL
-  const handleLanguageChange = (
-    langCode: "en" | "ru" | "pl" | "fr" | "ua" | "de" | "es"
-  ) => {
-    switchLocale(langCode);
-    setIsLanguageDropdownOpen(false);
-  };
 
-  const getCategoryText = (category: string | null) => {
-    if (!category) return t.noCategory;
 
-    const lowerCategory = category.toLowerCase();
-    return t.categories[lowerCategory as keyof typeof t.categories] || category;
-  };
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString(language, {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  };
-
-  const getImageUrl = (imageUrl: string) => {
-    if (imageUrl.startsWith("http")) {
-      return imageUrl;
-    }
-    const apiUrl =
-      process.env.NEXT_PUBLIC_STRAPI_API_URL ||
-      "https://tenerifly-strapi-production.up.railway.app";
-    return `${apiUrl}${imageUrl}`;
-  };
 
   if (loading) {
     return (
@@ -162,84 +132,11 @@ export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
             {t.backToHome}
           </Link>
 
-          <div className="relative">
-            <button
-              onClick={() => setIsLanguageDropdownOpen(!isLanguageDropdownOpen)}
-              className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
-            >
-              <span className="text-xl">{currentLanguage?.flag}</span>
-              <span className="font-medium text-gray-700 hidden sm:block">
-                {currentLanguage?.name}
-              </span>
-              <span className="font-medium text-gray-700 sm:hidden">
-                {localeDisplayCode(currentLanguage?.code)}
-              </span>
-              <svg
-                className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${
-                  isLanguageDropdownOpen ? "rotate-180" : ""
-                }`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </button>
-
-            {/* Dropdown Menu */}
-            {isLanguageDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
-                <div className="py-2">
-                  <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-100">
-                    {t.selectLanguage}
-                  </div>
-                  {LOCALES.map((lang) => (
-                    <button
-                      key={lang.code}
-                      onClick={() =>
-                        handleLanguageChange(
-                          lang.code as
-                            | "en"
-                            | "ru"
-                            | "pl"
-                            | "fr"
-                            | "ua"
-                            | "de"
-                            | "es"
-                        )
-                      }
-                      className={`w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-gray-50 transition-colors duration-150 ${
-                        language === lang.code
-                          ? "bg-blue-50 text-blue-700"
-                          : "text-gray-700"
-                      }`}
-                    >
-                      <span className="text-lg">{lang.flag}</span>
-                      <span className="font-medium">{lang.name}</span>
-                      {language === lang.code && (
-                        <svg
-                          className="w-4 h-4 ml-auto text-blue-600"
-                          fill="currentColor"
-                          viewBox="0 0 20 20"
-                        >
-                          <path
-                            fillRule="evenodd"
-                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                            clipRule="evenodd"
-                          />
-                        </svg>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+          <BlogLanguageSwitcher
+            language={language}
+            selectLanguageLabel={t.selectLanguage}
+            onSelectLocale={switchLocale}
+          />
         </div>
 
         {/* Page Title */}
@@ -283,7 +180,7 @@ export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
                   {post.category && (
                     <div className="mb-3">
                       <span className="inline-block bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
-                        {getCategoryText(post.category)}
+                        {getCategoryText(post.category, t)}
                       </span>
                     </div>
                   )}
@@ -308,7 +205,7 @@ export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
                         </span>
                       )}
                     </div>
-                    <span>{formatDate(post.publishedAt)}</span>
+                    <span>{formatDate(post.publishedAt, language)}</span>
                   </div>
 
                   {/* Read More Button */}
@@ -337,13 +234,6 @@ export default function BlogPageClient({ initialBlogs }: BlogPageClientProps) {
           </div>
         )}
 
-        {/* Click outside to close dropdown */}
-        {isLanguageDropdownOpen && (
-          <div
-            className="fixed inset-0 z-40"
-            onClick={() => setIsLanguageDropdownOpen(false)}
-          />
-        )}
       </div>
     </div>
   );

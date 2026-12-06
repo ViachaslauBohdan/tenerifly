@@ -5,6 +5,7 @@ import { getApartmentBookingCopy } from "@/features/booking/lib/apartmentBooking
 import { managerContactButtonClass, managerTelegramIconClass, managerWhatsappIconClass, priceRequestButtonClass } from "@/features/booking/components/requestActionButton";
 import type { PropertyData, PropertyDetailCopy } from "@/features/apartments/types";
 import type { Locale } from "@/types/locale";
+import { getStatusText, getStatusColor, getTypeText, getTypeColor } from "@/features/apartments/lib/propertyDetailLabels";
 
 interface PropertyDetailSidebarProps {
   property: PropertyData;
@@ -22,42 +23,6 @@ export function PropertyDetailSidebar({
   onOpenManagerContact,
 }: PropertyDetailSidebarProps) {
   const apartmentBooking = getApartmentBookingCopy(locale);
-  const getStatusText = (status: string) => {
-    switch (status) {
-      case "available":
-        return t.available;
-      case "reserved":
-        return t.reserved;
-      case "rented":
-        return t.rented;
-      case "sold":
-        return t.sold;
-      default:
-        return status.toUpperCase();
-    }
-  };
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "available":
-        return "bg-green-100 text-green-800";
-      case "reserved":
-        return "bg-yellow-100 text-yellow-800";
-      case "rented":
-        return "bg-red-100 text-red-800";
-      case "sold":
-        return "bg-gray-100 text-gray-800";
-      default:
-        return "bg-gray-100 text-gray-800";
-    }
-  };
-  const getTypeText = (type: string) => {
-    return type === "rent" ? t.rent : t.sale;
-  };
-  const getTypeColor = (type: string) => {
-    return type === "rent"
-      ? "bg-blue-100 text-blue-800"
-      : "bg-purple-100 text-purple-800";
-  };
 
   return (
     <div className="xl:col-span-1 order-1 xl:order-2">
@@ -67,12 +32,12 @@ export function PropertyDetailSidebar({
           <span
             className={`px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(property.property_status)}`}
           >
-            {getStatusText(property.property_status)}
+            {getStatusText(property.property_status, t)}
           </span>
           <span
             className={`px-3 py-1 rounded-full text-sm font-medium ${getTypeColor(property.type)}`}
           >
-            {getTypeText(property.type)}
+            {getTypeText(property.type, t)}
           </span>
         </div>
 

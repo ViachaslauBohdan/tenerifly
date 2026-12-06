@@ -53,7 +53,7 @@ describe("DeferredSimpleBookingPopup", () => {
     const idleCallbacks: Array<() => void> = [];
     vi.stubGlobal(
       "requestIdleCallback",
-      (cb: IdleRequestCallback, _opts?: IdleRequestOptions) => {
+      (cb: IdleRequestCallback) => {
         idleCallbacks.push(() =>
           cb({
             didTimeout: false,
