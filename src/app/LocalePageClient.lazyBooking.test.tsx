@@ -92,6 +92,10 @@ afterEach(() => {
   cleanup();
 });
 
+// Renders the whole home page; under a full parallel Vitest run this can
+// exceed the default 5s even though it takes ~4s on its own.
+const WHOLE_PAGE_RENDER_TIMEOUT_MS = 15_000;
+
 describe("LocalePageClient lazy booking popup", () => {
   it("does not mount the booking popup until a book action opens it", async () => {
     const user = userEvent.setup();
@@ -121,5 +125,5 @@ describe("LocalePageClient lazy booking popup", () => {
       "true"
     );
     expect(screen.getByText("Villa Azul")).toBeInTheDocument();
-  });
+  }, WHOLE_PAGE_RENDER_TIMEOUT_MS);
 });

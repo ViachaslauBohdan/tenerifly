@@ -59,6 +59,10 @@ const automaticCar = {
   contact: null,
 };
 
+// Renders the full card grid; under a loaded full parallel Vitest run the
+// first (cold) render can exceed the default 5s even though it takes ~3s alone.
+const CARD_GRID_RENDER_TIMEOUT_MS = 15_000;
+
 describe("CarCard transmission locale", () => {
   it("shows Polish Automatyczna instead of CMS automatic", async () => {
     const CarCard = (await import("./CarCard")).default;
@@ -77,7 +81,7 @@ describe("CarCard transmission locale", () => {
     expect(
       screen.getByRole("button", { name: /Napisz do managera/i })
     ).toBeInTheDocument();
-  });
+  }, CARD_GRID_RENDER_TIMEOUT_MS);
 
   it("hides the price badge when the daily rate is missing or zero", async () => {
     const CarCard = (await import("./CarCard")).default;

@@ -65,6 +65,10 @@ const polishRentProperty = {
   contact: null,
 };
 
+// Renders the full card grid; under a loaded full parallel Vitest run the
+// first (cold) render can exceed the default 5s even though it takes ~3s alone.
+const CARD_GRID_RENDER_TIMEOUT_MS = 15_000;
+
 describe("ApartmentCard localized copy", () => {
   it("shows Polish CMS title, listing type, and from-price", async () => {
     const ApartmentCard = (await import("./ApartmentCard")).default;
@@ -96,7 +100,7 @@ describe("ApartmentCard localized copy", () => {
       screen.getByRole("button", { name: /Napisz do managera/i })
     ).toBeInTheDocument();
     expect(screen.getByText(/Cena orientacyjna/i)).toBeInTheDocument();
-  });
+  }, CARD_GRID_RENDER_TIMEOUT_MS);
 
   it("shows Polish sale label", async () => {
     const ApartmentCard = (await import("./ApartmentCard")).default;

@@ -79,6 +79,10 @@ afterEach(() => {
   homeBlogSection.mockClear();
 });
 
+// Renders the whole home page; under a full parallel Vitest run this can
+// exceed the default 5s even though it takes ~4s on its own.
+const WHOLE_PAGE_RENDER_TIMEOUT_MS = 15_000;
+
 describe("LocalePageClient hidden blog", () => {
   it("does not render the home blog section even when posts are loaded", async () => {
     const { LocalePageClient } = await import("./LocalePageClient");
@@ -113,5 +117,5 @@ describe("LocalePageClient hidden blog", () => {
       excursions!.compareDocumentPosition(worldwide!) &
         Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
-  });
+  }, WHOLE_PAGE_RENDER_TIMEOUT_MS);
 });
