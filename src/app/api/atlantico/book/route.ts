@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { validateBookRequest } from "@/lib/atlantico/bookRequest";
-import { startAtlanticoPayment } from "@/lib/atlantico/client";
+import { validateBookRequest } from "@/features/atlantico/lib/bookRequest";
+import { startAtlanticoPayment } from "@/features/atlantico/lib/client";
 import {
   getAtlanticoConfig,
   isAtlanticoBookingConfigured,
-} from "@/lib/atlantico/config";
-import { atlanticoErrorResponse } from "../errorResponse";
+} from "@/features/atlantico/lib/config";
+import { atlanticoErrorResponse } from "@/features/atlantico/lib/errorResponse";
 
 export const dynamic = "force-dynamic";
 

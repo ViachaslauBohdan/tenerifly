@@ -1,7 +1,6 @@
+import type { CookieConsentChoice } from "@/types/cookieConsent";
 export const COOKIE_CONSENT_STORAGE_KEY = "tenerifly-cookie-consent";
 export const COOKIE_CONSENT_EVENT = "tenerifly-cookie-consent";
-
-export type CookieConsentChoice = "accepted" | "rejected";
 
 export function parseCookieConsent(
   value: string | null | undefined

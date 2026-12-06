@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { NextResponse } from "next/server";
-import { getTourById } from "@/services/ssgDataService";
+import { getTourById } from "@/features/tours/api";
 import { translateText } from "../../../../../../scripts/lib/cmsTranslate.mjs";
 
 export const dynamic = "force-dynamic";

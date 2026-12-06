@@ -1,0 +1,479 @@
+"use client";
+
+import { useState, useEffect, useCallback } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import CarCard from "./CarCard";
+import CarsFilter from "./CarsFilter";
+import { filtersToUrlParams } from "@/lib/filterUtils";
+import type { CarFilterParams } from "@/types/filters";
+import { useFilterSync } from "@/hooks/useFilterSync";
+import { useTranslation } from "@/hooks/useTranslation";
+import { pickLocaleBundle, localeContentKey } from "@/lib/locale";
+import { hybridLocalizedRow } from "@/lib/cmsLocalizedContent";
+import { CatalogBackLink } from "@/components/CatalogBackLink";
+import { CatalogDetailShell } from "@/components/CatalogDetailShell";
+import { CatalogSearchField } from "@/components/CatalogSearchField";
+import translations from "@/i18n/cars.json";
+import {
+  getCanariasRentacarAffiliateUrl,
+  getCanariasRentacarBannerImageUrl,
+} from "@/features/cars/lib/canariasAffiliate";
+import type { CarData } from "@/features/cars/types";
+import { CatalogPaginationControls } from "@/components/CatalogPaginationControls";
+import { carsPaginationLabels } from "@/features/cars/lib/carsPaginationCopy";
+import { getLoadingCarsText, carFiltersFromSearchParams } from "@/features/cars/lib/carsCatalog";
+
+interface CarsPageClientProps {
+  initialCarsByLocale?: Record<string, unknown[]>;
+}
+
+export default function CarsPageClient({
+  initialCarsByLocale,
+}: CarsPageClientProps) {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const { locale, createLocaleLink } = useTranslation();
+  const language = locale;
+
+  // Инициализация фильтров из URL параметров
+  const [filters, setFilters] = useState<CarFilterParams>(() =>
+    carFiltersFromSearchParams(searchParams)
+  );
+
+  // Состояния для всех и отфильтрованных автомобилей
+  const [allCarsByLocale, setAllCarsByLocale] = useState<
+    Record<string, unknown[]>
+  >(initialCarsByLocale || {});
+  const [filteredCars, setFilteredCars] = useState<CarData[]>(() => {
+    if (
+      initialCarsByLocale &&
+      (initialCarsByLocale[localeContentKey(language)] ||
+        initialCarsByLocale[language])
+    ) {
+      return (
+        ((initialCarsByLocale[localeContentKey(language)] ??
+          initialCarsByLocale[language]) as CarData[]) || []
+      );
+    }
+    return [];
+  });
+  const [initialLoadComplete, setInitialLoadComplete] =
+    useState(!!initialCarsByLocale);
+  // const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  // const [bookingItem, setBookingItem] = useState<CarData | null>(null);
+
+  // Используем хук синхронизации фильтров с URL
+  const {
+    handleFilterChange: handleFilterChangeSync,
+    resetFilters: resetFiltersSync,
+  } = useFilterSync({
+    pageType: "cars",
+    filters,
+    onFiltersChange: (newFilters) => {
+      setFilters(newFilters as CarFilterParams);
+    },
+  });
+
+  const carSearchQueryKey = searchParams?.toString() ?? "";
+
+  useEffect(() => {
+    if (!searchParams) return;
+    const next = carFiltersFromSearchParams(searchParams);
+    setFilters((prev) =>
+      JSON.stringify(prev) === JSON.stringify(next) ? prev : next
+    );
+  }, [carSearchQueryKey, searchParams]);
+
+  // Инициализация текущей страницы из URL параметров
+  const [currentPage, setCurrentPage] = useState(() => {
+    if (searchParams) {
+      const page = searchParams.get("page");
+      return page ? parseInt(page, 10) : 1;
+    }
+    return 1;
+  });
+  const [itemsPerPage] = useState(12); // Show 12 cars per page
+
+  // Функция для создания заголовков с авторизацией
+  const getAuthHeaders = () => {
+    const token = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN;
+    return {
+      "Content-Type": "application/json",
+      ...(token && { Authorization: `Bearer ${token}` }),
+    };
+  };
+
+  // Функция для обновления URL с пагинацией
+  const updateUrlWithPage = useCallback(
+    (page: number) => {
+      if (page < 1) return;
+      const params = filtersToUrlParams(filters);
+      if (page > 1) {
+        params.set("page", page.toString());
+      }
+      const queryString = params.toString();
+      const path = createLocaleLink("/cars");
+      const url = queryString ? `${path}?${queryString}` : path;
+      router.replace(url, { scroll: false });
+    },
+    [filters, router, createLocaleLink]
+  );
+
+  // Функция для обновления отфильтрованных автомобилей — используется в CarsFilter
+  const handleCarsUpdate = useCallback(
+    (updatedCars: CarData[]) => {
+      setFilteredCars(updatedCars);
+      // Сбрасываем страницу только если количество автомобилей изменилось
+      const newTotalPages = Math.ceil(updatedCars.length / itemsPerPage);
+      if (currentPage > newTotalPages) {
+        setCurrentPage(1);
+        updateUrlWithPage(1);
+      }
+    },
+    [currentPage, itemsPerPage, updateUrlWithPage]
+  );
+
+  // Функция для загрузки автомобилей по локалям
+  const loadCarsByLocales = useCallback(async () => {
+    try {
+      const apiUrl =
+        process.env.NEXT_PUBLIC_STRAPI_API_URL ||
+        "https://tenerifly-strapi-production.up.railway.app";
+
+      // Получаем ВСЕ автомобили одним запросом (как в getAllCars)
+      const pageSize = 50;
+      let page = 1;
+      const allItems: unknown[] = [];
+
+      while (true) {
+        const params = new URLSearchParams();
+        params.set("populate", "*");
+        params.set("publicationState", "live");
+        params.set("sort", "title:ASC");
+        params.set("pagination[page]", String(page));
+        params.set("pagination[pageSize]", String(pageSize));
+
+        const response = await fetch(
+          `${apiUrl}/api/documents/cars?${params.toString()}`,
+          {
+            headers: getAuthHeaders(),
+          }
+        );
+
+        if (!response.ok) {
+          console.warn(`Failed to fetch cars page ${page}: ${response.status}`);
+          break;
+        }
+
+        const data = await response.json();
+        const batch = data.data || [];
+        allItems.push(...batch);
+
+        const pageCount = data?.meta?.pagination?.pageCount;
+        const currentPage = data?.meta?.pagination?.page;
+        if (!pageCount || !currentPage || currentPage >= pageCount) break;
+        page += 1;
+      }
+
+      console.log(`✅ Total cars from all pages: ${allItems.length}`);
+
+      // Группируем автомобили по локалям
+      const carsByLocale: Record<string, unknown[]> = {
+        en: [],
+        ru: [],
+        pl: [],
+        fr: [],
+        uk: [],
+        de: [],
+        es: [],
+      };
+
+      allItems.forEach((car: unknown) => {
+        const carData = car as {
+          id?: number;
+          documentId?: string;
+          locale?: string;
+          localizations?: Array<{
+            id: number;
+            locale: string;
+            documentId: string;
+            title: string;
+            description: string;
+            [key: string]: unknown;
+          }>;
+        };
+
+        // Используем documentId для дедупликации (одинаковый для всех локалей одного автомобиля)
+        const carDocumentId = carData.documentId;
+        const carTitle = (carData as { title?: string }).title;
+
+        // Добавляем основную запись (текущая локаль)
+        const mainLocale = carData.locale || "en";
+        if (carsByLocale[mainLocale] && carDocumentId) {
+          // Проверяем, нет ли уже автомобиля с таким documentId или title в этой локали
+          const existingCar = carsByLocale[mainLocale].find(
+            (existingCar: unknown) => {
+              const existing = existingCar as {
+                documentId?: string;
+                title?: string;
+              };
+              return (
+                existing.documentId === carDocumentId ||
+                (carTitle && existing.title === carTitle)
+              );
+            }
+          );
+          if (!existingCar) {
+            carsByLocale[mainLocale].push(car);
+          }
+        }
+
+        // Добавляем локализованные версии ТОЛЬКО для других локалей (не для основной локали)
+        // НЕ добавляем локализации для английского языка (en) - только основные записи с locale="en"
+        if (carData.localizations && Array.isArray(carData.localizations)) {
+          carData.localizations.forEach((localization) => {
+            // Пропускаем локализацию, если она для той же локали, что и основная запись
+            if (localization.locale === mainLocale) {
+              return;
+            }
+
+            // НЕ добавляем локализации для английского языка
+            // Английский язык должен содержать только записи с основной локалью "en"
+            if (localization.locale === "en") {
+              return;
+            }
+
+            if (carsByLocale[localization.locale] && localization.documentId) {
+              // Проверяем, нет ли уже автомобиля с таким documentId или title в этой локали
+              // Проверяем как по documentId локализации, так и по основному documentId и title
+              const existingCar = carsByLocale[localization.locale].find(
+                (existingCar: unknown) => {
+                  const existing = existingCar as {
+                    documentId?: string;
+                    title?: string;
+                  };
+                  return (
+                    existing.documentId === localization.documentId ||
+                    existing.documentId === carDocumentId ||
+                    (localization.title &&
+                      existing.title === localization.title)
+                  );
+                }
+              );
+              if (!existingCar) {
+                const hybridCar = hybridLocalizedRow(
+                  car as {
+                    title?: string | null;
+                    description?: string | null;
+                    short_description?: string | null;
+                    locale?: string | null;
+                    documentId?: string;
+                    [key: string]: unknown;
+                  },
+                  {
+                    title: localization.title,
+                    description: localization.description,
+                    locale: localization.locale,
+                    documentId: localization.documentId,
+                  }
+                );
+                carsByLocale[localization.locale].push(hybridCar);
+              }
+            }
+          });
+        }
+      });
+
+      // Логируем результат для отладки
+      console.log("🚗 Cars by locale summary (client):");
+      Object.entries(carsByLocale).forEach(([locale, cars]) => {
+        console.log(`  ${locale}: ${cars.length} cars`);
+      });
+
+      // ВАЖНО: исключаем "лишние" английские автомобили, у которых нет пары в RU по documentId.
+      // (такие записи часто воспринимаются как "встроенные", потому что не видны в RU локали в CMS)
+      const ruDocIds = new Set(
+        (carsByLocale.ru || [])
+          .map((c: unknown) => (c as { documentId?: string }).documentId)
+          .filter((id): id is string => Boolean(id))
+      );
+      if (ruDocIds.size > 0 && Array.isArray(carsByLocale.en)) {
+        carsByLocale.en = carsByLocale.en.filter((c: unknown) => {
+          const docId = (c as { documentId?: string }).documentId;
+          return Boolean(docId) && ruDocIds.has(docId as string);
+        });
+      }
+
+      setAllCarsByLocale(carsByLocale);
+      setFilteredCars(
+        ((carsByLocale[localeContentKey(language)] ??
+          carsByLocale[language]) as CarData[]) || []
+      );
+    } catch (error) {
+      console.error("Error loading cars by locales:", error);
+    } finally {
+      setInitialLoadComplete(true);
+    }
+  }, [language]);
+
+  // Загружаем все автомобили только если нет initialCarsByLocale
+  useEffect(() => {
+    if (initialCarsByLocale && Object.keys(initialCarsByLocale).length > 0) {
+      setAllCarsByLocale(initialCarsByLocale);
+      setInitialLoadComplete(true);
+      return;
+    }
+
+    // Fallback: загружаем автомобили для всех локалей
+    loadCarsByLocales();
+  }, [initialCarsByLocale, language, loadCarsByLocales]);
+
+  const t = pickLocaleBundle(translations, language);
+
+  // Синхронизация текущей страницы с URL при изменении searchParams
+  useEffect(() => {
+    if (searchParams) {
+      const page = searchParams.get("page");
+      const newPage = page ? parseInt(page, 10) : 1;
+      // Проверяем валидность страницы перед установкой
+      const maxPages = Math.max(1, Math.ceil(filteredCars.length / itemsPerPage));
+      const validPage = newPage >= 1 && newPage <= maxPages ? newPage : 1;
+      if (validPage !== currentPage) {
+        setCurrentPage(validPage);
+      }
+    }
+  }, [searchParams, currentPage, filteredCars.length, itemsPerPage]);
+
+  // Pagination logic
+  const totalPages = Math.max(1, Math.ceil(filteredCars.length / itemsPerPage));
+  
+  // Проверка валидности текущей страницы
+  useEffect(() => {
+    if (totalPages > 0 && currentPage > totalPages) {
+      setCurrentPage(1);
+      updateUrlWithPage(1);
+    }
+  }, [totalPages, currentPage, updateUrlWithPage]);
+
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentCars = filteredCars.slice(startIndex, endIndex);
+
+  // Pagination handlers
+  const handlePageChange = useCallback((page: number) => {
+    if (page >= 1 && page <= totalPages && page !== currentPage) {
+      setCurrentPage(page);
+      updateUrlWithPage(page);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [currentPage, totalPages, updateUrlWithPage]);
+
+  const handlePreviousPage = () => {
+    if (currentPage > 1) {
+      handlePageChange(currentPage - 1);
+    }
+  };
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      handlePageChange(currentPage + 1);
+    }
+  };
+
+  console.log("allCarsByLocale:", allCarsByLocale);
+  console.log("filteredCars:", filteredCars);
+  console.log("filteredCars:", initialCarsByLocale);
+  return (
+    <CatalogDetailShell>
+        <CatalogBackLink href={createLocaleLink("/")} label={t.backToHome} />
+
+        {/* Page Title */}
+        <div className="mb-4">
+          <h1 className="text-3xl font-bold text-gray-900">
+            {t.carsInTenerife}
+          </h1>
+        </div>
+        <div className="flex justify-start items-center gap-2 py-2">
+          <span className="ps-1 text-sm text-gray-600">Rent a car</span>
+          <a
+            href={getCanariasRentacarAffiliateUrl(language)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-blue-600 hover:text-blue-800"
+          >
+            Canarias.com
+          </a>
+        </div>
+
+        <CatalogSearchField
+          locale={language}
+          value={typeof filters.q === "string" ? filters.q : ""}
+          onChange={(value) => handleFilterChangeSync("q", value)}
+        />
+
+        <div className="space-y-6">
+          <CarsFilter
+            filters={filters}
+            onFilterChange={handleFilterChangeSync}
+            onResetFilters={resetFiltersSync}
+            onCarsUpdate={handleCarsUpdate}
+            translations={t}
+            locale={language}
+            allCars={
+              ((allCarsByLocale[localeContentKey(language)] ??
+                allCarsByLocale[language]) as CarData[]) || []
+            }
+          />
+
+          <div>
+            <div className="mb-6 flex justify-center lg:justify-center">
+              <a
+                href={getCanariasRentacarAffiliateUrl(language)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow"
+              >
+                <img
+                  src={getCanariasRentacarBannerImageUrl(language)}
+                  alt="rentacar canarias.com"
+                  className="max-w-full h-auto"
+                />
+              </a>
+            </div>
+            {initialLoadComplete ? (
+              <>
+                <CarCard
+                  translations={t}
+                  language={language}
+                  cars={currentCars}
+                />
+
+                {/* Pagination */}
+                {totalPages > 1 && (
+                  <div className="mt-8 flex flex-col sm:flex-row items-center justify-end gap-4">
+                    <CatalogPaginationControls
+                      currentPage={currentPage}
+                      totalPages={totalPages}
+                      previousLabel={carsPaginationLabels(language).previous}
+                      nextLabel={carsPaginationLabels(language).next}
+                      onPageChange={handlePageChange}
+                      onPreviousPage={handlePreviousPage}
+                      onNextPage={handleNextPage}
+                    />
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="flex justify-center items-center h-64">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                <span className="ml-3 text-gray-600">
+                  {getLoadingCarsText(language)}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+    </CatalogDetailShell>
+  );
+}

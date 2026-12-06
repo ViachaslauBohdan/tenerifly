@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { SiteHeader, type SiteHeaderLanguage } from "@/components/SiteHeader";
 import { useTranslation } from "@/hooks/useTranslation";
 import payJson from "@/i18n/pay.json";
-import { pickLocaleBundle } from "@/types/locale";
+import { pickLocaleBundle } from "@/lib/locale";
 
 type CatalogDetailShellProps = {
   children: React.ReactNode;

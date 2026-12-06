@@ -8,15 +8,15 @@ import "@mantine/dates/styles.css";
 import {ColorSchemeScript} from "@mantine/core";
 import {MantineProvider} from "@/components/providers/MantineProvider";
 
-import {OtpuskBodyClassGuard} from "@/components/OtpuskBodyClassGuard";
+import {OtpuskBodyClassGuard} from "@/features/world-tours/components/OtpuskBodyClassGuard";
 import {
     DeferredReferral,
     DeferredWhatsApp,
 } from "@/components/DeferredLayoutWidgets";
 import {UtmPersistence} from "@/components/UtmPersistence";
-import {CookieConsentBanner} from "@/components/cookieConsent/CookieConsentBanner";
-import {GoogleAdsTag} from "@/components/cookieConsent/GoogleAdsTag";
-import {OTPUSK_BODY_CLASS_GUARD_INLINE} from "@/lib/otpuskBodyClassGuard";
+import {CookieConsentBanner} from "@/features/cookie-consent/components/CookieConsentBanner";
+import {GoogleAdsTag} from "@/features/cookie-consent/components/GoogleAdsTag";
+import {OTPUSK_BODY_CLASS_GUARD_INLINE} from "@/features/world-tours/lib/otpuskBodyClassGuard";
 import {
     DEFAULT_OG_IMAGE,
     SEO_HOME,

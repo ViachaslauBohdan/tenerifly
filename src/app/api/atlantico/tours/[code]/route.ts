@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { getAtlanticoTourDetails } from "@/lib/atlantico/client";
-import { isAtlanticoCatalogConfigured } from "@/lib/atlantico/config";
-import { atlanticoErrorResponse } from "../../errorResponse";
+import { getAtlanticoTourDetails } from "@/features/atlantico/lib/client";
+import { isAtlanticoCatalogConfigured } from "@/features/atlantico/lib/config";
+import { atlanticoErrorResponse } from "@/features/atlantico/lib/errorResponse";
 
 export const dynamic = "force-dynamic";
 

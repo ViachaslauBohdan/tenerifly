@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { PropertyImportEditor } from "./PropertyImportEditor";
-import type { PropertyImportIssue } from "@/lib/propertyImport";
-import type { PropertyImportRow } from "@/lib/propertyImportCreate";
+import { PropertyImportEditor } from "@/features/property-import/components/PropertyImportEditor";
+import type { PropertyImportIssue } from "@/features/property-import/types";
+import type { PropertyImportRow } from "@/features/property-import/types";
 
 export default function PropertyImportPage() {
   const [password, setPassword] = useState("");

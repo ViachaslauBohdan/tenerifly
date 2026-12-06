@@ -5,28 +5,16 @@ import Link from "next/link";
 // CreditCard used by commented Pay button below.
 import { ChevronDown, /* CreditCard, */ Languages, Menu, X } from "lucide-react";
 import { SiteSocialLinks } from "@/components/SiteSocialLinks";
-import { localeDisplayCode } from "@/types/locale";
+import { localeDisplayCode, LOCALES } from "@/lib/locale";
 import worldToursJson from "@/i18n/worldTours.json";
 import mainJson from "@/i18n/main.json";
-import { pickLocaleBundle } from "@/types/locale";
+import { pickLocaleBundle } from "@/lib/locale";
 import { navShortFaqLabel } from "@/lib/navShortLabels";
 import { BLOG_ENABLED } from "@/lib/siteFeatures";
+import type { MainHeaderBundle } from "@/types/siteHeader";
+import type { Locale } from "@/types/locale";
 
-type MainHeaderBundle = {
-  legalPage?: { title?: string };
-};
-
-const languages = [
-  { code: "en", name: "English", flag: "🇬🇧" },
-  { code: "ru", name: "Русский", flag: "🇷🇺" },
-  { code: "ua", name: "Українська", flag: "🇺🇦" },
-  { code: "pl", name: "Polski", flag: "🇵🇱" },
-  { code: "de", name: "Deutsch", flag: "🇩🇪" },
-  { code: "es", name: "Español", flag: "🇪🇸" },
-  { code: "fr", name: "Français", flag: "🇫🇷" },
-] as const;
-
-export type SiteHeaderLanguage = (typeof languages)[number]["code"];
+export type SiteHeaderLanguage = Locale;
 
 const headerNavHome: Record<string, string> = {
   en: "Home",
@@ -200,7 +188,7 @@ export function SiteHeader({
   const languageSelector = (
     <div
       className="relative shrink-0 [color-scheme:dark]"
-      title={languages.find((l) => l.code === language)?.name}
+      title={LOCALES.find((l) => l.code === language)?.name}
     >
       <div className="flex h-9 items-stretch overflow-hidden rounded-full border border-white/20 bg-black/25 shadow-sm backdrop-blur-md">
         <span
@@ -218,7 +206,7 @@ export function SiteHeader({
             aria-label={selectLanguageLabel}
             className="h-full w-full min-w-[3.15rem] cursor-pointer appearance-none bg-transparent py-0 pl-2 pr-7 text-sm font-semibold uppercase tracking-wide text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/25"
           >
-            {languages.map((lang) => (
+            {LOCALES.map((lang) => (
               <option
                 key={lang.code}
                 value={lang.code}

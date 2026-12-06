@@ -2,8 +2,9 @@ import { SITE_BRAND } from "@/lib/site";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 // import { Suspense } from "react";
-// import PaySuccessPageClient from "@/app/pay/success-client";
-import { LOCALES, type Locale } from "@/types/locale";
+// import PaySuccessPageClient from "@/features/payments/components/PaySuccessClient";
+import { LOCALES } from "@/lib/locale";
+import type { Locale } from "@/types/locale";
 import payJson from "@/i18n/pay.json";
 import {
   DEFAULT_OG_IMAGE,

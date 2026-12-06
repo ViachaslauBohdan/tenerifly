@@ -1,17 +1,15 @@
 import { MetadataRoute } from "next";
-import {
-  getAllPropertyIds,
-  getAllCarIds,
-  getAllTourIds,
-  getAllBlogIds,
-  getAllTransferIds,
-} from "@/services/ssgDataService";
-import { listAtlanticoTourCodes } from "@/lib/atlantico/resolveTour";
-import { listAuthorTourIds } from "@/lib/authorTours";
-import { LOCALES } from "@/types/locale";
+import { getAllPropertyIds } from "@/features/apartments/api";
+import { getAllCarIds } from "@/features/cars/api";
+import { getAllTourIds } from "@/features/tours/api";
+import { getAllBlogIds } from "@/features/blog/api";
+import { getAllTransferIds } from "@/features/transfers/api";
+import { listAtlanticoTourCodes } from "@/features/atlantico/lib/resolveTour";
+import { listAuthorTourIds } from "@/features/author-tours/lib/authorTours";
+import { LOCALES } from "@/lib/locale";
 import { absoluteUrlForLocale } from "@/lib/seo";
 import { BLOG_ENABLED } from "@/lib/siteFeatures";
-import { listArticles } from "@/content/articles/catalog";
+import { listArticles } from "@/features/blog/articles/catalog";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [

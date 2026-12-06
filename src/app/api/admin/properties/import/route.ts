@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { ADMIN_COOKIE, isAdminSession } from "@/lib/adminSession";
-import { createNewProperties } from "@/lib/propertyImportCreate";
+import { createNewProperties } from "@/features/property-import/lib/propertyImportCreate";
 
 export const dynamic = "force-dynamic";
 

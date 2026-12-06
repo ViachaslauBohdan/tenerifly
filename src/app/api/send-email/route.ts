@@ -1,6 +1,6 @@
 import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
-import { sendBitrix24Lead } from '@/lib/bitrix24Lead'
+import { sendBitrix24Lead } from '@/features/booking/lib/bitrix24Lead'
 
 async function sendTelegramMessage(text: string) {
     const token = process.env.TELEGRAM_BOT_TOKEN

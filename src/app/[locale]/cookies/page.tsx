@@ -1,8 +1,9 @@
 import { SITE_BRAND } from "@/lib/site";
 import { Metadata } from "next";
 import { Suspense } from "react";
-import { CookiePolicyPage } from "@/components/cookieConsent/CookiePolicyPage";
-import { LOCALES, type Locale } from "@/types/locale";
+import { CookiePolicyPage } from "@/features/cookie-consent/components/CookiePolicyPage";
+import { LOCALES } from "@/lib/locale";
+import type { Locale } from "@/types/locale";
 import {
   DEFAULT_OG_IMAGE,
   SEO_COOKIE_POLICY,

@@ -2,14 +2,13 @@
 paths:
   - "src/app/**/*.ts"
   - "src/app/**/*.tsx"
-  - "src/services/**/*.ts"
+  - "src/features/**/api.ts"
   - "src/lib/**/*.ts"
-  - "src/config/**/*.ts"
 ---
 
 # Data Fetching and Caching
 
-The project uses Strapi through server-side services and `fetch`, including `src/services/ssgDataService.ts` and `src/config/cmsCache.ts`. CMS page and fetch revalidation is currently configured around seven days, with route-specific exceptions and cache tags. Preserve the existing invalidation flow unless the task specifically changes it.
+The project uses Strapi through server-side services and `fetch`, with the shared fetch/cache core in `src/lib/strapi.ts` and `src/lib/cmsCache.ts` and per-feature data access in `src/features/<feature>/api.ts` (for example `getAllProperties` in `features/apartments/api.ts`). CMS page and fetch revalidation is currently configured around seven days, with route-specific exceptions and cache tags. Preserve the existing invalidation flow unless the task specifically changes it.
 
 - In Next.js 15, server `fetch` is not persistently cached by default (`no-store`); opt into caching explicitly with `cache`, `next.revalidate`, or existing route settings. Do not copy assumptions from older Next.js guides.
 - In Next.js 15, GET Route Handlers are not cached by default. Verify any intended caching behavior on the handler itself and distinguish it from the Data Cache and Full Route Cache.

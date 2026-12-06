@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AuthorTourDetail } from "@/components/AuthorTourDetail";
+import { AuthorTourDetail } from "@/features/author-tours/components/AuthorTourDetail";
 import {
   getAuthorTour,
   listAuthorTourIds,
-} from "@/lib/authorTours";
+} from "@/features/author-tours/lib/authorTours";
 import { absoluteUrlForLocale, hreflangAlternates, ogLocale } from "@/lib/seo";
 import { SITE_BRAND } from "@/lib/site";
-import { LOCALES, type Locale } from "@/types/locale";
+import { LOCALES } from "@/lib/locale";
+import type { Locale } from "@/types/locale";
 
 type PageProps = {
   params: Promise<{ locale: Locale; id: string }>;

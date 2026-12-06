@@ -1,21 +1,12 @@
 import { NextResponse } from 'next/server';
-import type { PaymentCategory } from '@/types/strapi';
+import type { PaymentCategory } from '@/features/payments/types';
 import { SITE_URL } from '@/lib/site';
-import { getStripe, getStripeSecretKey } from '@/lib/stripe';
+import { getStripe, getStripeSecretKey } from '@/features/payments/lib/stripe';
+import type { CheckoutRequestBody } from "@/features/payments/types";
 
 const MIN_AMOUNT_EUR = 0.5;
 const VALID_CATEGORIES: PaymentCategory[] = ['tour', 'car', 'apartment'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-type CheckoutRequestBody = {
-  categories?: string[];
-  amount?: number;
-  customerName?: string;
-  customerEmail?: string;
-  customerPhone?: string;
-  customerNote?: string;
-  locale?: string;
-};
 
 function isValidCategory(value: string): value is PaymentCategory {
   return VALID_CATEGORIES.includes(value as PaymentCategory);

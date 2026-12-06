@@ -1,8 +1,9 @@
 import { SITE_BRAND } from "@/lib/site";
 import { Metadata } from "next";
 import { Suspense } from "react";
-import LegalNoticePageClient from "@/components/pages/LegalNoticePageClient";
-import { LOCALES, type Locale } from "@/types/locale";
+import LegalNoticePageClient from "@/features/legal/components/LegalNoticePageClient";
+import { LOCALES } from "@/lib/locale";
+import type { Locale } from "@/types/locale";
 import {
   DEFAULT_OG_IMAGE,
   SEO_LEGAL_NOTICE,

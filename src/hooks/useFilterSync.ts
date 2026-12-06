@@ -1,17 +1,10 @@
 import { useCallback } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import {
-  BaseFilterParams,
-  filtersToUrlParams,
-} from "@/utils/filterUtils";
-import { LOCALES, type Locale } from "@/types/locale";
-
-interface UseFilterSyncOptions {
-  pageType: "apartments" | "cars" | "tours";
-  filters: BaseFilterParams;
-  onFiltersChange: (filters: BaseFilterParams) => void;
-  onFiltersChanged?: () => void;
-}
+import { filtersToUrlParams } from "@/lib/filterUtils";
+import type { BaseFilterParams } from "@/types/filters";
+import { LOCALES } from "@/lib/locale";
+import type { Locale } from "@/types/locale";
+import type { UseFilterSyncOptions } from "@/types/filters";
 
 export const useFilterSync = ({
   pageType,

@@ -1,3 +1,4 @@
+import type { UtmStorage } from "@/types/utm";
 export const UTM_KEYS = [
   "utm_source",
   "utm_medium",
@@ -11,8 +12,6 @@ export type UtmParams = Partial<Record<UtmKey, string>>;
 
 const STORAGE_KEY = "tenerifejoy_utm";
 const MAX_UTM_LENGTH = 200;
-
-type UtmStorage = Pick<Storage, "getItem" | "setItem">;
 
 export function sanitizeUtmValue(value: unknown): string {
   if (typeof value !== "string") return "";

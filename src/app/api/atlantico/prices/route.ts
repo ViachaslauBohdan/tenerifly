@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { getAtlanticoPrices } from "@/lib/atlantico/client";
-import { isAtlanticoCatalogConfigured } from "@/lib/atlantico/config";
-import { parseAtlanticoPrices } from "@/lib/atlantico/prices";
-import { atlanticoErrorResponse } from "../errorResponse";
+import { getAtlanticoPrices } from "@/features/atlantico/lib/client";
+import { isAtlanticoCatalogConfigured } from "@/features/atlantico/lib/config";
+import { parseAtlanticoPrices } from "@/features/atlantico/lib/prices";
+import { atlanticoErrorResponse } from "@/features/atlantico/lib/errorResponse";
 
 export const dynamic = "force-dynamic";
 

@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/atlantico/client", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/atlantico/client")>();
+vi.mock("@/features/atlantico/lib/client", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/features/atlantico/lib/client")>();
   return {
     ...actual,
     getAtlanticoPrices: vi.fn(),
   };
 });
 
-import { getAtlanticoPrices } from "@/lib/atlantico/client";
+import { getAtlanticoPrices } from "@/features/atlantico/lib/client";
 import { GET } from "./route";
 
 function getPrices(query: string) {

@@ -3,14 +3,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("next/cache", () => ({
   unstable_cache: (callback: (...args: unknown[]) => unknown) => callback,
 }));
-vi.mock("@/services/ssgDataService", () => ({
+vi.mock("@/features/tours/api", () => ({
   getTourById: vi.fn(),
 }));
 vi.mock("../../../../../../scripts/lib/cmsTranslate.mjs", () => ({
   translateText: vi.fn(),
 }));
 
-import { getTourById } from "@/services/ssgDataService";
+import { getTourById } from "@/features/tours/api";
 import { translateText } from "../../../../../../scripts/lib/cmsTranslate.mjs";
 import { GET } from "./route";
 

@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { probeAtlanticoTestBooking } from "@/lib/atlantico/adminProbe";
+import { probeAtlanticoTestBooking } from "@/features/atlantico/lib/adminProbe";
 import { ADMIN_COOKIE, isAdminSession } from "@/lib/adminSession";
 
 export const dynamic = "force-dynamic";

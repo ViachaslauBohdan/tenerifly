@@ -2,12 +2,12 @@ import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
 import { Resend } from 'resend';
 import type Stripe from 'stripe';
-import { getStripe } from '@/lib/stripe';
+import { getStripe } from '@/features/payments/lib/stripe';
 import {
   createPaymentTransaction,
   findPaymentTransactionByStripeSessionId,
   parsePaymentCategories,
-} from '@/lib/strapiPayments';
+} from '@/features/payments/lib/strapiPayments';
 
 export const runtime = 'nodejs';
 

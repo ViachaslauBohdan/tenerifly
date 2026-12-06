@@ -2,7 +2,7 @@
 paths:
   - "src/app/api/**/*.ts"
   - "src/lib/**/*.ts"
-  - "src/services/**/*.ts"
+  - "src/features/**/api.ts"
 ---
 
 # Server Mutations and API Boundaries

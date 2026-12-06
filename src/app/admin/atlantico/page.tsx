@@ -1,14 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
-type ProbeResult = {
-  host?: string;
-  event?: { status: number; name?: string };
-  prices?: { status: number; body: string };
-  confirm?: { status: number; body: string };
-  error?: string;
-};
+import type { ProbeResult } from "@/features/atlantico/types";
 
 export default function AtlanticoAdminPage() {
   const [password, setPassword] = useState("");

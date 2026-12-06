@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   CMS_CACHE_TAGS,
   type CmsCacheTag,
-} from "@/config/cmsCache";
-import { revalidateCmsCache } from "@/services/ssgDataService";
+} from "@/lib/cmsCache";
+import { revalidateCmsCache } from "@/lib/strapi";
 
 const ALLOWED_TAGS = new Set<string>([
   "all",

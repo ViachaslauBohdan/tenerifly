@@ -3,6 +3,7 @@ paths:
   - "src/app/**/*.tsx"
   - "src/app/**/*.ts"
   - "src/components/**/*.tsx"
+  - "src/features/**/*.tsx"
 ---
 
 # SEO and Accessibility

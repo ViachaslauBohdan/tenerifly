@@ -1,17 +1,12 @@
-import { LOCALES } from "@/types/locale";
+import { LOCALES } from "@/lib/locale";
 import type { Locale } from "@/types/locale";
 import { SITE_BRAND, SITE_HOST, SITE_URL } from "@/lib/site";
+import type { PageSeo } from "@/types/seo";
 
 export { SITE_URL };
 
 export const DEFAULT_OG_IMAGE =
   "https://res.cloudinary.com/dlnvckilf/image/upload/v1745023888/532825115_v6u0nl.jpg";
-
-export type PageSeo = {
-  title: string;
-  description: string;
-  keywords: string[];
-};
 
 function normalizePath(path: string): string {
   if (path === "") return "";

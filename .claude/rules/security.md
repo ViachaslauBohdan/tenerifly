@@ -3,7 +3,7 @@ paths:
   - "src/app/api/**/*.ts"
   - "src/app/**/*.tsx"
   - "src/lib/**/*.ts"
-  - "src/services/**/*.ts"
+  - "src/features/**/api.ts"
   - "middleware.ts"
 ---
 

@@ -1,6 +1,7 @@
 import type { Locale } from "@/types/locale";
 import { SITE_URL, absoluteUrlForLocale } from "@/lib/seo";
 import { SITE_BRAND } from "@/lib/site";
+import type { BreadcrumbSegment } from "@/types/seo";
 
 export function stripRichTextToPlain(html: string, maxLen = 5000): string {
   if (!html) return "";
@@ -68,14 +69,6 @@ const BC: Record<
     blog: "Blog",
   },
 };
-
-export type BreadcrumbSegment =
-  | { kind: "home" }
-  | { kind: "apartments" }
-  | { kind: "tours" }
-  | { kind: "cars" }
-  | { kind: "blog" }
-  | { kind: "named"; name: string; path: string };
 
 const SECTION_PATH: Record<
   Exclude<BreadcrumbSegment, { kind: "named" }>["kind"],

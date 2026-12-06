@@ -26,7 +26,6 @@
     "bedrooms": "Schlafzimmer",
     "features": "Ausstattung",
     "location": "Standort",
-    "viewOnGoogleMaps": "In Google Maps ansehen",
     "notFound": "Immobilie nicht gefunden",
     "reserved": "RESERVIERT",
     "telegram": "Telegram:",
@@ -62,7 +61,8 @@
     "additionalTerms": "Zusätzliche Bedingungen",
     "backToProperties": "Zurück zu den Immobilien",
     "utilitiesIncluded": "Nebenkosten inklusive",
-    "hasAirConditioning": "Klimaanlage"
+    "hasAirConditioning": "Klimaanlage",
+    "viewOnGoogleMaps": "In Google Maps ansehen"
   },
   "en": {
     "no": "No",
@@ -91,7 +91,6 @@
     "bedrooms": "Bedrooms",
     "features": "Features",
     "location": "Location",
-    "viewOnGoogleMaps": "View on Google Maps",
     "notFound": "Property not found",
     "reserved": "RESERVED",
     "telegram": "Telegram:",
@@ -127,7 +126,8 @@
     "additionalTerms": "Additional Terms",
     "backToProperties": "Back to Properties",
     "utilitiesIncluded": "Utilities Included",
-    "hasAirConditioning": "Air Conditioning"
+    "hasAirConditioning": "Air Conditioning",
+    "viewOnGoogleMaps": "View on Google Maps"
   },
   "es": {
     "no": "No",
@@ -156,7 +156,6 @@
     "bedrooms": "Dormitorios",
     "features": "Características",
     "location": "Ubicación",
-    "viewOnGoogleMaps": "Ver en Google Maps",
     "notFound": "Propiedad no encontrada",
     "reserved": "RESERVADO",
     "telegram": "Telegram:",
@@ -192,7 +191,8 @@
     "additionalTerms": "Términos adicionales",
     "backToProperties": "Volver a las propiedades",
     "utilitiesIncluded": "Servicios incluidos",
-    "hasAirConditioning": "Aire acondicionado"
+    "hasAirConditioning": "Aire acondicionado",
+    "viewOnGoogleMaps": "Ver en Google Maps"
   },
   "fr": {
     "no": "Non",
@@ -221,7 +221,6 @@
     "bedrooms": "Chambres",
     "features": "Caractéristiques",
     "location": "Emplacement",
-    "viewOnGoogleMaps": "Voir sur Google Maps",
     "notFound": "Propriété non trouvée",
     "reserved": "RÉSERVÉ",
     "telegram": "Telegram:",
@@ -257,7 +256,8 @@
     "additionalTerms": "Conditions supplémentaires",
     "backToProperties": "Retour aux propriétés",
     "utilitiesIncluded": "Charges incluses",
-    "hasAirConditioning": "Climatisation"
+    "hasAirConditioning": "Climatisation",
+    "viewOnGoogleMaps": "Voir sur Google Maps"
   },
   "pl": {
     "no": "Nie",
@@ -286,7 +286,6 @@
     "bedrooms": "Sypialnie",
     "features": "Cechy",
     "location": "Lokalizacja",
-    "viewOnGoogleMaps": "Zobacz w Google Maps",
     "notFound": "Nieruchomość nie znaleziona",
     "reserved": "ZAREZERWOWANY",
     "telegram": "Telegram:",
@@ -322,7 +321,8 @@
     "additionalTerms": "Dodatkowe warunki",
     "backToProperties": "Powrót do nieruchomości",
     "utilitiesIncluded": "Media wliczone",
-    "hasAirConditioning": "Klimatyzacja"
+    "hasAirConditioning": "Klimatyzacja",
+    "viewOnGoogleMaps": "Zobacz w Google Maps"
   },
   "ru": {
     "no": "Нет",
@@ -351,7 +351,6 @@
     "bedrooms": "Спальни",
     "features": "Особенности",
     "location": "Локация",
-    "viewOnGoogleMaps": "Открыть в Google Maps",
     "notFound": "Недвижимость не найдена",
     "reserved": "ЗАРЕЗЕРВИРОВАН",
     "telegram": "Telegram:",
@@ -387,7 +386,8 @@
     "additionalTerms": "Дополнительные условия",
     "backToProperties": "Назад к недвижимости",
     "utilitiesIncluded": "Коммунальные включены",
-    "hasAirConditioning": "Кондиционер"
+    "hasAirConditioning": "Кондиционер",
+    "viewOnGoogleMaps": "Открыть в Google Maps"
   },
   "uk": {
     "no": "Ні",
@@ -416,7 +416,6 @@
     "bedrooms": "Спальні",
     "features": "Особливості",
     "location": "Локація",
-    "viewOnGoogleMaps": "Відкрити в Google Maps",
     "notFound": "Нерухомість не знайдена",
     "reserved": "ЗАРЕЗЕРВОВАНИЙ",
     "telegram": "Telegram:",
@@ -452,6 +451,72 @@
     "additionalTerms": "Додаткові умови",
     "backToProperties": "Назад до нерухомості",
     "utilitiesIncluded": "Комунальні включені",
-    "hasAirConditioning": "Кондиціонер"
+    "hasAirConditioning": "Кондиціонер",
+    "viewOnGoogleMaps": "Відкрити в Google Maps"
+  },
+  "ua": {
+    "no": "Ні",
+    "sqm": "м²",
+    "yes": "Так",
+    "city": "Місто",
+    "plot": "Ділянка",
+    "rent": "ОРЕНДА",
+    "sale": "ПРОДАЖ",
+    "sold": "ПРОДАНО",
+    "email": "Email:",
+    "floor": "Поверх",
+    "house": "Будинок",
+    "month": "місяць",
+    "phone": "Телефон:",
+    "price": "Ціна",
+    "months": "місяців",
+    "region": "Регіон",
+    "rented": "ЗДАНО",
+    "studio": "Студія",
+    "address": "Адреса",
+    "bookNow": "Забронювати",
+    "contact": "Зв'язатися",
+    "hasPool": "Басейн",
+    "loading": "Завантаження...",
+    "bedrooms": "Спальні",
+    "features": "Особливості",
+    "location": "Локація",
+    "notFound": "Нерухомість не знайдена",
+    "reserved": "ЗАРЕЗЕРВОВАНИЙ",
+    "telegram": "Telegram:",
+    "whatsapp": "WhatsApp:",
+    "apartment": "Квартира",
+    "available": "ДОСТУПНИЙ",
+    "bathrooms": "Ванні",
+    "furnished": "Мебльована",
+    "hasGarage": "Гараж",
+    "hasGarden": "Сад",
+    "totalArea": "Загальна площа",
+    "yearBuilt": "Рік будівництва",
+    "hasHeating": "Опалення",
+    "hasTerrace": "Тераса",
+    "livingArea": "Житлова площа",
+    "postalCode": "Поштовий індекс",
+    "description": "Опис",
+    "hasInternet": "Інтернет",
+    "hasSecurity": "Охорона",
+    "maximumStay": "Максимальний термін",
+    "minimumStay": "Мінімальний термін",
+    "petsAllowed": "Тварини дозволені",
+    "rentalTerms": "Умови оренди",
+    "totalFloors": "Всього поверхів",
+    "errorLoading": "Помилка завантаження нерухомості",
+    "keyAmenities": "Ключові зручності",
+    "propertyType": "Тип нерухомості",
+    "depositAmount": "Розмір депозиту",
+    "parkingSpaces": "Паркувальні місця",
+    "selectLanguage": "Обрати мову",
+    "smokingAllowed": "Куріння дозволено",
+    "specifications": "Характеристики",
+    "additionalTerms": "Додаткові умови",
+    "backToProperties": "Назад до нерухомості",
+    "utilitiesIncluded": "Комунальні включені",
+    "hasAirConditioning": "Кондиціонер",
+    "viewOnGoogleMaps": "Відкрити в Google Maps"
   }
 }

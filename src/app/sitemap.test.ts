@@ -4,15 +4,23 @@ const getAllBlogIds = vi.fn(async () => {
   throw new Error("hidden blog catalog must not be loaded");
 });
 
-vi.mock("@/lib/atlantico/resolveTour", () => ({
+vi.mock("@/features/atlantico/lib/resolveTour", () => ({
   listAtlanticoTourCodes: async () => [],
 }));
 
-vi.mock("@/services/ssgDataService", () => ({
+vi.mock("@/features/apartments/api", () => ({
   getAllPropertyIds: async () => [],
+}));
+vi.mock("@/features/cars/api", () => ({
   getAllCarIds: async () => [],
+}));
+vi.mock("@/features/tours/api", () => ({
   getAllTourIds: async () => [],
+}));
+vi.mock("@/features/blog/api", () => ({
   getAllBlogIds: () => getAllBlogIds(),
+}));
+vi.mock("@/features/transfers/api", () => ({
   getAllTransferIds: async () => [{ documentId: "van-1" }],
 }));
 

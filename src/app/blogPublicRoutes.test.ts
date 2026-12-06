@@ -1,17 +1,17 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { generateStaticParams as generateLocaleBlogParams } from "./[locale]/blog/page";
-import { generateStaticParams as generateLocaleBlogPostParams } from "./[locale]/blog/[id]/page";
-import { generateStaticParams as generateEnBlogPostParams } from "./blog/[id]/page";
-import { LOCALES } from "@/types/locale";
-import { GUIDE_SLUG } from "@/content/articles/catalog";
+import { generateStaticParams as generateLocaleBlogParams } from "./[locale]/(catalog)/blog/page";
+import { generateStaticParams as generateLocaleBlogPostParams } from "./[locale]/(catalog)/blog/[id]/page";
+import { generateStaticParams as generateEnBlogPostParams } from "./(catalog)/blog/[id]/page";
+import { LOCALES } from "@/lib/locale";
+import { GUIDE_SLUG } from "@/features/blog/articles/catalog";
 
 const pageFiles = [
-  "src/app/blog/page.tsx",
-  "src/app/[locale]/blog/page.tsx",
-  "src/app/blog/[id]/page.tsx",
-  "src/app/[locale]/blog/[id]/page.tsx",
+  "src/app/(catalog)/blog/page.tsx",
+  "src/app/[locale]/(catalog)/blog/page.tsx",
+  "src/app/(catalog)/blog/[id]/page.tsx",
+  "src/app/[locale]/(catalog)/blog/[id]/page.tsx",
 ];
 
 describe("blog routes", () => {

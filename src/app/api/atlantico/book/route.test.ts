@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AtlanticoApiError } from "@/lib/atlantico/client";
+import { AtlanticoApiError } from "@/features/atlantico/lib/client";
 
-vi.mock("@/lib/atlantico/client", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/atlantico/client")>();
+vi.mock("@/features/atlantico/lib/client", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/features/atlantico/lib/client")>();
   return {
     ...actual,
     startAtlanticoPayment: vi.fn(),
   };
 });
 
-import { startAtlanticoPayment } from "@/lib/atlantico/client";
+import { startAtlanticoPayment } from "@/features/atlantico/lib/client";
 import { POST } from "./route";
 
 const validBody = {

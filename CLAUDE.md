@@ -1,6 +1,6 @@
 # Claude Code Instructions
 
-This repository is a Next.js 15.4.10 App Router application using React 19.2.3 and TypeScript 5.8.3. It uses `src/app` for routes, Strapi-backed data services, Next.js Route Handlers, middleware, Vitest/Testing Library, and Cucumber/Playwright browser tests.
+This repository is a Next.js 15.4.10 App Router application using React 19.2.3 and TypeScript 5.8.3. It uses `src/app` for routes, feature modules in `src/features` (components, hooks, lib, `api.ts` data access, `types.ts`), shared UI/infrastructure in `src/components` and `src/lib`, Strapi-backed data access, Next.js Route Handlers, middleware, Vitest/Testing Library, and Cucumber/Playwright browser tests.
 
 Before changing code, read the applicable files in `.claude/rules/` and inspect the nearest existing implementation and tests. Also respect the useful component organization and React conventions in `.cursor/rules/react-folder-structure.mdc` and `.cursor/rules/react-standards.mdc`; do not remove or silently contradict them.
 

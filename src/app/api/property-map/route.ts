@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { geocodePropertyLocation } from "@/lib/propertyMapGeocode";
+import { geocodePropertyLocation } from "@/features/apartments/lib/propertyMapGeocode";
 
 const CACHE_CONTROL =
   "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400";

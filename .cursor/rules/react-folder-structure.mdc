@@ -12,29 +12,31 @@ Prefer colocation: put a component with its tests, hooks, types, and small helpe
 
 ```text
 src/
-  app/                         # Next.js routes only (page, layout, loading)
+  app/                           # Next.js routes only (page, layout, route handlers)
+  features/
+    home/                        # one folder per business feature
+      components/
+        HomeHeroSection.tsx      # public component (matches filename)
+        HomeHeroSection.test.tsx
+      hooks/
+        useHeroSearch.ts         # hook used only by this feature
+      lib/
+        homeCars.ts              # pure helpers / copy for this feature
+      api.ts                     # server-side data access (Strapi)
+      types.ts                   # feature domain types
   components/
-    home/                      # feature/domain folder
-      HomeHeroSection.tsx      # public component (matches filename)
-      HomeHeroSection.test.tsx
-      CompactGuestSelect.tsx
-      CompactGuestSelect.test.tsx
-      useHeroSearch.ts         # local hook (home-only)
-      useBookingModal.ts       # local hook (home-only)
-      homeCars.ts              # local helpers
-      types.ts                 # local types
-    SiteHeader.tsx             # shared, used in 2+ features → keep flat or shared/
-  hooks/                       # shared hooks only (2+ features)
-  lib/                         # shared pure utilities
-  types/                       # shared domain types
+    SiteHeader.tsx               # shared UI used by 2+ features; never imports features
+  hooks/                         # shared hooks only (2+ features)
+  lib/                           # shared infrastructure and pure utilities
+  types/                         # types shared across features
 ```
 
 ## Rules
 
 - **One main component per file**; filename = export name (`HomeFaqSection.tsx` → `HomeFaqSection`).
-- **Feature folder** when a UI area has 2+ related files (`components/home/`, `components/booking/`).
+- **Feature folder** under `src/features/<feature>/` for business functionality; add only the subfolders (`components/`, `hooks/`, `lib/`) it actually uses.
 - **Colocate tests** next to the unit: `Foo.tsx` + `Foo.test.tsx`.
-- **Local first:** hook/helper used by one feature stays in that folder. Move to `src/hooks/` or `src/lib/` only when reused by 2+ features.
+- **Local first:** hook/helper used by one feature stays in that folder. Move to `src/hooks/`, `src/lib/` or `src/components/` only when reused by 2+ features.
 - **No deep barrels** (`index.ts` re-exporting everything) unless the folder is a stable public API.
 - **App Router:** `src/app/**/page.tsx` composes feature components; avoid large client logic in route files.
 - **`"use client"`** only on components that need browser APIs, state, or events — keep leaves client, parents server when possible.
@@ -43,9 +45,9 @@ src/
 ## Examples
 
 ```text
-✅ components/home/HomeCarsSection.tsx
-✅ components/home/homeCars.ts
-✅ components/home/useHeroSearch.ts
+✅ features/home/components/HomeCarsSection.tsx
+✅ features/home/lib/homeCars.ts
+✅ features/home/hooks/useHeroSearch.ts
 
 ❌ components/HomeCarsSection.tsx + hooks/useHomeCarsOnly.ts scattered
 ❌ app/LocalePageClient.tsx with 1000+ lines of section JSX

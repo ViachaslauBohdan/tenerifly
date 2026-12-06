@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/propertyMapGeocode", () => ({
+vi.mock("@/features/apartments/lib/propertyMapGeocode", () => ({
   geocodePropertyLocation: vi.fn(),
 }));
 
-import { geocodePropertyLocation } from "@/lib/propertyMapGeocode";
+import { geocodePropertyLocation } from "@/features/apartments/lib/propertyMapGeocode";
 import { GET } from "./route";
 
 describe("GET /api/property-map", () => {

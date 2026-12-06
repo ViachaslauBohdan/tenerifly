@@ -1,7 +1,7 @@
 import { SITE_BRAND } from "@/lib/site";
 import { Metadata } from "next";
 import { Suspense } from "react";
-import { CookiePolicyPage } from "@/components/cookieConsent/CookiePolicyPage";
+import { CookiePolicyPage } from "@/features/cookie-consent/components/CookiePolicyPage";
 import {
   DEFAULT_OG_IMAGE,
   SEO_COOKIE_POLICY,

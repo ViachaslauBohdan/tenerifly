@@ -1,8 +1,9 @@
 import { SITE_BRAND } from "@/lib/site";
 import { Metadata } from "next";
 import { Suspense } from "react";
-import WorldToursPageClient from "../../world-tours/client";
-import { LOCALES, type Locale } from "@/types/locale";
+import WorldToursPageClient from "@/features/world-tours/components/WorldToursPageClient";
+import { LOCALES } from "@/lib/locale";
+import type { Locale } from "@/types/locale";
 import {
   DEFAULT_OG_IMAGE,
   SEO_WORLD_TOURS,

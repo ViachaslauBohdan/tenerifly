@@ -1,9 +1,9 @@
 import { SITE_BRAND } from "@/lib/site";
-import { getHomePageData } from "@/services/ssgDataService";
+import { getHomePageData } from "@/features/home/api";
 import { Metadata } from "next";
 import { Suspense } from "react";
-import { HomePageFallback } from "@/components/HomePageFallback";
-import { LocalePageClient } from "./LocalePageClient";
+import { HomePageFallback } from "@/features/home/components/HomePageFallback";
+import { LocalePageClient } from "@/features/home/components/LocalePageClient";
 import {
   DEFAULT_OG_IMAGE,
   SEO_HOME,

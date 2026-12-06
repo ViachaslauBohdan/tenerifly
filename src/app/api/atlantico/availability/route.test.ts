@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/lib/atlantico/client", () => ({
+vi.mock("@/features/atlantico/lib/client", () => ({
   getAtlanticoLimits: vi.fn(),
 }));
 
-import { getAtlanticoLimits } from "@/lib/atlantico/client";
+import { getAtlanticoLimits } from "@/features/atlantico/lib/client";
 import { GET } from "./route";
 
 describe("GET /api/atlantico/availability", () => {

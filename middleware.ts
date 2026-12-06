@@ -1,10 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import {
-  LEGACY_LOCALE_PATHS,
-  LOCALES,
-  type Locale,
-} from './src/types/locale';
+import { LEGACY_LOCALE_PATHS, LOCALES } from './src/lib/locale';
+import type { Locale } from './src/types/locale';
 
 const locales = LOCALES.map(locale => locale.code) as Locale[];
 const defaultLocale: Locale = 'en';

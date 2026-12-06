@@ -1,14 +1,6 @@
-import {
-  cmsLocale,
-  mergeCmsLocalizedText,
-  type CmsTextFields,
-} from "@/types/locale";
-
-export type CmsLocalizedRow = CmsTextFields & {
-  documentId?: string | null;
-  id?: number | string;
-  [key: string]: unknown;
-};
+import { cmsLocale, mergeCmsLocalizedText } from "@/lib/locale";
+import type { CmsTextFields } from "@/types/locale";
+import type { CmsLocalizedRow } from "@/types/cms";
 
 /** True when localized CMS row is missing or lacks usable title/description. */
 export function needsCmsEnTextFallback(

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter, usePathname } from "next/navigation";
-import { Locale, LOCALES, localeContentKey } from "@/types/locale";
+import { LOCALES, localeContentKey } from "@/lib/locale";
+import type { Locale } from "@/types/locale";
 import mainTranslations from "@/i18n/main.json";
 
 export function useTranslation() {
