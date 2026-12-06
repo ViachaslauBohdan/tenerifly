@@ -2,6 +2,7 @@ import type { Locale } from "@/types/locale";
 import { CMS_CACHE_TAGS } from "@/lib/cmsCache";
 import { hybridLocalizedRow } from "@/lib/cmsLocalizedContent";
 import { API_URL, fetchCacheOptions, fetchWithCache, getAuthHeaders, getCmsDocumentById } from "@/lib/strapi";
+import { isCatalogDocument } from "@/lib/cmsDocumentGuard";
 import type { CarData } from "@/features/cars/types";
 import type { CmsDocument } from "@/types/cms";
 
@@ -175,12 +176,12 @@ export async function getCarById(
   id: string,
   locale?: Locale | string
 ): Promise<CarData | null> {
-  // Strapi returns the cars document unvalidated; the detail page treats it as CarData.
+  // Only the identifying fields are checked at runtime; the rest is trusted as CarData.
   const document = await getCmsDocumentById("cars", id, locale, [
     CMS_CACHE_TAGS.cars,
     CMS_CACHE_TAGS.carsAll,
   ]);
-  return document as CarData | null;
+  return isCatalogDocument(document) ? (document as unknown as CarData) : null;
 }
 
 // Получение всех ID автомобилей для генерации статических путей через Documents API

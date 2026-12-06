@@ -3,6 +3,7 @@ import type { Locale } from "@/types/locale";
 import { CMS_CACHE_TAGS } from "@/lib/cmsCache";
 import { mergeLocalizedCatalog } from "@/lib/cmsLocalizedContent";
 import { fetchWithCache, getCmsDocumentById } from "@/lib/strapi";
+import { isCatalogDocument } from "@/lib/cmsDocumentGuard";
 import type { PropertyData } from "@/features/apartments/types";
 import type { CmsDocument } from "@/types/cms";
 
@@ -84,10 +85,10 @@ export async function getPropertyById(
   id: string,
   locale?: Locale | string
 ): Promise<PropertyData | null> {
-  // Strapi returns the properties document unvalidated; the detail page treats it as PropertyData.
+  // Only the identifying fields are checked at runtime; the rest is trusted as PropertyData.
   const document = await getCmsDocumentById("properties", id, locale, [
     CMS_CACHE_TAGS.properties,
     CMS_CACHE_TAGS.apartments,
   ]);
-  return document as PropertyData | null;
+  return isCatalogDocument(document) ? (document as unknown as PropertyData) : null;
 }

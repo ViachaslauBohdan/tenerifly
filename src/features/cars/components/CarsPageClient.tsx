@@ -20,7 +20,7 @@ import {
 } from "@/features/cars/lib/canariasAffiliate";
 import type { CarData } from "@/features/cars/types";
 import { CatalogPaginationControls } from "@/components/CatalogPaginationControls";
-import { carsPaginationLabels } from "@/features/cars/lib/carsPaginationCopy";
+import { catalogPaginationLabels } from "@/lib/catalogPaginationCopy";
 import { getLoadingCarsText, carFiltersFromSearchParams } from "@/features/cars/lib/carsCatalog";
 
 interface CarsPageClientProps {
@@ -278,8 +278,8 @@ export default function CarsPageClient({
                     <CatalogPaginationControls
                       currentPage={currentPage}
                       totalPages={totalPages}
-                      previousLabel={carsPaginationLabels(language).previous}
-                      nextLabel={carsPaginationLabels(language).next}
+                      previousLabel={catalogPaginationLabels(language).previous}
+                      nextLabel={catalogPaginationLabels(language).next}
                       onPageChange={handlePageChange}
                       onPreviousPage={handlePreviousPage}
                       onNextPage={handleNextPage}

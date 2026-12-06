@@ -16,7 +16,7 @@ import { catalogSearchCopy } from "@/lib/catalogSearch";
 import translations from "@/i18n/apartments.json";
 import type { PropertyData } from "@/features/apartments/types";
 import { CatalogPaginationControls } from "@/components/CatalogPaginationControls";
-import { apartmentsPaginationLabels } from "@/features/apartments/lib/apartmentsPaginationCopy";
+import { catalogPaginationLabels } from "@/lib/catalogPaginationCopy";
 import { DEFAULT_APARTMENT_FILTERS, getLoadingPropertiesText } from "@/features/apartments/lib/apartmentsCatalog";
 import { fetchApartmentsForLocale } from "@/features/apartments/lib/fetchApartments";
 
@@ -329,8 +329,8 @@ export default function ApartmentsPageClient({
                     <CatalogPaginationControls
                       currentPage={currentPage}
                       totalPages={totalPages}
-                      previousLabel={apartmentsPaginationLabels(locale).previous}
-                      nextLabel={apartmentsPaginationLabels(locale).next}
+                      previousLabel={catalogPaginationLabels(locale).previous}
+                      nextLabel={catalogPaginationLabels(locale).next}
                       onPageChange={handlePageChange}
                       onPreviousPage={handlePreviousPage}
                       onNextPage={handleNextPage}
