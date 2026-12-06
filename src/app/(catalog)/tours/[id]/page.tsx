@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllTourIds, getTourById } from "@/features/tours/api";
 import { metaDescription, tourPageTitle } from "@/features/tours/lib/tourSeo";
+import { tourFaq } from "@/features/atlantico/lib/tourInfo";
 import TourDetailPageClient from "@/features/tours/components/TourDetailPageClient";
 import { AtlanticoTourDetail } from "@/features/atlantico/components/AtlanticoTourDetail";
 import {
@@ -14,6 +15,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import {
   breadcrumbListJsonLd,
   detailJsonLdGraph,
+  faqPageJsonLd,
   productOfferJsonLd,
 } from "@/lib/jsonLd";
 import {
@@ -149,6 +151,7 @@ export default async function TourDetailPage({
     if (atlantico) {
       const seo = atlanticoTourSeo(atlantico.tour);
       const pageUrl = absoluteUrlForLocale("en", `/tours/${id}`);
+      const faq = tourFaq(atlantico.tour, atlantico.events, "en");
       const structuredData = detailJsonLdGraph([
         breadcrumbListJsonLd("en", [
           { kind: "home" },
@@ -163,6 +166,7 @@ export default async function TourDetailPage({
           price: seo.price,
           priceCurrency: "EUR",
         }),
+        ...(faq.length ? [faqPageJsonLd(pageUrl, faq)] : []),
       ]);
       return (
         <>

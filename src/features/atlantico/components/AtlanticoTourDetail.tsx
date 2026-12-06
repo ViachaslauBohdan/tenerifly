@@ -5,6 +5,7 @@ import { CatalogDetailShell } from "@/components/CatalogDetailShell";
 import { ExcursionsIntermediaryNotice } from "@/components/ExcursionsIntermediaryNotice";
 import { AtlanticoBookingSection } from "./AtlanticoBookingSection";
 import { AtlanticoImage } from "./AtlanticoImage";
+import { AtlanticoTourInfo } from "./AtlanticoTourInfo";
 import { getAtlanticoUiCopy } from "@/features/atlantico/lib/atlanticoCopy";
 import { isAtlanticoIframeBooking } from "@/features/atlantico/lib/bookingMode";
 import { atlanticoTourImageCandidates } from "@/features/atlantico/lib/images";
@@ -98,6 +99,8 @@ export function AtlanticoTourDetail({
               ) : null}
             </dl>
           </div>
+
+          <AtlanticoTourInfo tour={tour} events={events} locale={locale} />
         </div>
 
         <aside
