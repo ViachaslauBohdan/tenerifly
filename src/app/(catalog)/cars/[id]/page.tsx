@@ -60,7 +60,7 @@ export async function generateMetadata({
       : "https://res.cloudinary.com/dlnvckilf/image/upload/v1745023888/532825115_v6u0nl.jpg";
 
     return {
-      title: `${title} | ${SITE_BRAND} Cars`,
+      title: title,
       description: description,
       keywords: [
         "Tenerife car rental",
@@ -101,7 +101,7 @@ export async function generateMetadata({
   } catch (error) {
     console.error("Error generating metadata for car:", error);
     return {
-      title: `Car | ${SITE_BRAND}`,
+      title: "Car",
       description: "Reliable car for your journey in Tenerife",
     };
   }

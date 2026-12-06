@@ -91,7 +91,7 @@ export async function generateMetadata({
         : String(blog.category ?? "travel");
 
     return {
-      title: `${title} | ${SITE_BRAND} Blog`,
+      title: title,
       description: description,
       keywords: [
         "Tenerife blog",
@@ -142,7 +142,7 @@ export async function generateMetadata({
   } catch (error) {
     console.error("Error generating metadata for blog:", error);
     return {
-      title: `Blog Post | ${SITE_BRAND}`,
+      title: "Blog Post",
       description: "Interesting article about Tenerife",
     };
   }

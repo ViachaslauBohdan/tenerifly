@@ -7,14 +7,13 @@ import {
   SEO_LEGAL_NOTICE,
   absoluteUrlForLocale,
   hreflangAlternates,
-  ogLocale,
-} from "@/lib/seo";
+  ogLocale, brandedTitle } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = SEO_LEGAL_NOTICE.en;
 
   return {
-    title: seo.title,
+    title: brandedTitle(seo.title),
     description: seo.description,
     keywords: seo.keywords,
     robots: { index: true, follow: true },

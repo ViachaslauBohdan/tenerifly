@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { LOCALES } from "@/lib/locale";
 import type { Locale } from "@/types/locale";
 import { SITE_BRAND, SITE_HOST, SITE_URL } from "@/lib/site";
@@ -298,87 +299,102 @@ export const SEO_APARTMENTS: Record<Locale, PageSeo> = {
 
 export const SEO_TOURS: Record<Locale, PageSeo> = {
   en: {
-    title: `Tours in Tenerife | ${SITE_BRAND}`,
+    title: `Tenerife excursions: Teide, whale watching, Siam Park | ${SITE_BRAND}`,
     description:
-      "Book Teide, whale watching, hiking, and boat trips in Tenerife. Hand-picked experiences across the Canary Islands with trusted local operators.",
+      "Book Tenerife excursions and tickets: Teide, whale and dolphin watching, Siam Park, Loro Parque, Masca and La Gomera trips with trusted local operators.",
     keywords: [
+      "Tenerife excursions",
       "Tenerife tours",
-      "Tenerife day tours",
       "Teide tour",
       "whale watching Tenerife",
-      "Canary Islands activities",
+      "Siam Park tickets",
+      "Loro Parque tickets",
+      "Masca tour",
+      "La Gomera day trip",
     ],
   },
   pl: {
-    title: `Wycieczki i atrakcje na Teneryfie | ${SITE_BRAND}`,
+    title: `Wycieczki na Teneryfie: Teide, wieloryby, Siam Park | ${SITE_BRAND}`,
     description:
-      "Teide, obserwacja wielorybów, trekking i rejsy — wybierz wycieczki na Teneryfie. Sprawdzone atrakcje na Wyspach Kanaryjskich.",
+      "Wycieczki i bilety na Teneryfie: Teide, obserwacja wielorybów i delfinów, Siam Park, Loro Parque, Masca i La Gomera ze sprawdzonymi lokalnymi operatorami.",
     keywords: [
       "wycieczki Teneryfa",
       "Teide wycieczka",
-      "wieloryby Teneryfa",
-      "atrakcje Teneryfa",
-      "Kanary atrakcje",
+      "obserwacja wielorybów Teneryfa",
+      "bilety Siam Park",
+      "Loro Parque bilety",
+      "Masca wycieczka",
+      "La Gomera wycieczka",
     ],
   },
   fr: {
-    title: `Excursions et visites à Ténérife | ${SITE_BRAND}`,
+    title: `Excursions à Ténérife : Teide, baleines, Siam Park | ${SITE_BRAND}`,
     description:
-      "Teide, observation de baleines, randonnées et sorties en mer à Ténérife. Activités sélectionnées aux Canaries avec des prestataires locaux.",
+      "Excursions et billets à Ténérife : Teide, observation des baleines et dauphins, Siam Park, Loro Parque, Masca et La Gomera avec des prestataires locaux.",
     keywords: [
       "excursions Ténérife",
-      "Teide excursion",
-      "baleines Ténérife",
-      "activités Ténérife",
-      "Canaries tour",
+      "excursion Teide",
+      "observation baleines Ténérife",
+      "billets Siam Park",
+      "billets Loro Parque",
+      "excursion Masca",
+      "excursion La Gomera",
     ],
   },
   ru: {
-    title: `Экскурсии и туры на Тенерифе | ${SITE_BRAND}`,
+    title: `Экскурсии на Тенерифе: Тейде, киты, Siam Park | ${SITE_BRAND}`,
     description:
-      "Тейде, киты, походы и морские прогулки на Тенерифе. Подбор экскурсий по Канарам с проверенными местными операторами.",
+      "Экскурсии и билеты на Тенерифе: Тейде, наблюдение за китами и дельфинами, Siam Park, Loro Parque, Маска и Ла Гомера с проверенными местными операторами.",
     keywords: [
       "экскурсии Тенерифе",
-      "тур Тейде",
-      "киты Тенерифе",
-      "достопримечательности Тенерифе",
-      "Канары экскурсии",
+      "экскурсия на Тейде",
+      "наблюдение за китами Тенерифе",
+      "билеты Siam Park",
+      "Лоро Парк билеты",
+      "экскурсия Маска",
+      "экскурсия Ла Гомера",
     ],
   },
   ua: {
-    title: `Екскурсії та тури на Тенеріфе | ${SITE_BRAND}`,
+    title: `Екскурсії на Тенеріфе: Тейде, кити, Siam Park | ${SITE_BRAND}`,
     description:
-      "Тейде, спостереження за китами, піші маршрути та морські тури на Тенеріфе. Активності на Канарах з перевіреними партнерами.",
+      "Екскурсії та квитки на Тенеріфе: Тейде, спостереження за китами й дельфінами, Siam Park, Loro Parque, Маска та Ла Гомера з перевіреними операторами.",
     keywords: [
       "екскурсії Тенеріфе",
-      "тур Тейде",
-      "кити Тенеріфе",
-      "що подивитись Тенеріфе",
-      "Канари тури",
+      "екскурсія на Тейде",
+      "спостереження за китами Тенеріфе",
+      "квитки Siam Park",
+      "Лоро Парк квитки",
+      "екскурсія Маска",
+      "екскурсія Ла Гомера",
     ],
   },
   de: {
-    title: `Ausflüge & Touren auf Teneriffa | ${SITE_BRAND}`,
+    title: `Ausflüge auf Teneriffa: Teide, Wale, Siam Park | ${SITE_BRAND}`,
     description:
-      "Teide, Walbeobachtung, Wandern und Bootstouren auf Teneriffa. Erlebnisse auf den Kanaren mit zuverlässigen lokalen Anbietern.",
+      "Ausflüge und Tickets auf Teneriffa: Teide, Wal- und Delfinbeobachtung, Siam Park, Loro Parque, Masca und La Gomera mit zuverlässigen lokalen Anbietern.",
     keywords: [
       "Ausflüge Teneriffa",
       "Teide Tour",
       "Walbeobachtung Teneriffa",
-      "Aktivitäten Teneriffa",
-      "Kanaren Touren",
+      "Siam Park Tickets",
+      "Loro Parque Tickets",
+      "Masca Ausflug",
+      "La Gomera Ausflug",
     ],
   },
   es: {
-    title: `Excursiones y tours en Tenerife | ${SITE_BRAND}`,
+    title: `Excursiones en Tenerife: Teide, ballenas, Siam Park | ${SITE_BRAND}`,
     description:
-      "Teide, avistamiento de ballenas, senderismo y salidas en barco en Tenerife. Experiencias en Canarias con operadores locales de confianza.",
+      "Excursiones y entradas en Tenerife: Teide, avistamiento de ballenas y delfines, Siam Park, Loro Parque, Masca y La Gomera con operadores locales de confianza.",
     keywords: [
       "excursiones Tenerife",
-      "tour Teide",
-      "ballenas Tenerife",
-      "actividades Tenerife",
-      "Canarias excursiones",
+      "excursión Teide",
+      "avistamiento de ballenas Tenerife",
+      "entradas Siam Park",
+      "entradas Loro Parque",
+      "excursión Masca",
+      "excursión La Gomera",
     ],
   },
 };
@@ -735,3 +751,11 @@ export const SEO_BLOG: Record<Locale, PageSeo> = {
     ],
   },
 };
+
+/**
+ * Page title for the Metadata API. Titles that already contain the brand are
+ * marked absolute so the layout template ("%s | Tenerife Joy") does not add it twice.
+ */
+export function brandedTitle(title: string): Metadata["title"] {
+  return title.includes(SITE_BRAND) ? { absolute: title } : title;
+}

@@ -67,7 +67,7 @@ export async function generateMetadata({
       : "https://res.cloudinary.com/dlnvckilf/image/upload/v1745023888/532825115_v6u0nl.jpg";
 
     return {
-      title: `${title} | ${SITE_BRAND}`,
+      title: title,
       description: description,
       keywords: [
         "Tenerife stays",
@@ -109,7 +109,7 @@ export async function generateMetadata({
   } catch (error) {
     console.error("Error generating metadata for property:", error);
     return {
-      title: `Property Details | ${SITE_BRAND}`,
+      title: "Property Details",
       description: "Beautiful property in Tenerife",
     };
   }

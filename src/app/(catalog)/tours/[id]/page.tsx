@@ -2,6 +2,7 @@ import { SITE_BRAND } from "@/lib/site";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllTourIds, getTourById } from "@/features/tours/api";
+import { metaDescription, tourPageTitle } from "@/features/tours/lib/tourSeo";
 import TourDetailPageClient from "@/features/tours/components/TourDetailPageClient";
 import { AtlanticoTourDetail } from "@/features/atlantico/components/AtlanticoTourDetail";
 import {
@@ -52,11 +53,11 @@ export async function generateMetadata({
     if (atlantico) {
       const seo = atlanticoTourSeo(atlantico.tour);
       return {
-        title: `${seo.title} | ${SITE_BRAND} Tours`,
-        description: seo.description,
+        title: tourPageTitle(seo.title, "en"),
+        description: metaDescription(seo.description),
         openGraph: {
           title: seo.title,
-          description: seo.description,
+          description: metaDescription(seo.description),
           url: absoluteUrlForLocale("en", `/tours/${id}`),
           siteName: SITE_BRAND,
           images: [
@@ -82,7 +83,9 @@ export async function generateMetadata({
     }
 
     const title = tour.name || tour.title || "Tour";
-    const description = tour.description || "Amazing tour in Tenerife";
+    const description = metaDescription(
+      tour.description || "Amazing tour in Tenerife"
+    );
     const imageUrl = tour.images?.[0]?.url
       ? tour.images[0].url.startsWith("http")
         ? tour.images[0].url
@@ -90,7 +93,7 @@ export async function generateMetadata({
       : "https://res.cloudinary.com/dlnvckilf/image/upload/v1745023888/532825115_v6u0nl.jpg";
 
     return {
-      title: `${title} | ${SITE_BRAND} Tours`,
+      title: tourPageTitle(title, "en"),
       description: description,
       keywords: [
         "Tenerife tours",
@@ -129,7 +132,7 @@ export async function generateMetadata({
   } catch (error) {
     console.error("Error generating metadata for tour:", error);
     return {
-      title: `Tour | ${SITE_BRAND}`,
+      title: "Tour",
       description: "Amazing tour in Tenerife",
     };
   }

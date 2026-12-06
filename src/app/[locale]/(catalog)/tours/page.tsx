@@ -9,8 +9,7 @@ import {
   SEO_TOURS,
   absoluteUrlForLocale,
   hreflangAlternates,
-  ogLocale,
-} from "@/lib/seo";
+  ogLocale, brandedTitle } from "@/lib/seo";
 
 // 7 days — keep in sync with CMS_PAGE_REVALIDATE in src/config/cmsCache.ts
 export const revalidate = 604800;
@@ -31,7 +30,7 @@ export async function generateMetadata({
   const seo = SEO_TOURS[locale];
 
   return {
-    title: seo.title,
+    title: brandedTitle(seo.title),
     description: seo.description,
     keywords: seo.keywords,
     openGraph: {

@@ -9,8 +9,7 @@ import {
   SEO_COOKIE_POLICY,
   absoluteUrlForLocale,
   hreflangAlternates,
-  ogLocale,
-} from "@/lib/seo";
+  ogLocale, brandedTitle } from "@/lib/seo";
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({
@@ -27,7 +26,7 @@ export async function generateMetadata({
   const seo = SEO_COOKIE_POLICY[locale];
 
   return {
-    title: seo.title,
+    title: brandedTitle(seo.title),
     description: seo.description,
     keywords: seo.keywords,
     robots: { index: true, follow: true },

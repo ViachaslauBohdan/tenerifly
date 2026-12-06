@@ -31,7 +31,7 @@ export async function generateMetadata({
   const pay = payJson[contentKey as keyof typeof payJson] ?? payJson.en;
 
   return {
-    title: `${pay.title} | ${SITE_BRAND}`,
+    title: pay.title,
     description: pay.subtitle,
     openGraph: {
       title: pay.title,

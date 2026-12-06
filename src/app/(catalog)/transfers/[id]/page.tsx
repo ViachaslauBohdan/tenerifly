@@ -45,7 +45,7 @@ export async function generateMetadata({
     const imageUrl = getTransferImage(transfer);
 
     return {
-      title: `${title} | ${SITE_BRAND} Transfers`,
+      title: title,
       description,
       keywords: [
         "Tenerife airport transfer",
@@ -76,7 +76,7 @@ export async function generateMetadata({
     };
   } catch {
     return {
-      title: `Airport Transfer | ${SITE_BRAND}`,
+      title: "Airport Transfer",
       description: "Private airport transfer in Tenerife",
     };
   }

@@ -6,7 +6,6 @@ import {
   listAuthorTourIds,
 } from "@/features/author-tours/lib/authorTours";
 import { absoluteUrlForLocale, hreflangAlternates, ogLocale } from "@/lib/seo";
-import { SITE_BRAND } from "@/lib/site";
 import { LOCALES } from "@/lib/locale";
 import type { Locale } from "@/types/locale";
 
@@ -29,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!found) return {};
   const path = `/author-tours/${id}`;
   return {
-    title: `${found.tour.title} | ${SITE_BRAND}`,
+    title: found.tour.title,
     description: found.tour.summary,
     alternates: {
       canonical: absoluteUrlForLocale(locale, path),
