@@ -39,7 +39,7 @@ export function CatalogPaginationControls({
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
         </svg>
-        {previousLabel}
+        <span className="sr-only sm:not-sr-only">{previousLabel}</span>
       </button>
 
       <div className="flex items-center gap-1">
@@ -67,7 +67,7 @@ export function CatalogPaginationControls({
         disabled={currentPage === totalPages}
         className={navButtonClass}
       >
-        {nextLabel}
+        <span className="sr-only sm:not-sr-only">{nextLabel}</span>
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
         </svg>

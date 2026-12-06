@@ -20,7 +20,7 @@ function PolicyText({ text }: { text: string }) {
             <span key={index}>
               <a
                 href={href}
-                className="underline underline-offset-2"
+                className="underline underline-offset-2 [overflow-wrap:anywhere]"
                 target="_blank"
                 rel="noopener noreferrer"
               >
