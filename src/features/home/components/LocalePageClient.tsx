@@ -10,6 +10,7 @@ import { HomeAccommodationSection } from "@/features/home/components/HomeAccommo
 import { HomeCarsSection } from "@/features/home/components/HomeCarsSection";
 import { HomeTransfersSection } from "@/features/home/components/HomeTransfersSection";
 import { HomeExcursionsSection } from "@/features/home/components/HomeExcursionsSection";
+import { HomePanaferaRecommendations } from "@/features/home/components/HomePanaferaRecommendations";
 import { HomeWorldToursSection } from "@/features/home/components/HomeWorldToursSection";
 import { HomeAuthorToursSection } from "@/features/home/components/HomeAuthorToursSection";
 import { HomeBlogSection } from "@/features/home/components/HomeBlogSection";
@@ -175,6 +176,11 @@ export function LocalePageClient({
         language={language}
         copy={t.sections.excursions}
         intermediaryNotice={excursionsIntermediaryNotice}
+        toursHref={createLocaleLink("/tours")}
+      />
+
+      <HomePanaferaRecommendations
+        language={language}
         toursHref={createLocaleLink("/tours")}
       />
 
