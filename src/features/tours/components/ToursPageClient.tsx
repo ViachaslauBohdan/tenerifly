@@ -1,6 +1,7 @@
 "use client";
 
 import { AtlanticoTourCatalog } from "@/features/atlantico/components/AtlanticoTourCatalog";
+import { PanaferaRecommendationsSection } from "@/features/tours/components/PanaferaRecommendationsSection";
 import { useTranslation } from "@/hooks/useTranslation";
 import { pickLocaleBundle } from "@/lib/locale";
 import { CatalogBackLink } from "@/components/CatalogBackLink";
@@ -22,10 +23,16 @@ export default function ToursPageClient() {
   return (
     <CatalogDetailShell>
       <CatalogBackLink href={createLocaleLink("/")} label={t.backToHome} />
+      <PanaferaRecommendationsSection
+        language={language}
+        toursHref="#tour-catalog"
+      />
       {notice ? (
         <p className="mb-8 text-center text-sm text-gray-500">{notice}</p>
       ) : null}
-      <AtlanticoTourCatalog locale={language} />
+      <div id="tour-catalog">
+        <AtlanticoTourCatalog locale={language} />
+      </div>
     </CatalogDetailShell>
   );
 }
