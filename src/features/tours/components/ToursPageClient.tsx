@@ -23,13 +23,13 @@ export default function ToursPageClient() {
   return (
     <CatalogDetailShell>
       <CatalogBackLink href={createLocaleLink("/")} label={t.backToHome} />
-      <PanaferaRecommendationsSection language={language} />
       {notice ? (
         <p className="mb-8 text-center text-sm text-gray-500">{notice}</p>
       ) : null}
       <div id="tour-catalog">
         <AtlanticoTourCatalog locale={language} />
       </div>
+      <PanaferaRecommendationsSection language={language} />
     </CatalogDetailShell>
   );
 }
