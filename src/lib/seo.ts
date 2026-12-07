@@ -84,9 +84,9 @@ export function organizationAndWebsiteJsonLd(): Record<string, unknown> {
 
 export const SEO_HOME: Record<Locale, PageSeo> = {
   en: {
-    title: `${SITE_BRAND} — Tenerife travel: fly, stay & explore the Canary Islands`,
+    title: `Tenerife holidays: stays, car hire & tours | ${SITE_BRAND}`,
     description:
-      `Flying to Tenerife? Plan your trip on ${SITE_BRAND}: apartments and villas, car hire and tours across Spain’s largest Canary Island, booked with local hosts.`,
+      `Plan a Tenerife holiday: compare stays and car hire, browse island tours, boat trips, water parks and live shows from local providers.`,
     keywords: [
       "Tenerife",
       "fly to Tenerife",
@@ -102,9 +102,9 @@ export const SEO_HOME: Record<Locale, PageSeo> = {
     ],
   },
   pl: {
-    title: `${SITE_BRAND} — Lot na Teneryfę: noclegi, auto i wycieczki`,
+    title: `Teneryfa: noclegi, wynajem auta i wycieczki | ${SITE_BRAND}`,
     description:
-      "Planujesz lot na Teneryfę? Zarezerwuj nocleg, wynajem auta i wycieczki w jednym miejscu. Teneryfa i Wyspy Kanaryjskie — oferty od lokalnych gospodarzy, bez pośredników.",
+      "Zaplanuj wakacje na Teneryfie: znajdź nocleg i auto, wybierz wycieczki po wyspie, rejsy, parki wodne i hiszpańskie pokazy.",
     keywords: [
       "Teneryfa",
       "lot na Teneryfę",
@@ -117,9 +117,9 @@ export const SEO_HOME: Record<Locale, PageSeo> = {
     ],
   },
   fr: {
-    title: `${SITE_BRAND} — Voyage à Ténérife : vol, séjour et îles Canaries`,
+    title: `Tenerife : séjours, excursions et activités | ${SITE_BRAND}`,
     description:
-      "Vous prévoyez un vol vers Ténérife ? Réservez hébergement, voiture et excursions au même endroit. Ténérife et les Canaries avec des prestataires locaux.",
+      "Préparez votre séjour à Tenerife : hébergements, location de voiture, excursions, sorties en mer, parcs aquatiques et spectacles espagnols.",
     keywords: [
       "Ténérife",
       "vol Ténérife",
@@ -132,9 +132,9 @@ export const SEO_HOME: Record<Locale, PageSeo> = {
     ],
   },
   ru: {
-    title: `${SITE_BRAND} — Тенерифе: перелёт, жильё, авто и туры на Канарах`,
+    title: `Тенерифе: жильё, экскурсии и развлечения | ${SITE_BRAND}`,
     description:
-      "Собираетесь на Тенерифе? Забронируйте жильё, аренду авто и экскурсии в одном сервисе. Канарские острова — прямые цены от местных организаторов.",
+      "Планируйте отдых на Тенерифе: жильё, аренда авто, обзорные туры, морские прогулки, аквапарки и испанские шоу от местных организаторов.",
     keywords: [
       "Тенерифе",
       "перелёт на Тенерифе",
@@ -147,9 +147,9 @@ export const SEO_HOME: Record<Locale, PageSeo> = {
     ],
   },
   ua: {
-    title: `${SITE_BRAND} — Тенеріфе: переліт, житло, авто та тури`,
+    title: `Тенеріфе: житло, екскурсії та розваги | ${SITE_BRAND}`,
     description:
-      "Плануєте політ на Тенеріфе? Забронюйте житло, оренду авто та тури в одному місці. Канарські острови — прямі пропозиції від локальних партнерів.",
+      "Плануйте відпочинок на Тенеріфе: житло, оренда авто, оглядові тури, морські прогулянки, аквапарки та іспанські шоу.",
     keywords: [
       "Тенеріфе",
       "політ на Тенеріфе",
@@ -162,9 +162,9 @@ export const SEO_HOME: Record<Locale, PageSeo> = {
     ],
   },
   de: {
-    title: `${SITE_BRAND} — Teneriffa Urlaub: Flug, Unterkunft & Mietwagen`,
+    title: `Teneriffa: Unterkunft, Ausflüge & Aktivitäten | ${SITE_BRAND}`,
     description:
-      "Sie fliegen nach Teneriffa? Unterkunft, Mietwagen und Ausflüge zentral planen. Kanaren-Urlaub mit lokalen Anbietern — direkt und transparent buchen.",
+      "Planen Sie Ihren Teneriffa-Urlaub: Unterkunft, Mietwagen, Inselrundfahrten, Bootsfahrten, Wasserparks und spanische Shows entdecken.",
     keywords: [
       "Teneriffa",
       "Flug Teneriffa",
@@ -177,9 +177,9 @@ export const SEO_HOME: Record<Locale, PageSeo> = {
     ],
   },
   es: {
-    title: `${SITE_BRAND} — Viajar a Tenerife: vuelo, alojamiento y coche`,
+    title: `Tenerife: alojamiento, excursiones y actividades | ${SITE_BRAND}`,
     description:
-      "¿Vuelo a Tenerife? Reserva apartamento o villa, coche de alquiler y excursiones en un solo sitio. Tenerife e Islas Canarias con proveedores locales.",
+      "Planifica tus vacaciones en Tenerife: alojamiento, alquiler de coche, rutas por la isla, paseos en barco, parques acuáticos y espectáculos.",
     keywords: [
       "Tenerife",
       "vuelo a Tenerife",
