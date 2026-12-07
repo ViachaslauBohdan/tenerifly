@@ -49,10 +49,6 @@ const copy: Record<Locale, RecommendationCopy> = {
   },
 };
 
-type PanaferaRecommendationsSectionProps = {
-  language: Locale;
-};
-
 export function PanaferaRecommendationsSection({
   language,
 }: PanaferaRecommendationsSectionProps) {
