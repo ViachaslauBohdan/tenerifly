@@ -25,10 +25,10 @@ type PanaferaRecommendationsSectionProps = {
 
 const copy: Record<Locale, RecommendationCopy> = {
   ru: {
-    eyebrow: "Компания PanaFera рекомендует",
+    eyebrow: "Здравствуйте! Вас приветствует компания PanaFera",
     title: "Экскурсии и развлечения на Тенерифе",
     intro:
-      "Тенерифе — туристический центр Канарских островов. Если вы впервые на острове, начните с аквапарка и океанариума, морской прогулки и ярких испанских шоу.",
+      "Тенерифе — туристический центр Канарских островов. Если вы впервые на острове, рекомендуем посетить аквапарк и океанариум, отправиться на морскую прогулку, увидеть рыцарский турнир и познакомиться с испанскими шоу. Также предлагаем индивидуальные обзорные экскурсии по острову и множество других впечатлений в каталоге.",
     islandTitle: "Индивидуальные экскурсии по острову",
     islandDescription:
       "Откройте для себя Тенерифе с обзорной поездкой по острову и выберите другие впечатления из каталога экскурсий.",
@@ -38,39 +38,39 @@ const copy: Record<Locale, RecommendationCopy> = {
         title: "Аквапарк и океанариум",
         price: "44 € за каждый билет · 78 € за оба",
         description:
-          "Посетите один из крупнейших аквапарков Европы и океанариум. При покупке обоих билетов вы экономите 10 €.",
+          "Посетите самый большой аквапарк Европы и океанариум. Билет стоит 44 €. При покупке билетов на обе экскурсии вы заплатите 78 € и сэкономите 10 €.",
       },
       {
         title: "Морская прогулка на яхте",
         price: "40 € взрослый · 28 € ребёнок до 11 лет",
         description:
-          "Трёхчасовая прогулка с возможностью увидеть дельфинов, китов и черепах в естественной среде. В программу входят обед, фрукты, напитки, в том числе алкогольные, и остановка для купания у ущелья Маска.",
+          "Обязательно покатайтесь на яхте: во время трёхчасовой морской прогулки можно увидеть в живой природе дельфинов, китов и черепах. В программу входят обед, фрукты, напитки, включая алкогольные, и остановка у ущелья Маска с купанием.",
       },
       {
         title: "Рыцарский турнир",
         price: "50 € взрослый · 30 € ребёнок",
         description:
-          "Зрелищное шоу и ужин с напитками, в том числе алкогольными. Отличный вариант для семейного вечера.",
+          "Если вы отдыхаете с детьми, рекомендуем рыцарский турнир: в программу входят шоу и ужин с напитками, включая алкогольные.",
       },
       {
         title: "Шоу фламенко",
         price: "60 €",
         description:
-          "Три часа традиционного испанского искусства: танец, пение и гитара. Гостям подают бокал вина и лёгкие закуски.",
+          "Если вы уже бывали в Испании, обязательно посетите фламенко — традиционное испанское искусство, объединяющее танец, пение и игру на гитаре. Шоу длится 3 часа; гостям подают бокал вина и лёгкие закуски.",
       },
       {
         title: "Scandal Show",
         price: "120 €",
         description:
-          "Трёхчасовая программа включает шоу, ужин из пяти блюд и безлимитное белое или красное вино. После представления начинается дискотека. В ресторане действует дресс-код.",
+          "В ресторане также проходит популярное во всей Европе Scandal Show. Трёхчасовая программа включает шоу, ужин из пяти блюд и безлимитное белое или красное вино. После шоу — дискотека. В ресторане действует дресс-код.",
       },
     ],
   },
   en: {
-    eyebrow: "Recommended by PanaFera",
+    eyebrow: "Hello! Welcome from PanaFera",
     title: "Things to do and tours in Tenerife",
     intro:
-      "Tenerife is a leading destination in the Canary Islands. Visiting for the first time? Start with a water park and aquarium, a boat trip, and a taste of Spanish show culture.",
+      "Tenerife is a tourist centre of the Canary Islands. Visiting for the first time? We recommend the water park and aquarium, a boat trip, a medieval knight tournament and Spanish shows. We also offer private island sightseeing tours and many more experiences in our catalogue.",
     islandTitle: "Private Tenerife island tours",
     islandDescription:
       "See more of Tenerife on a private island sightseeing tour, then explore more experiences in our tours catalogue.",
@@ -80,39 +80,39 @@ const copy: Record<Locale, RecommendationCopy> = {
         title: "Water park and aquarium",
         price: "€44 each · €78 for both",
         description:
-          "Visit one of Europe’s largest water parks and an aquarium. Buy both tickets together and save €10.",
+          "Visit Europe's largest water park and an aquarium. A ticket costs €44. Buy tickets for both attractions for €78 and save €10.",
       },
       {
         title: "Yacht and whale watching trip",
         price: "€40 adult · €28 child under 11",
         description:
-          "Enjoy a three-hour boat trip with the chance to see dolphins, whales and turtles in the wild. Lunch, fruit, drinks including alcohol, and a swimming stop by Masca Gorge are included.",
+          "Be sure to take a yacht trip: on this three-hour boat ride, you may see dolphins, whales and turtles in the wild. Lunch, fruit, drinks including alcohol, and a swimming stop by Masca Gorge are included.",
       },
       {
         title: "Medieval knight tournament",
         price: "€50 adult · €30 child",
         description:
-          "Watch a live show and enjoy dinner with drinks, including alcoholic options. A memorable evening for families.",
+          "Travelling with children? We recommend the knight tournament, which includes a show and dinner with drinks, including alcoholic options.",
       },
       {
         title: "Flamenco show",
         price: "€60",
         description:
-          "Three hours of traditional Spanish dance, singing and guitar. A glass of wine and light snacks are served.",
+          "If you have visited Spain before, be sure to see flamenco: a traditional Spanish art combining dance, singing and guitar. The show lasts three hours; a glass of wine and light snacks are served.",
       },
       {
         title: "Scandal Show",
         price: "€120",
         description:
-          "The three-hour programme includes a show, a five-course dinner and unlimited white or red wine. A disco follows the performance. Dress code applies.",
+          "The restaurant also hosts the popular Scandal Show, known across Europe. The three-hour programme includes a show, a five-course dinner and unlimited white or red wine. A disco follows the performance. Dress code applies.",
       },
     ],
   },
   pl: {
-    eyebrow: "Poleca PanaFera",
+    eyebrow: "Witamy! Pozdrawia firma PanaFera",
     title: "Wycieczki i atrakcje na Teneryfie",
     intro:
-      "Teneryfa to jeden z najpopularniejszych kierunków na Wyspach Kanaryjskich. Jeśli jesteś tu pierwszy raz, zacznij od parku wodnego i oceanarium, rejsu oraz hiszpańskich pokazów.",
+      "Teneryfa jest turystycznym centrum Wysp Kanaryjskich. Jeśli jesteś tu po raz pierwszy, polecamy park wodny i oceanarium, rejs, turniej rycerski oraz hiszpańskie pokazy. Oferujemy także prywatne wycieczki objazdowe po wyspie i wiele innych atrakcji w naszym katalogu.",
     islandTitle: "Prywatne wycieczki po Teneryfie",
     islandDescription:
       "Poznaj wyspę podczas prywatnej wycieczki objazdowej i odkryj kolejne atrakcje w katalogu wycieczek.",
@@ -122,39 +122,39 @@ const copy: Record<Locale, RecommendationCopy> = {
         title: "Park wodny i oceanarium",
         price: "44 € za każdy bilet · 78 € za oba",
         description:
-          "Odwiedź jeden z największych parków wodnych w Europie i oceanarium. Kup oba bilety i zaoszczędź 10 €.",
+          "Odwiedź największy park wodny w Europie i oceanarium. Bilet kosztuje 44 €. Kup bilety na obie atrakcje za 78 € i zaoszczędź 10 €.",
       },
       {
         title: "Rejs jachtem i obserwacja wielorybów",
         price: "40 € dorosły · 28 € dziecko poniżej 11 lat",
         description:
-          "Trzygodzinny rejs z szansą na zobaczenie delfinów, wielorybów i żółwi w naturze. W cenie obiad, owoce, napoje, także alkoholowe, oraz postój na kąpiel przy wąwozie Masca.",
+          "Koniecznie wybierz się w rejs jachtem: podczas trzygodzinnej wycieczki możesz zobaczyć delfiny, wieloryby i żółwie w naturze. W cenie są obiad, owoce, napoje, także alkoholowe, oraz postój na kąpiel przy wąwozie Masca.",
       },
       {
         title: "Turniej rycerski",
         price: "50 € dorosły · 30 € dziecko",
         description:
-          "Widowiskowy pokaz i kolacja z napojami, również alkoholowymi. Pomysł na rodzinny wieczór.",
+          "Jeśli podróżujesz z dziećmi, polecamy turniej rycerski: program obejmuje pokaz i kolację z napojami, również alkoholowymi.",
       },
       {
         title: "Pokaz flamenco",
         price: "60 €",
         description:
-          "Trzy godziny hiszpańskiej tradycji: taniec, śpiew i gitara. W cenie kieliszek wina i lekkie przekąski.",
+          "Jeśli znasz już Hiszpanię, koniecznie zobacz flamenco — tradycyjną sztukę hiszpańską łączącą taniec, śpiew i grę na gitarze. Pokaz trwa 3 godziny; podawane są kieliszek wina i lekkie przekąski.",
       },
       {
         title: "Scandal Show",
         price: "120 €",
         description:
-          "Trzygodzinny program obejmuje show, pięciodaniową kolację i nielimitowane białe lub czerwone wino. Po występie odbywa się dyskoteka. Obowiązuje dress code.",
+          "W restauracji odbywa się także popularne w całej Europie Scandal Show. Trzygodzinny program obejmuje show, pięciodaniową kolację i nielimitowane białe lub czerwone wino. Po pokazie jest dyskoteka. Obowiązuje dress code.",
       },
     ],
   },
   fr: {
-    eyebrow: "Les recommandations de PanaFera",
+    eyebrow: "Bonjour ! La société PanaFera vous souhaite la bienvenue",
     title: "Excursions et activités à Tenerife",
     intro:
-      "Tenerife est une destination phare des îles Canaries. Pour une première visite, découvrez un parc aquatique et un aquarium, partez en mer et profitez de spectacles espagnols.",
+      "Tenerife est le centre touristique des îles Canaries. Pour une première visite, nous vous conseillons le parc aquatique et l’aquarium, une sortie en mer, le tournoi de chevaliers et les spectacles espagnols. Nous proposons aussi des visites panoramiques privées de l’île et de nombreuses autres excursions dans notre catalogue.",
     islandTitle: "Excursions privées à Tenerife",
     islandDescription:
       "Découvrez l’île lors d’une visite panoramique privée et trouvez d’autres expériences dans notre catalogue d’excursions.",
@@ -164,39 +164,39 @@ const copy: Record<Locale, RecommendationCopy> = {
         title: "Parc aquatique et aquarium",
         price: "44 € chaque billet · 78 € les deux",
         description:
-          "Visitez l’un des plus grands parcs aquatiques d’Europe et un aquarium. Achetez les deux billets et économisez 10 €.",
+          "Visitez le plus grand parc aquatique d’Europe et un aquarium. Le billet coûte 44 €. Les billets pour les deux activités coûtent 78 € : vous économisez 10 €.",
       },
       {
         title: "Sortie en yacht et observation des baleines",
         price: "40 € adulte · 28 € enfant de moins de 11 ans",
         description:
-          "Une sortie en mer de trois heures avec la possibilité d’observer dauphins, baleines et tortues dans leur milieu naturel. Déjeuner, fruits, boissons avec alcool et arrêt baignade près du ravin de Masca inclus.",
+          "Ne manquez pas la sortie en yacht : pendant cette excursion de trois heures, vous pourrez peut-être voir des dauphins, des baleines et des tortues dans leur milieu naturel. Déjeuner, fruits, boissons, y compris alcoolisées, et arrêt baignade près du ravin de Masca sont inclus.",
       },
       {
         title: "Tournoi de chevaliers",
         price: "50 € adulte · 30 € enfant",
         description:
-          "Un spectacle impressionnant suivi d’un dîner avec boissons, y compris alcoolisées. Une soirée à partager en famille.",
+          "Vous voyagez avec des enfants ? Nous vous conseillons le tournoi de chevaliers, qui comprend un spectacle et un dîner avec boissons, y compris alcoolisées.",
       },
       {
         title: "Spectacle de flamenco",
         price: "60 €",
         description:
-          "Trois heures d’art espagnol traditionnel : danse, chant et guitare. Un verre de vin et des amuse-bouches sont servis.",
+          "Si vous avez déjà visité l’Espagne, ne manquez pas le flamenco, art traditionnel espagnol qui réunit danse, chant et guitare. Le spectacle dure trois heures ; un verre de vin et des amuse-bouches sont servis.",
       },
       {
         title: "Scandal Show",
         price: "120 €",
         description:
-          "Le programme de trois heures comprend un spectacle, un dîner en cinq services et du vin blanc ou rouge à volonté. La soirée se poursuit en discothèque. Tenue correcte exigée.",
+          "Le restaurant accueille aussi le Scandal Show, populaire dans toute l’Europe. Le programme de trois heures comprend un spectacle, un dîner en cinq services et du vin blanc ou rouge à volonté. La soirée se poursuit en discothèque. Une tenue correcte est exigée.",
       },
     ],
   },
   ua: {
-    eyebrow: "Рекомендує PanaFera",
+    eyebrow: "Вітаємо! Вас вітає компанія PanaFera",
     title: "Екскурсії та розваги на Тенеріфе",
     intro:
-      "Тенеріфе — популярний туристичний напрямок Канарських островів. Якщо ви тут уперше, відвідайте аквапарк і океанаріум, вирушайте на морську прогулянку та подивіться іспанські шоу.",
+      "Тенеріфе — туристичний центр Канарських островів. Якщо ви тут уперше, радимо відвідати аквапарк і океанаріум, вирушити на морську прогулянку, побачити лицарський турнір та іспанські шоу. Також пропонуємо індивідуальні оглядові екскурсії островом і безліч інших вражень у нашому каталозі.",
     islandTitle: "Індивідуальні екскурсії островом",
     islandDescription:
       "Побачте більше під час оглядової поїздки Тенеріфе та оберіть інші враження в каталозі екскурсій.",
@@ -206,39 +206,39 @@ const copy: Record<Locale, RecommendationCopy> = {
         title: "Аквапарк і океанаріум",
         price: "44 € за кожен квиток · 78 € за обидва",
         description:
-          "Відвідайте один із найбільших аквапарків Європи та океанаріум. Купуючи обидва квитки, ви заощаджуєте 10 €.",
+          "Відвідайте найбільший аквапарк Європи та океанаріум. Квиток коштує 44 €. Квитки на обидві розваги коштують 78 € — ви заощаджуєте 10 €.",
       },
       {
         title: "Морська прогулянка на яхті",
         price: "40 € дорослий · 28 € дитина до 11 років",
         description:
-          "Тригодинна прогулянка з можливістю побачити дельфінів, китів і черепах у природному середовищі. У програмі обід, фрукти, напої, зокрема алкогольні, та зупинка для купання біля ущелини Маска.",
+          "Обов’язково вирушайте на яхті: під час тригодинної морської прогулянки можна побачити дельфінів, китів і черепах у дикій природі. У програмі — обід, фрукти, напої, зокрема алкогольні, та зупинка для купання біля ущелини Маска.",
       },
       {
         title: "Лицарський турнір",
         price: "50 € дорослий · 30 € дитина",
         description:
-          "Яскраве шоу та вечеря з напоями, зокрема алкогольними. Чудова ідея для сімейного вечора.",
+          "Якщо ви подорожуєте з дітьми, радимо лицарський турнір: у програмі шоу та вечеря з напоями, зокрема алкогольними.",
       },
       {
         title: "Шоу фламенко",
         price: "60 €",
         description:
-          "Три години традиційного іспанського мистецтва: танець, спів і гітара. Гостям подають келих вина та легкі закуски.",
+          "Якщо ви вже бували в Іспанії, обов’язково відвідайте фламенко — традиційне іспанське мистецтво, що поєднує танець, спів і гру на гітарі. Шоу триває 3 години; гостям подають келих вина та легкі закуски.",
       },
       {
         title: "Scandal Show",
         price: "120 €",
         description:
-          "Тригодинна програма включає шоу, вечерю з п’яти страв і безлімітне біле або червоне вино. Після вистави — дискотека. У ресторані діє дрескод.",
+          "У ресторані також проходить популярне в усій Європі Scandal Show. Тригодинна програма включає шоу, вечерю з п’яти страв і безлімітне біле або червоне вино. Після шоу — дискотека. У ресторані діє дрескод.",
       },
     ],
   },
   de: {
-    eyebrow: "Empfehlungen von PanaFera",
+    eyebrow: "Hallo! PanaFera heißt Sie willkommen",
     title: "Ausflüge und Aktivitäten auf Teneriffa",
     intro:
-      "Teneriffa ist ein beliebtes Reiseziel der Kanaren. Zum ersten Besuch gehören ein Wasserpark und Aquarium, eine Bootsfahrt und spanische Live-Shows.",
+      "Teneriffa ist das touristische Zentrum der Kanarischen Inseln. Bei Ihrem ersten Besuch empfehlen wir einen Wasserpark und ein Aquarium, eine Bootsfahrt, ein Ritterturnier und spanische Shows. Außerdem bieten wir private Inselrundfahrten und viele weitere Erlebnisse in unserem Ausflugskatalog.",
     islandTitle: "Private Inselrundfahrten auf Teneriffa",
     islandDescription:
       "Entdecken Sie die Insel bei einer privaten Rundfahrt und finden Sie weitere Erlebnisse in unserem Ausflugskatalog.",
@@ -248,39 +248,39 @@ const copy: Record<Locale, RecommendationCopy> = {
         title: "Wasserpark und Aquarium",
         price: "44 € je Ticket · 78 € für beide",
         description:
-          "Besuchen Sie einen der größten Wasserparks Europas und ein Aquarium. Beim Kauf beider Tickets sparen Sie 10 €.",
+          "Besuchen Sie Europas größten Wasserpark und ein Aquarium. Ein Ticket kostet 44 €. Tickets für beide Attraktionen kosten 78 € — Sie sparen 10 €.",
       },
       {
         title: "Yachtfahrt und Walbeobachtung",
         price: "40 € Erwachsene · 28 € Kinder unter 11 Jahren",
         description:
-          "Dreistündige Bootsfahrt mit der Möglichkeit, Delfine, Wale und Schildkröten in freier Natur zu sehen. Mittagessen, Obst, Getränke einschließlich Alkohol und ein Badestopp an der Masca-Schlucht sind inklusive.",
+          "Eine Yachtfahrt sollten Sie sich nicht entgehen lassen: Bei der dreistündigen Bootsfahrt können Sie Delfine, Wale und Schildkröten in freier Natur sehen. Mittagessen, Obst, Getränke einschließlich Alkohol und ein Badestopp an der Masca-Schlucht sind inklusive.",
       },
       {
         title: "Ritterturnier",
         price: "50 € Erwachsene · 30 € Kinder",
         description:
-          "Eine eindrucksvolle Show mit Abendessen und Getränken, auch alkoholischen. Ein schöner Familienabend.",
+          "Wenn Sie mit Kindern reisen, empfehlen wir das Ritterturnier mit Show und Abendessen sowie Getränken, auch alkoholischen.",
       },
       {
         title: "Flamenco-Show",
         price: "60 €",
         description:
-          "Drei Stunden spanische Tradition mit Tanz, Gesang und Gitarre. Dazu gibt es ein Glas Wein und kleine Snacks.",
+          "Wenn Sie schon einmal in Spanien waren, sollten Sie unbedingt Flamenco erleben — traditionelle spanische Kunst mit Tanz, Gesang und Gitarrenspiel. Die Show dauert drei Stunden; dazu gibt es ein Glas Wein und leichte Snacks.",
       },
       {
         title: "Scandal Show",
         price: "120 €",
         description:
-          "Das dreistündige Programm umfasst eine Show, ein Fünf-Gänge-Menü und unbegrenzt Weiß- oder Rotwein. Anschließend beginnt die Disco. Es gilt ein Dresscode.",
+          "Im Restaurant findet auch die europaweit beliebte Scandal Show statt. Das dreistündige Programm umfasst eine Show, ein Fünf-Gänge-Menü und unbegrenzt Weiß- oder Rotwein. Anschließend gibt es eine Disco. Es gilt ein Dresscode.",
       },
     ],
   },
   es: {
-    eyebrow: "Recomendaciones de PanaFera",
+    eyebrow: "¡Hola! Le damos la bienvenida desde PanaFera",
     title: "Excursiones y actividades en Tenerife",
     intro:
-      "Tenerife es uno de los destinos más populares de las Islas Canarias. Si es tu primera visita, empieza por un parque acuático y un acuario, una salida al mar y espectáculos españoles.",
+      "Tenerife es el centro turístico de las Islas Canarias. Si es tu primera visita, te recomendamos un parque acuático y un acuario, una salida al mar, un torneo de caballeros y espectáculos españoles. También ofrecemos excursiones panorámicas privadas por la isla y muchas más experiencias en nuestro catálogo.",
     islandTitle: "Excursiones privadas por Tenerife",
     islandDescription:
       "Descubre la isla con una visita panorámica privada y encuentra más experiencias en nuestro catálogo de excursiones.",
@@ -290,31 +290,31 @@ const copy: Record<Locale, RecommendationCopy> = {
         title: "Parque acuático y acuario",
         price: "44 € cada entrada · 78 € las dos",
         description:
-          "Visita uno de los parques acuáticos más grandes de Europa y un acuario. Compra las dos entradas y ahorra 10 €.",
+          "Visita el parque acuático más grande de Europa y un acuario. La entrada cuesta 44 €. Las entradas para ambas experiencias cuestan 78 €: ahorras 10 €.",
       },
       {
         title: "Paseo en yate y avistamiento de ballenas",
         price: "40 € adulto · 28 € niño menor de 11 años",
         description:
-          "Paseo de tres horas con la posibilidad de ver delfines, ballenas y tortugas en libertad. Incluye almuerzo, fruta, bebidas, también alcohólicas, y una parada para nadar junto al barranco de Masca.",
+          "No te pierdas el paseo en yate: durante las tres horas de navegación quizá veas delfines, ballenas y tortugas en libertad. Incluye almuerzo, fruta, bebidas, también alcohólicas, y una parada para nadar junto al barranco de Masca.",
       },
       {
         title: "Torneo de caballeros",
         price: "50 € adulto · 30 € niño",
         description:
-          "Un espectáculo emocionante con cena y bebidas, también alcohólicas. Un plan ideal para una noche en familia.",
+          "Si viajas con niños, te recomendamos el torneo de caballeros, que incluye espectáculo y cena con bebidas, también alcohólicas.",
       },
       {
         title: "Espectáculo de flamenco",
         price: "60 €",
         description:
-          "Tres horas de arte español tradicional: baile, cante y guitarra. Se sirve una copa de vino con aperitivos ligeros.",
+          "Si ya has visitado España, no te pierdas el flamenco: arte tradicional español que une baile, cante y guitarra. El espectáculo dura tres horas; se sirve una copa de vino con aperitivos ligeros.",
       },
       {
         title: "Scandal Show",
         price: "120 €",
         description:
-          "El programa de tres horas incluye espectáculo, cena de cinco platos y vino blanco o tinto ilimitado. Después hay discoteca. El restaurante tiene código de vestimenta.",
+          "El restaurante también ofrece el popular Scandal Show, conocido en toda Europa. El programa de tres horas incluye espectáculo, cena de cinco platos y vino blanco o tinto ilimitado. Después hay discoteca. El restaurante tiene código de vestimenta.",
       },
     ],
   },
