@@ -82,5 +82,5 @@ npx vercel --prod
 ## Notes
 
 - Build runs `fetch-translations` — Strapi must be reachable from Vercel build servers.
-- `engines.node` in `package.json` is `20.18.1`; Vercel uses Node 20.x automatically.
+- `engines.node` in `package.json` is `26.x`; Vercel and Railway use Node.js 26.
 - Strapi stays on Railway; only the Next.js frontend runs on Vercel.
