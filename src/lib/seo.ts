@@ -301,7 +301,7 @@ export const SEO_TOURS: Record<Locale, PageSeo> = {
   en: {
     title: `Tenerife excursions: Teide, whale watching, Siam Park | ${SITE_BRAND}`,
     description:
-      "Book Tenerife excursions and tickets: Teide, whale and dolphin watching, Siam Park, Loro Parque, Masca and La Gomera trips with trusted local operators.",
+      "Browse Tenerife tours and tickets: Teide, whale watching, water parks, yacht trips, flamenco and dinner shows, Siam Park and Loro Parque with local operators.",
     keywords: [
       "Tenerife excursions",
       "Tenerife tours",
@@ -316,7 +316,7 @@ export const SEO_TOURS: Record<Locale, PageSeo> = {
   pl: {
     title: `Wycieczki na Teneryfie: Teide, wieloryby, Siam Park | ${SITE_BRAND}`,
     description:
-      "Wycieczki i bilety na Teneryfie: Teide, obserwacja wielorybów i delfinów, Siam Park, Loro Parque, Masca i La Gomera ze sprawdzonymi lokalnymi operatorami.",
+      "Wycieczki i bilety na Teneryfie: Teide, obserwacja wielorybów, parki wodne, rejsy jachtem, flamenco, kolacje z pokazem, Siam Park i Loro Parque.",
     keywords: [
       "wycieczki Teneryfa",
       "Teide wycieczka",
@@ -330,7 +330,7 @@ export const SEO_TOURS: Record<Locale, PageSeo> = {
   fr: {
     title: `Excursions à Ténérife : Teide, baleines, Siam Park | ${SITE_BRAND}`,
     description:
-      "Excursions et billets à Ténérife : Teide, observation des baleines et dauphins, Siam Park, Loro Parque, Masca et La Gomera avec des prestataires locaux.",
+      "Excursions et billets à Tenerife : Teide, observation des baleines, parcs aquatiques, sorties en yacht, flamenco, dîners-spectacles et Siam Park.",
     keywords: [
       "excursions Ténérife",
       "excursion Teide",
@@ -344,7 +344,7 @@ export const SEO_TOURS: Record<Locale, PageSeo> = {
   ru: {
     title: `Экскурсии на Тенерифе: Тейде, киты, Siam Park | ${SITE_BRAND}`,
     description:
-      "Экскурсии и билеты на Тенерифе: Тейде, наблюдение за китами и дельфинами, Siam Park, Loro Parque, Маска и Ла Гомера с проверенными местными операторами.",
+      "Экскурсии и билеты на Тенерифе: Тейде, наблюдение за китами, аквапарки, прогулки на яхте, фламенко и шоу с ужином от местных организаторов.",
     keywords: [
       "экскурсии Тенерифе",
       "экскурсия на Тейде",
@@ -358,7 +358,7 @@ export const SEO_TOURS: Record<Locale, PageSeo> = {
   ua: {
     title: `Екскурсії на Тенеріфе: Тейде, кити, Siam Park | ${SITE_BRAND}`,
     description:
-      "Екскурсії та квитки на Тенеріфе: Тейде, спостереження за китами й дельфінами, Siam Park, Loro Parque, Маска та Ла Гомера з перевіреними операторами.",
+      "Екскурсії та квитки на Тенеріфе: Тейде, спостереження за китами, аквапарки, прогулянки на яхті, фламенко та шоу з вечерею.",
     keywords: [
       "екскурсії Тенеріфе",
       "екскурсія на Тейде",
@@ -372,7 +372,7 @@ export const SEO_TOURS: Record<Locale, PageSeo> = {
   de: {
     title: `Ausflüge auf Teneriffa: Teide, Wale, Siam Park | ${SITE_BRAND}`,
     description:
-      "Ausflüge und Tickets auf Teneriffa: Teide, Wal- und Delfinbeobachtung, Siam Park, Loro Parque, Masca und La Gomera mit zuverlässigen lokalen Anbietern.",
+      "Teneriffa-Ausflüge und Tickets: Teide, Walbeobachtung, Wasserparks, Yachtfahrten, Flamenco und Dinner-Shows sowie Siam Park und Loro Parque.",
     keywords: [
       "Ausflüge Teneriffa",
       "Teide Tour",
@@ -386,7 +386,7 @@ export const SEO_TOURS: Record<Locale, PageSeo> = {
   es: {
     title: `Excursiones en Tenerife: Teide, ballenas, Siam Park | ${SITE_BRAND}`,
     description:
-      "Excursiones y entradas en Tenerife: Teide, avistamiento de ballenas y delfines, Siam Park, Loro Parque, Masca y La Gomera con operadores locales de confianza.",
+      "Excursiones y entradas en Tenerife: Teide, avistamiento de ballenas, parques acuáticos, paseos en yate, flamenco y cenas con espectáculo.",
     keywords: [
       "excursiones Tenerife",
       "excursión Teide",
