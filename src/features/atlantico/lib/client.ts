@@ -14,6 +14,10 @@ import type {
   AtlanticoTourDetails,
   AtlanticoTourSummary,
 } from "@/features/atlantico/types";
+import {
+  localizeAtlanticoEvent,
+  localizeAtlanticoTour,
+} from "./localizedOverlay";
 
 export class AtlanticoApiError extends Error {
   constructor(
@@ -159,7 +163,9 @@ async function fetchAtlanticoToursForClassification(
       `/groupsList/${language}/-1/${encodeURIComponent(classificationCode)}`,
       { revalidateSeconds: 1800 }
     );
-    return asArray<AtlanticoTourSummary>(data);
+    return asArray<AtlanticoTourSummary>(data).map((tour) =>
+      localizeAtlanticoTour(tour, locale)
+    );
   } catch (error) {
     // Production JSON is truncated for some categories (e.g. Water Sports).
     if (isInvalidJsonError(error)) return [];
@@ -219,7 +225,8 @@ export async function getAtlanticoTourDetails(
     `/groupDetails/${encodeURIComponent(code)}/${language}`,
     { revalidateSeconds: 1800 }
   );
-  return asObject<AtlanticoTourDetails>(data);
+  const tour = asObject<AtlanticoTourDetails>(data);
+  return tour ? localizeAtlanticoTour(tour, locale) : null;
 }
 
 export async function getAtlanticoEventDetails(
@@ -231,7 +238,8 @@ export async function getAtlanticoEventDetails(
     `/eventDetails/${encodeURIComponent(code)}/${language}`,
     { revalidateSeconds: 1800 }
   );
-  return asObject<AtlanticoEventDetails>(data);
+  const event = asObject<AtlanticoEventDetails>(data);
+  return event ? localizeAtlanticoEvent(event, locale) : null;
 }
 
 async function fetchAtlanticoPriceRaw(

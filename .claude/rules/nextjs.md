@@ -15,7 +15,7 @@ This project uses Next.js 15.4.10 with the App Router under `src/app`. Use the v
 - Preserve the localized route layout and locale-link utilities. Do not create competing routing or locale systems.
 - Use nested layouts, route groups, parallel routes, intercepting routes, and streaming only when they solve a demonstrated product need.
 - Choose static, dynamic, or revalidated rendering intentionally. Check route-level `revalidate`, `dynamic`, and fetch options together; do not make a whole route dynamic to solve a single uncached value.
-- `src/app/api/**/route.ts` contains the current HTTP API boundary. Middleware is currently `middleware.ts`; follow that convention for this installed version.
+- `src/app/api/**/route.ts` contains the current HTTP API boundary. Middleware is `src/middleware.ts` (with a `src/` directory Next.js ignores a root-level `middleware.ts`); follow that convention for this installed version.
 - Do not assume Partial Prerendering is active. It is not enabled in the inspected `next.config.js`; verify version support and project configuration before proposing it.
 
 Primary reference: [Next.js 15 App Router](https://nextjs.org/docs/15/app).

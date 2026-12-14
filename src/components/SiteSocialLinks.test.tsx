@@ -19,7 +19,7 @@ describe("SiteSocialLinks", () => {
     expect(instagram.getAttribute("style") ?? "").toContain("radial-gradient");
     expect(facebook).toHaveAttribute(
       "href",
-      "https://www.facebook.com/people/TenerifeJoy-PanaFera/61595340874144/"
+      "https://www.facebook.com/people/PanaFera-TenerifeJoy/61595340874144/"
     );
     expect(facebook.className).toContain("bg-[#1877F2]");
     expect(tiktok).toHaveAttribute("href", "https://www.tiktok.com/@pana.fera.ru");

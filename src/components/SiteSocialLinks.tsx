@@ -5,7 +5,7 @@ const siteSocialLinks = [
     brand: "instagram",
   },
   {
-    href: "https://www.facebook.com/people/TenerifeJoy-PanaFera/61595340874144/",
+    href: "https://www.facebook.com/people/PanaFera-TenerifeJoy/61595340874144/",
     label: "Facebook",
     brand: "facebook",
   },

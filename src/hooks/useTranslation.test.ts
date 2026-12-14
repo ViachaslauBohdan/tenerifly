@@ -15,13 +15,14 @@ describe("useTranslation locale from URL", () => {
     const { result } = renderHook(() => useTranslation());
 
     expect(result.current.locale).toBe("pl");
+    expect(result.current.createLocaleLink("/")).toBe("/pl");
     expect(result.current.createLocaleLink("/cars")).toBe("/pl/cars");
     expect(result.current.createLocaleLink("/tours")).toBe("/pl/tours");
     expect(result.current.createLocaleLink("/#transfers")).toBe(
-      "/pl/#transfers"
+      "/pl#transfers"
     );
     expect(result.current.createLocaleLink("/#excursions")).toBe(
-      "/pl/#excursions"
+      "/pl#excursions"
     );
   });
 

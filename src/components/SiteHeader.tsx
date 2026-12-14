@@ -190,7 +190,13 @@ export function SiteHeader({
       <a {...linkProps("excursions")} className={linkClass}>
         {excursionsLabel}
       </a>
-      <Link href={apartmentsHref} className={linkClass} onClick={closeMobileMenu}>
+      {/* No prefetch: the apartments RSC payload is ~2 MB. */}
+      <Link
+        href={apartmentsHref}
+        prefetch={false}
+        className={linkClass}
+        onClick={closeMobileMenu}
+      >
         {tabLabels.accommodation}
       </Link>
       <a {...linkProps("cars")} className={linkClass}>

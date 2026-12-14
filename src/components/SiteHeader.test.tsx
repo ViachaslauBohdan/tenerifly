@@ -31,7 +31,7 @@ const headerProps = {
     blog: "Blog",
   },
   createLocaleLink: (path: string) => {
-    if (path === "/") return "/en/";
+    if (path === "/") return "/en";
     return `/en${path.startsWith("/") ? path : `/${path}`}`;
   },
 };
@@ -111,7 +111,7 @@ describe("SiteHeader navigation", () => {
 
     const toursLinks = screen.getAllByRole("link", { name: "Excursions" });
     expect(
-      toursLinks.some((link) => link.getAttribute("href") === "/en/#excursions")
+      toursLinks.some((link) => link.getAttribute("href") === "/en#excursions")
     ).toBe(true);
     expect(
       screen.getAllByRole("link", { name: "Stays" }).some(
@@ -148,7 +148,7 @@ describe("SiteHeader navigation", () => {
       ["Instagram", "https://www.instagram.com/pana.fera"],
       [
         "Facebook",
-        "https://www.facebook.com/people/TenerifeJoy-PanaFera/61595340874144/",
+        "https://www.facebook.com/people/PanaFera-TenerifeJoy/61595340874144/",
       ],
       ["TikTok", "https://www.tiktok.com/@pana.fera.ru"],
       ["Google Maps", "https://maps.app.goo.gl/TBbdVEqmjSkcTLEf6"],

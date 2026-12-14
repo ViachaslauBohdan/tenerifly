@@ -23,9 +23,9 @@ import type { LanguageCode } from "@/features/home/types";
 import translationsJson from "@/i18n/main.json";
 import { pickLocaleBundle } from "@/lib/locale";
 import type { HeroCopy } from "@/features/home/types";
+import { HOME_HERO_IMAGE } from "@/features/home/lib/heroImage";
 
-const HERO_BG =
-  "https://res.cloudinary.com/dlnvckilf/image/upload/v1745023888/532825115_v6u0nl.jpg";
+const HERO_BG = HOME_HERO_IMAGE;
 
 const compactControlClass =
   "w-full min-w-0 border-0 bg-transparent p-0 text-base font-semibold leading-snug text-gray-900 shadow-none outline-none focus:ring-0 placeholder:font-normal placeholder:text-gray-400";

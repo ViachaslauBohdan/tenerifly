@@ -61,7 +61,10 @@ export function HomeAccommodationSection({
             </h2>
             <p className="text-xl text-gray-600">{copy.subtitle}</p>
           </div>
-          <ViewAllLink href={apartmentsHref}>{copy.viewAll}</ViewAllLink>
+          {/* The apartments RSC payload is ~2 MB; prefetching it delays the home LCP on mobile. */}
+          <ViewAllLink href={apartmentsHref} prefetch={false}>
+            {copy.viewAll}
+          </ViewAllLink>
         </div>
 
         {dataLoading ? (

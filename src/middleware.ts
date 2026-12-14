@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { LEGACY_LOCALE_PATHS, LOCALES } from './src/lib/locale';
-import type { Locale } from './src/types/locale';
+import { LEGACY_LOCALE_PATHS, LOCALES } from '@/lib/locale';
+import type { Locale } from '@/types/locale';
 
 const locales = LOCALES.map(locale => locale.code) as Locale[];
 const defaultLocale: Locale = 'en';
@@ -65,7 +65,8 @@ export function middleware(request: NextRequest) {
   const locale = getLocale(request) || defaultLocale;
 
   // Редиректим на путь с локалью
-  const newUrl = new URL(`/${locale}${pathname}`, request.url);
+  // "/" → "/en" (not "/en/", which would cost a second redirect).
+  const newUrl = new URL(pathname === '/' ? `/${locale}` : `/${locale}${pathname}`, request.url);
   
   // Сохраняем query параметры
   newUrl.search = request.nextUrl.search;
@@ -114,7 +115,8 @@ export const config = {
      * - favicon.ico (favicon file)
      * - robots.txt, sitemap.xml (SEO files)
      */
-    '/((?!api|_next/static|_next/image|favicon.ico|icon|icon.png|favicon-32.png|icon-192.png|icon-512.png|apple-icon|robots.txt|sitemap.xml).*)',
+    // `.*\\..*` skips files served from /public (e.g. /transfers/x.jpg, /blog/…/x.webp).
+    '/((?!api|_next/static|_next/image|favicon.ico|icon|icon.png|favicon-32.png|icon-192.png|icon-512.png|apple-icon|robots.txt|sitemap.xml|.*\\..*).*)',
   ],
 };
 

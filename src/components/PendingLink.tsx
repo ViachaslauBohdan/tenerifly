@@ -9,6 +9,8 @@ type PendingLinkProps = {
   children: React.ReactNode;
   className?: string;
   trailingIcon?: "arrow" | "none";
+  /** Pass `false` for routes whose RSC payload is too heavy to prefetch. */
+  prefetch?: boolean;
 };
 
 function PendingLinkContent({
@@ -37,9 +39,10 @@ export function PendingLink({
   children,
   className,
   trailingIcon = "none",
+  prefetch = true,
 }: PendingLinkProps) {
   return (
-    <Link href={href} prefetch className={className}>
+    <Link href={href} prefetch={prefetch} className={className}>
       <PendingLinkContent trailingIcon={trailingIcon}>
         {children}
       </PendingLinkContent>

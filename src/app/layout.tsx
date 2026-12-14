@@ -1,7 +1,7 @@
 import type {Metadata, Viewport} from "next";
 import {Suspense} from "react";
 import {headers} from "next/headers";
-import {Geist, Geist_Mono} from "next/font/google";
+import {Inter} from "next/font/google";
 import "../styles/globals.css";
 import "@mantine/core/styles.css";
 import "@mantine/dates/styles.css";
@@ -27,14 +27,12 @@ import {
     ogLocale,
 } from "@/lib/seo";
 import { SITE_BRAND, SITE_URL } from "@/lib/site";
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
+import { localeContentKey } from "@/lib/locale";
+// Self-hosted by next/font: no render-blocking request to fonts.googleapis.com.
+const inter = Inter({
+    variable: "--font-inter",
+    subsets: ["latin", "latin-ext", "cyrillic"],
+    display: "swap",
 });
 
 // 7 days — keep in sync with CMS_PAGE_REVALIDATE in src/config/cmsCache.ts
@@ -111,12 +109,13 @@ export default async function RootLayout({
     children: React.ReactNode;
 }>) {
     const headersList = await headers();
-    const htmlLang = headersList.get("x-locale") ?? "en";
+    // URL segment `ua` → BCP 47 `uk` (Ukrainian).
+    const htmlLang = localeContentKey(headersList.get("x-locale") ?? "en");
 
     return (
         <html
             lang={htmlLang}
-            className={`${geistSans.variable} ${geistMono.variable}`}
+            className={inter.variable}
             suppressHydrationWarning
         >
         <head>
@@ -127,17 +126,6 @@ export default async function RootLayout({
                 }}
             />
             <ColorSchemeScript defaultColorScheme="light"/>
-            <link rel="preconnect" href="https://fonts.googleapis.com"/>
-            <link
-                rel="preconnect"
-                href="https://fonts.gstatic.com"
-                crossOrigin="anonymous"
-            />
-            <link
-                href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
-                rel="stylesheet"
-            />
-            <link rel="preload" href={DEFAULT_OG_IMAGE} as="image"/>
         </head>
         <body suppressHydrationWarning>
         <script

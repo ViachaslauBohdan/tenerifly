@@ -39,6 +39,8 @@ export function useTranslation() {
       return `/${cleanPath}`;
     }
 
+    // "/" → "/en" and "/#x" → "/en#x", not "/en/…" (the trailing slash costs a 308 redirect).
+    if (!cleanPath || cleanPath.startsWith("#")) return `/${currentLocale}${cleanPath}`;
     return `/${currentLocale}/${cleanPath}`;
   };
 

@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${SITE_BRAND} — Tenerife travel`,
     short_name: "Tenerife Joy",
     description,
-    start_url: "/en/",
+    start_url: "/en",
     scope: "/",
     display: "standalone",
     background_color: "#faf8f3",

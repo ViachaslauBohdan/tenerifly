@@ -46,7 +46,7 @@ describe("HomeFooter contact number", () => {
       ["Instagram", "https://www.instagram.com/pana.fera"],
       [
         "Facebook",
-        "https://www.facebook.com/people/TenerifeJoy-PanaFera/61595340874144/",
+        "https://www.facebook.com/people/PanaFera-TenerifeJoy/61595340874144/",
       ],
       ["TikTok", "https://www.tiktok.com/@pana.fera.ru"],
       ["Google Maps", "https://maps.app.goo.gl/TBbdVEqmjSkcTLEf6"],
