@@ -123,13 +123,16 @@ export function getApartmentBookingCopy(
   return COPY[key] ?? COPY.en;
 }
 
-/** Prefill for WhatsApp / Telegram when writing the apartment manager. */
+/** Prefill for WhatsApp / Telegram when writing the manager. */
 export function getApartmentManagerMessage(
   propertyTitle: string,
-  locale: Locale | string
+  locale: Locale | string,
+  pageUrl?: string
 ): string {
   const title = propertyTitle.trim() || "apartment";
   const key = localeContentKey(locale);
   const build = MANAGER_MESSAGE[key] ?? MANAGER_MESSAGE.en;
-  return build(title);
+  const base = build(title);
+  const url = pageUrl?.trim();
+  return url ? `${base}\n${url}` : base;
 }

@@ -68,7 +68,7 @@ describe("best things to do in Tenerife", () => {
     expect(Object.keys(languages).sort()).toEqual(
       [
         ...LOCALES.map((locale) =>
-          locale.code === "ua" ? "uk-UA" : locale.code
+          locale.code === "ua" ? "uk" : locale.code
         ),
         "x-default",
       ].sort()
@@ -76,7 +76,7 @@ describe("best things to do in Tenerife", () => {
     expect(languages["x-default"]).toBe(languages.en);
     for (const locale of LOCALES) {
       const metadata = buildArticleMetadata(locale.code, GUIDE_SLUG);
-      const hreflang = locale.code === "ua" ? "uk-UA" : locale.code;
+      const hreflang = locale.code === "ua" ? "uk" : locale.code;
       const canonical = metadata.alternates?.canonical;
       expect(canonical).toBe(languages[hreflang]);
       expect(canonical).toContain(`/${locale.code}/blog/${GUIDE_SLUG}`);

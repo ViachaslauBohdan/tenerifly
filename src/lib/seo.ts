@@ -26,7 +26,7 @@ export function absoluteUrlForLocale(locale: Locale, path: string): string {
 export function hreflangAlternates(path: string): Record<string, string> {
   const p = normalizePath(path);
   const entries: [string, string][] = LOCALES.map((l) => [
-    l.code === "ua" ? "uk-UA" : l.code,
+    l.code === "ua" ? "uk" : l.code,
     absoluteUrlForLocale(l.code, p),
   ]);
   entries.push(["x-default", absoluteUrlForLocale("en", p)]);

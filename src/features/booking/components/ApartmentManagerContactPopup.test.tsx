@@ -40,6 +40,7 @@ describe("ApartmentManagerContactPopup", () => {
           onClose={onClose}
           propertyTitle="Хостел номер Лос Кристианос рядом с пляжем"
           locale="ru"
+          pageUrl="https://tenerifejoy.com/ru/apartments/abc"
         />
       </MantineProvider>
     );
@@ -63,8 +64,14 @@ describe("ApartmentManagerContactPopup", () => {
     expect(decodeURIComponent(whatsapp.getAttribute("href")!)).toContain(
       expected
     );
+    expect(decodeURIComponent(whatsapp.getAttribute("href")!)).toContain(
+      "https://tenerifejoy.com/ru/apartments/abc"
+    );
     expect(decodeURIComponent(telegram.getAttribute("href")!)).toContain(
       expected
+    );
+    expect(decodeURIComponent(telegram.getAttribute("href")!)).toContain(
+      "https://tenerifejoy.com/ru/apartments/abc"
     );
 
     expect(whatsapp).toHaveTextContent("WhatsApp");

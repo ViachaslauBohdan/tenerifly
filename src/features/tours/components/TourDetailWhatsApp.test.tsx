@@ -86,9 +86,8 @@ describe("TourDetailPageClient WhatsApp", () => {
       />
     );
 
-    expect(screen.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute(
-      "href",
-      "https://wa.me/34604972372"
-    );
+    const waHref = screen.getByRole("link", { name: /WhatsApp/ }).getAttribute("href") ?? "";
+    expect(waHref).toMatch(/^https:\/\/wa\.me\/34604972372\?text=/);
+    expect(decodeURIComponent(waHref)).toContain("Teide National Park");
   });
 });

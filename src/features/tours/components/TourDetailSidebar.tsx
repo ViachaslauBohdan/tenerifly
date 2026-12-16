@@ -1,6 +1,11 @@
 "use client";
 
-import { whatsappHref } from "@/lib/siteContact";
+import {
+  telegramWithTextHref,
+  whatsappWithTextHref,
+} from "@/lib/siteContact";
+import { useTranslation } from "@/hooks/useTranslation";
+import { getApartmentManagerMessage } from "@/features/booking/lib/apartmentBookingCopy";
 import type { TourData, TourDetailCopy } from "@/features/tours/types";
 import { getPrice, getCurrency, getLocation, getLanguageText, getDurationText } from "@/features/tours/lib/tourDetailLabels";
 
@@ -15,6 +20,10 @@ export function TourDetailSidebar({
   tour,
   onOpenBookingModal,
 }: TourDetailSidebarProps) {
+  const { locale } = useTranslation();
+  const pageUrl =
+    typeof window !== "undefined" ? window.location.href : undefined;
+  const contactMessage = getApartmentManagerMessage(tour.title, locale, pageUrl);
   return (
     <div className="xl:col-span-1 order-1 xl:order-2">
       <div className="bg-white rounded-lg shadow-sm border p-6 xl:sticky xl:top-6">
@@ -120,7 +129,7 @@ export function TourDetailSidebar({
         {/* WhatsApp Contact Button */}
         {tour.contact?.whatsapp && (
           <a
-            href={whatsappHref(tour.contact.whatsapp)}
+            href={whatsappWithTextHref(contactMessage, tour.contact.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full bg-green-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors flex items-center justify-center mb-3"
@@ -139,7 +148,7 @@ export function TourDetailSidebar({
         {/* Telegram Contact Button */}
         {tour.contact?.telegram && (
           <a
-            href={`https://t.me/${tour.contact.telegram.replace("@", "")}`}
+            href={telegramWithTextHref(contactMessage, tour.contact.telegram)}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full bg-blue-400 text-white py-3 px-4 rounded-lg font-medium hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-colors flex items-center justify-center mb-3"

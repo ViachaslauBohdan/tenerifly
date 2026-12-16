@@ -9,7 +9,12 @@ vi.mock("@/features/atlantico/lib/client", async (importOriginal) => {
   };
 });
 
+vi.mock("@/features/booking/lib/bitrix24Lead", () => ({
+  sendBitrix24Lead: vi.fn(),
+}));
+
 import { startAtlanticoPayment } from "@/features/atlantico/lib/client";
+import { sendBitrix24Lead } from "@/features/booking/lib/bitrix24Lead";
 import { POST } from "./route";
 
 const validBody = {
@@ -46,6 +51,8 @@ describe("POST /api/atlantico/book", () => {
 
   afterEach(() => {
     vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    vi.mocked(sendBitrix24Lead).mockReset();
   });
 
   it("rejects invalid JSON without calling confirm", async () => {
@@ -95,5 +102,31 @@ describe("POST /api/atlantico/book", () => {
       error: "Session full",
       code: "sold_out",
     });
+  });
+
+  it("keeps payment flow working and sends a Telegram alert when Bitrix24 fails", async () => {
+    vi.mocked(sendBitrix24Lead).mockRejectedValueOnce(new Error("Invalid credentials"));
+    vi.stubEnv("TELEGRAM_BOT_TOKEN", "bot-token");
+    vi.stubEnv("TELEGRAM_CHAT_ID", "-100123");
+    const fetchSpy = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchSpy);
+
+    const response = await postBook({
+      ...validBody,
+      tourName: "Teide Half Day",
+      pageUrl: "https://tenerifejoy.com/en/tours/340",
+    });
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      paymentUrl: "https://pay.example/checkout/test",
+    });
+    expect(fetchSpy).toHaveBeenCalledWith(
+      "https://api.telegram.org/botbot-token/sendMessage",
+      expect.objectContaining({
+        method: "POST",
+        body: expect.stringContaining("[CRM Alert] Bitrix24 excursion lead failed"),
+      })
+    );
   });
 });

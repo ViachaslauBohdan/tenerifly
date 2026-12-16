@@ -18,6 +18,7 @@ type ApartmentManagerContactPopupProps = {
   /** Listing title taken from the current card / detail page. */
   propertyTitle: string;
   locale?: Locale | string;
+  pageUrl?: string;
 };
 
 export function ApartmentManagerContactPopup({
@@ -25,9 +26,12 @@ export function ApartmentManagerContactPopup({
   onClose,
   propertyTitle,
   locale = "en",
+  pageUrl,
 }: ApartmentManagerContactPopupProps) {
   const copy = getApartmentBookingCopy(locale);
-  const message = getApartmentManagerMessage(propertyTitle, locale);
+  const resolvedUrl =
+    pageUrl ?? (typeof window !== "undefined" ? window.location.href : undefined);
+  const message = getApartmentManagerMessage(propertyTitle, locale, resolvedUrl);
   const whatsappHref = whatsappWithTextHref(message);
   const telegramHref = telegramWithTextHref(message);
 

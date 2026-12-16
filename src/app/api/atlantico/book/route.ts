@@ -15,6 +15,25 @@ function optionalString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
 }
 
+async function sendTelegramCrmAlert(text: string) {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
+  if (!token || !chatId) return;
+
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+      }),
+    });
+  } catch (telegramError) {
+    console.error("Telegram CRM alert failed:", telegramError);
+  }
+}
+
 export async function POST(request: Request) {
   if (!isAtlanticoBookingConfigured()) {
     return NextResponse.json(
@@ -86,6 +105,22 @@ export async function POST(request: Request) {
       });
     } catch (crmError) {
       console.error("Bitrix24 excursion lead failed:", crmError);
+      const errMsg =
+        crmError instanceof Error ? crmError.message : "Bitrix24 request failed";
+      await sendTelegramCrmAlert(
+        [
+          "[CRM Alert] Bitrix24 excursion lead failed",
+          `Tour: ${tourName} (${parsed.value.t_group})`,
+          optionName ? `Option: ${optionName}` : "",
+          `Date: ${parsed.value.tourDate} ${parsed.value.sesTime || ""}`.trim(),
+          `Guests: A${parsed.value.adults} C${parsed.value.childs} I${parsed.value.infants}`,
+          `Customer: ${parsed.value.name} / ${parsed.value.phone} / ${parsed.value.email}`,
+          pageUrl ? `Page: ${pageUrl}` : "",
+          `Error: ${errMsg}`,
+        ]
+          .filter(Boolean)
+          .join("\n")
+      );
     }
 
     return NextResponse.json(result);
