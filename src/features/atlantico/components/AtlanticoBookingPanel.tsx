@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PhoneNumberInput, isPhoneNumberValid } from "@/features/booking/components/PhoneNumberInput";
 import type { Country } from "@/features/booking/types";
 import { getAtlanticoUiCopy } from "@/features/atlantico/lib/atlanticoCopy";
@@ -12,7 +12,11 @@ import { isValidEmail } from "@/features/atlantico/lib/parse";
 import { gtagReportConversion } from "@/lib/gtag";
 import { captureUtm } from "@/lib/utm";
 import { formatTileAmount } from "@/components/TilePriceBadge";
-import type { AtlanticoEventDetails, AtlanticoPaymentForm } from "@/features/atlantico/types";
+import type {
+  AtlanticoEventDetails,
+  AtlanticoPaymentForm,
+  ParsedPrices,
+} from "@/features/atlantico/types";
 import type { Locale } from "@/types/locale";
 import type { E164Number } from "libphonenumber-js";
 import { GuestStepper } from "./GuestStepper";
@@ -22,6 +26,9 @@ type AtlanticoBookingPanelProps = {
   tourName: string;
   events: AtlanticoEventDetails[];
   locale: Locale | string;
+  allowChildren?: boolean;
+  allowInfants?: boolean;
+  onPricesChange?: (prices: ParsedPrices | null) => void;
 };
 
 export function AtlanticoBookingPanel({
@@ -29,6 +36,9 @@ export function AtlanticoBookingPanel({
   tourName,
   events,
   locale,
+  allowChildren = true,
+  allowInfants = true,
+  onPricesChange,
 }: AtlanticoBookingPanelProps) {
   const copy = getAtlanticoUiCopy(locale);
   const [eventCode, setEventCode] = useState(events[0]?.code || events[0]?.id || "");
@@ -66,9 +76,16 @@ export function AtlanticoBookingPanel({
     setError,
   });
 
-  const total = estimateBookingTotal(prices, adults, childs, infants);
+  const effectiveChilds = allowChildren ? childs : 0;
+  const effectiveInfants = allowInfants ? infants : 0;
+
+  useEffect(() => {
+    onPricesChange?.(prices);
+  }, [prices, onPricesChange]);
+
+  const total = estimateBookingTotal(prices, adults, effectiveChilds, effectiveInfants);
   const phoneValid = isPhoneNumberValid(phoneCountry, phone);
-  const guestsOk = adults + childs + infants >= 1;
+  const guestsOk = adults + effectiveChilds + effectiveInfants >= 1;
   const fieldErrors = {
     event: eventCode ? undefined : copy.selectOption,
     date: tourDate ? undefined : copy.selectDate,
@@ -95,8 +112,8 @@ export function AtlanticoBookingPanel({
           tourDate,
           sesTime: sesTime || "00:00",
           adults,
-          childs,
-          infants,
+          childs: effectiveChilds,
+          infants: effectiveInfants,
           name: name.trim(),
           email: email.trim(),
           phone,
@@ -234,8 +251,20 @@ export function AtlanticoBookingPanel({
 
       <div className="space-y-2">
         <GuestStepper label={copy.adults} value={adults} onChange={setAdults} />
-        <GuestStepper label={copy.children} value={childs} onChange={setChilds} />
-        <GuestStepper label={copy.infants} value={infants} onChange={setInfants} />
+        {allowChildren ? (
+          <GuestStepper label={copy.children} value={childs} onChange={setChilds} />
+        ) : (
+          <p className="text-xs text-gray-500">
+            {copy.children}: {copy.notAllowed}
+          </p>
+        )}
+        {allowInfants ? (
+          <GuestStepper label={copy.infants} value={infants} onChange={setInfants} />
+        ) : (
+          <p className="text-xs text-gray-500">
+            {copy.infants}: {copy.notAllowed}
+          </p>
+        )}
         {attempted && fieldErrors.guests ? (
           <p className="text-sm text-red-600">{fieldErrors.guests}</p>
         ) : null}
@@ -243,8 +272,13 @@ export function AtlanticoBookingPanel({
 
       {prices?.kind === "perPerson" ? (
         <p className="text-sm text-gray-600">
-          {copy.adults} €{formatTileAmount(prices.adult, locale as Locale)} · {copy.children}{" "}
-          €{formatTileAmount(prices.child, locale as Locale)}
+          {copy.adults} €{formatTileAmount(prices.adult, locale as Locale)}
+          {allowChildren ? (
+            <>
+              {" "}
+              · {copy.children} €{formatTileAmount(prices.child, locale as Locale)}
+            </>
+          ) : null}
         </p>
       ) : null}
 

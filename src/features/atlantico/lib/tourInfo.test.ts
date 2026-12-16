@@ -43,4 +43,13 @@ describe("tourInfo", () => {
   it("returns no FAQ when the supplier sends nothing", () => {
     expect(tourFaq({ id: "1", code: "1", name: "X" } as AtlanticoTourDetails, [], "ru")).toEqual([]);
   });
+
+  it("formats disallowed infant ages without appending years", () => {
+    const faq = tourFaq(
+      { id: "74", code: "74", name: "Cable Car", childAge: "3-13", infantAge: "NO" } as AtlanticoTourDetails,
+      [],
+      "ru"
+    );
+    expect(faq[0].answer).toBe("Дети: 3-13 лет; Младенцы: Не допускаются");
+  });
 });

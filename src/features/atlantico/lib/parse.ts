@@ -87,3 +87,39 @@ export function sessionHasAvailability(
   if (Number.isNaN(available)) return true;
   return available > 0;
 }
+
+const MINUTES_RE = /^(\d+(?:[.,]\d+)?)\s*(?:m|min|mins|minute|minutes|мин|хв)\.?$/i;
+const HOURS_RE = /^(\d+(?:[.,]\d+)?)\s*(?:h|hr|hrs|hour|hours|ч|год|godz|std)?\.?$/i;
+const DISALLOWED_AGE_RE = /^(?:no|none|n\/a|0|-|not allowed)$/i;
+
+/** Formats supplier duration strings (`"9"`, `"30 m "`, `"2 h"`) with localized units. */
+export function formatAtlanticoDuration(
+  duration: string | undefined | null,
+  labels: { hours: string; minutes: string }
+): string | null {
+  const trimmed = duration?.trim() ?? "";
+  if (!trimmed) return null;
+
+  const minMatch = trimmed.match(MINUTES_RE);
+  if (minMatch) {
+    const value = Number.parseFloat(minMatch[1].replace(",", "."));
+    return Number.isFinite(value) && value > 0 ? `${value} ${labels.minutes}` : null;
+  }
+
+  const hourMatch = trimmed.match(HOURS_RE);
+  if (hourMatch) {
+    const value = Number.parseFloat(hourMatch[1].replace(",", "."));
+    return Number.isFinite(value) && value > 0 ? `${value} ${labels.hours}` : null;
+  }
+
+  const fallback = Number.parseFloat(trimmed.replace(",", "."));
+  return Number.isFinite(fallback) && fallback > 0
+    ? `${fallback} ${labels.hours}`
+    : null;
+}
+
+/** True when a supplier age field (`infantAge: "NO"`) forbids that guest type. */
+export function isAgeDisallowed(value: string | undefined | null): boolean {
+  const trimmed = value?.trim() ?? "";
+  return trimmed.length > 0 && DISALLOWED_AGE_RE.test(trimmed);
+}

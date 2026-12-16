@@ -66,4 +66,27 @@ describe("localizeAtlanticoClassification", () => {
     expect(localizeAtlanticoClassification(parks, "pl").name).toBe("Parki rozrywki");
     expect(localizeAtlanticoClassification(coach, "en")).toBe(coach);
   });
+
+  it("translates baby gear rental category out of Spanish on EN/RU/DE/FR", () => {
+    const baby = { id: "1780307100", code: "1780307100", name: "Alquiler de Artículos para Bebés" };
+    expect(localizeAtlanticoClassification(baby, "en").name).toBe("Baby Gear Rental");
+    expect(localizeAtlanticoClassification(baby, "ru").name).toBe("Аренда детских товаров");
+    expect(localizeAtlanticoClassification(baby, "de").name).toBe("Babyausstattung mieten");
+    expect(localizeAtlanticoClassification(baby, "fr").name).toBe("Location de matériel bébé");
+    expect(localizeAtlanticoClassification(baby, "es").name).toBe("Alquiler de Artículos para Bebés");
+  });
+
+  it("translates Teide Cable Car options and transfer plazas labels across locales", () => {
+    const cable = { id: "1442", code: "1442", name: "Cable Car Ticket + Audioguide" };
+    expect(localizeAtlanticoEvent(cable, "ru").name).toBe("Билет на канатную дорогу + аудиогид");
+    expect(localizeAtlanticoEvent(cable, "ua").name).toBe("Квиток на канатну дорогу + аудіогід");
+    expect(localizeAtlanticoEvent(cable, "pl").name).toBe("Bilet na kolejkę linową + audioprzewodnik");
+    expect(localizeAtlanticoEvent(cable, "RUS").name).toBe("Билет на канатную дорогу + аудиогид");
+
+    const seats = { id: "2141", code: "2141", name: "1 - 4 plazas" };
+    expect(localizeAtlanticoEvent(seats, "en").name).toBe("1–4 seats");
+    expect(localizeAtlanticoEvent(seats, "ru").name).toBe("1–4 мест");
+    expect(localizeAtlanticoEvent(seats, "ua").name).toBe("1–4 місць");
+    expect(localizeAtlanticoEvent(seats, "pl").name).toBe("1–4 miejsc");
+  });
 });

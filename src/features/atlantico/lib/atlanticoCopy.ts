@@ -5,6 +5,8 @@ const COPY: Record<string, AtlanticoUiCopy> = {
   de: {
     from: "Ab",
     hours: "Stunden",
+    minutes: "Min.",
+    notAllowed: "Nicht erlaubt",
     allCategories: "Alle Kategorien",
     mainCategoriesLead: "Ausflüge",
     mainCategoriesAccent: "auf Teneriffa",
@@ -59,6 +61,8 @@ const COPY: Record<string, AtlanticoUiCopy> = {
   en: {
     from: "From",
     hours: "hours",
+    minutes: "min",
+    notAllowed: "Not allowed",
     allCategories: "All categories",
     mainCategoriesLead: "Tenerife",
     mainCategoriesAccent: "excursions",
@@ -113,6 +117,8 @@ const COPY: Record<string, AtlanticoUiCopy> = {
   es: {
     from: "Desde",
     hours: "horas",
+    minutes: "min",
+    notAllowed: "No permitido",
     allCategories: "Todas las categorías",
     mainCategoriesLead: "Excursiones",
     mainCategoriesAccent: "en Tenerife",
@@ -167,6 +173,8 @@ const COPY: Record<string, AtlanticoUiCopy> = {
   fr: {
     from: "À partir de",
     hours: "heures",
+    minutes: "min",
+    notAllowed: "Non autorisé",
     allCategories: "Toutes les catégories",
     mainCategoriesLead: "Excursions",
     mainCategoriesAccent: "à Tenerife",
@@ -221,6 +229,8 @@ const COPY: Record<string, AtlanticoUiCopy> = {
   pl: {
     from: "Od",
     hours: "godz.",
+    minutes: "min",
+    notAllowed: "Niedozwolone",
     allCategories: "Wszystkie kategorie",
     mainCategoriesLead: "Wycieczki",
     mainCategoriesAccent: "na Teneryfie",
@@ -275,6 +285,8 @@ const COPY: Record<string, AtlanticoUiCopy> = {
   ru: {
     from: "От",
     hours: "часов",
+    minutes: "мин",
+    notAllowed: "Не допускаются",
     allCategories: "Все категории",
     mainCategoriesLead: "Экскурсии",
     mainCategoriesAccent: "на Тенерифе",
@@ -329,6 +341,8 @@ const COPY: Record<string, AtlanticoUiCopy> = {
   uk: {
     from: "Від",
     hours: "годин",
+    minutes: "хв",
+    notAllowed: "Не допускаються",
     allCategories: "Усі категорії",
     mainCategoriesLead: "Екскурсії",
     mainCategoriesAccent: "на Тенеріфе",

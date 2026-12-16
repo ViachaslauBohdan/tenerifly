@@ -202,4 +202,19 @@ describe("AtlanticoBookingPanel", () => {
     expect(await screen.findByText("08:00")).toBeInTheDocument();
     expect(screen.queryByText(/00:00/)).not.toBeInTheDocument();
   });
+
+  it("hides infants stepper and notes exclusion when allowInfants is false", async () => {
+    render(
+      <AtlanticoBookingPanel
+        tourCode="74"
+        tourName="El Teide Cable Car"
+        events={events}
+        locale="ru"
+        allowInfants={false}
+      />
+    );
+
+    expect(await screen.findByText(/Младенцы:\s*Не допускаются/i)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Младенцы \+/i })).not.toBeInTheDocument();
+  });
 });

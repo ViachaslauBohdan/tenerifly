@@ -1,4 +1,8 @@
 import { catalogSearchQuery, matchesCatalogName } from "@/lib/catalogSearch";
+import {
+  normalizeApartmentCity,
+  sanitizeApartmentRegion,
+} from "@/features/apartments/lib/locationNormalization";
 import type { ApartmentFilterRecord, FilterOptions, FilterState } from "@/features/apartments/types";
 
 /** Returns the apartments that match every active catalog filter. */
@@ -114,23 +118,22 @@ export function filterApartments<T extends ApartmentFilterRecord>(
     }
 
     // Фильтр по городу
-    if (
-      filterState.city &&
-      filterState.city !== "" &&
-      property.location?.city &&
-      property.location.city !== filterState.city
-    ) {
-      return false;
+    if (filterState.city && filterState.city !== "") {
+      const normalizedCity = normalizeApartmentCity(property.location?.city);
+      const targetCity = normalizeApartmentCity(filterState.city) || filterState.city;
+      if (normalizedCity !== targetCity) {
+        return false;
+      }
     }
 
     // Фильтр по району
-    if (
-      filterState.district &&
-      filterState.district !== "" &&
-      property.location?.region &&
-      property.location.region !== filterState.district
-    ) {
-      return false;
+    if (filterState.district && filterState.district !== "") {
+      const normalizedRegion = sanitizeApartmentRegion(property.location?.region);
+      const targetRegion =
+        sanitizeApartmentRegion(filterState.district) || filterState.district;
+      if (normalizedRegion !== targetRegion) {
+        return false;
+      }
     }
 
     // Фильтры по функциям
@@ -179,22 +182,16 @@ export function apartmentFilterOptions(
   const cities: string[] = [
     ...new Set(
       properties
-        .map((property) => property.location?.city)
-        .filter(
-          (value): value is string =>
-            Boolean(value) && typeof value === "string"
-        )
+        .map((property) => normalizeApartmentCity(property.location?.city))
+        .filter((value) => value.length > 0)
     ),
   ].sort();
 
   const districts: string[] = [
     ...new Set(
       properties
-        .map((property) => property.location?.region)
-        .filter(
-          (value): value is string =>
-            Boolean(value) && typeof value === "string"
-        )
+        .map((property) => sanitizeApartmentRegion(property.location?.region))
+        .filter((value) => value.length > 0)
     ),
   ].sort();
 

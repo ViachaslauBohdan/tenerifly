@@ -120,7 +120,7 @@ export function normalizeAtlanticoPriceRaw(data: unknown): string {
 export function parseFromPrice(value: string | undefined | null): number | null {
   if (!value) return null;
   const n = Number.parseFloat(String(value).replace(",", "."));
-  return Number.isFinite(n) ? n : null;
+  return Number.isFinite(n) && n > 0 ? n : null;
 }
 
 /**
@@ -176,4 +176,22 @@ export function estimateBookingTotal(
     prices.tiers[0]
   );
   return longest?.price ?? null;
+}
+
+/** Display price derived from the active event's live tariff response. */
+export function startingPriceFromParsed(
+  prices: ParsedPrices | null
+): { amount: number; perPerson: boolean } | null {
+  if (!prices) return null;
+  if (prices.kind === "perPerson") {
+    return prices.adult > 0 ? { amount: prices.adult, perPerson: true } : null;
+  }
+  if (prices.kind === "unique") {
+    return prices.price > 0 ? { amount: prices.price, perPerson: false } : null;
+  }
+  const positive = prices.tiers
+    .map((tier) => tier.price)
+    .filter((price) => Number.isFinite(price) && price > 0);
+  if (positive.length === 0) return null;
+  return { amount: Math.min(...positive), perPerson: false };
 }

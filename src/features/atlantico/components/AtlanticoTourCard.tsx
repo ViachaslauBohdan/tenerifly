@@ -5,7 +5,10 @@ import { useRouter } from "next/navigation";
 import { AtlanticoImage } from "./AtlanticoImage";
 import { getAtlanticoUiCopy } from "@/features/atlantico/lib/atlanticoCopy";
 import { atlanticoTourImageCandidates } from "@/features/atlantico/lib/images";
-import { htmlToPlainText } from "@/features/atlantico/lib/parse";
+import {
+  formatAtlanticoDuration,
+  htmlToPlainText,
+} from "@/features/atlantico/lib/parse";
 import { parseFromPrice } from "@/features/atlantico/lib/prices";
 import { formatTileAmount, TilePriceBadge } from "@/components/TilePriceBadge";
 import { ViewDetailsLink } from "@/components/ViewDetailsLink";
@@ -28,7 +31,7 @@ export function AtlanticoTourCard({
   const imageSrc = atlanticoTourImageCandidates(tour.image, tour.code || tour.id);
   const description = htmlToPlainText(tour.desc);
   const amount = parseFromPrice(tour.price);
-  const hours = Number.parseInt(tour.duration || "", 10);
+  const durationLabel = formatAtlanticoDuration(tour.duration, copy);
 
   return (
     <article className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg transition-shadow hover:shadow-xl">
@@ -45,10 +48,10 @@ export function AtlanticoTourCard({
           <p className="mb-4 line-clamp-2 text-sm text-gray-600">{description}</p>
         ) : null}
         <div className="mb-6 flex flex-wrap items-center gap-3 text-sm text-gray-600">
-          {Number.isFinite(hours) && hours > 0 ? (
+          {durationLabel ? (
             <span className="inline-flex items-center gap-1">
               <Clock className="h-4 w-4" aria-hidden />
-              {hours} {copy.hours}
+              {durationLabel}
             </span>
           ) : null}
           {amount != null ? (

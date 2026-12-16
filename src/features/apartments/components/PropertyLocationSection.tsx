@@ -1,6 +1,10 @@
 "use client";
 
 import { PropertyLocationMap } from "@/features/apartments/components/PropertyLocationMap";
+import {
+  normalizeApartmentCity,
+  sanitizeApartmentRegion,
+} from "@/features/apartments/lib/locationNormalization";
 import { googleMapsSearchUrl } from "@/features/apartments/lib/propertyMapQuery";
 import type { PropertyData, PropertyDetailCopy } from "@/features/apartments/types";
 
@@ -13,6 +17,9 @@ export function PropertyLocationSection({
   property,
   t,
 }: PropertyLocationSectionProps) {
+  const city = normalizeApartmentCity(property.location?.city) || property.location?.city;
+  const region = sanitizeApartmentRegion(property.location?.region);
+
   return (
     <>
       {property.location && (
@@ -27,18 +34,18 @@ export function PropertyLocationSection({
                 {property.location.address}
               </span>
             </div>
-            <div className="flex justify-between py-2 border-b border-gray-100">
-              <span className="text-gray-600">{t.city}:</span>
-              <span className="font-medium text-gray-900">
-                {property.location.city}
-              </span>
-            </div>
-            <div className="flex justify-between py-2 border-b border-gray-100">
-              <span className="text-gray-600">{t.region}:</span>
-              <span className="font-medium text-gray-900">
-                {property.location.region}
-              </span>
-            </div>
+            {city ? (
+              <div className="flex justify-between py-2 border-b border-gray-100">
+                <span className="text-gray-600">{t.city}:</span>
+                <span className="font-medium text-gray-900">{city}</span>
+              </div>
+            ) : null}
+            {region ? (
+              <div className="flex justify-between py-2 border-b border-gray-100">
+                <span className="text-gray-600">{t.region}:</span>
+                <span className="font-medium text-gray-900">{region}</span>
+              </div>
+            ) : null}
             <div className="flex justify-between py-2 border-b border-gray-100">
               <span className="text-gray-600">{t.postalCode}:</span>
               <span className="font-medium text-gray-900">
@@ -48,16 +55,16 @@ export function PropertyLocationSection({
           </div>
           <PropertyLocationMap
             address={property.location.address}
-            city={property.location.city}
-            region={property.location.region}
+            city={city}
+            region={region || undefined}
             postalCode={property.location.postal_code}
             latitude={property.location.latitude}
             longitude={property.location.longitude}
           />
           {googleMapsSearchUrl({
             address: property.location.address,
-            city: property.location.city,
-            region: property.location.region,
+            city,
+            region: region || undefined,
             postalCode: property.location.postal_code,
             latitude: property.location.latitude,
             longitude: property.location.longitude,
@@ -65,8 +72,8 @@ export function PropertyLocationSection({
             <a
               href={googleMapsSearchUrl({
                 address: property.location.address,
-                city: property.location.city,
-                region: property.location.region,
+                city,
+                region: region || undefined,
                 postalCode: property.location.postal_code,
                 latitude: property.location.latitude,
                 longitude: property.location.longitude,

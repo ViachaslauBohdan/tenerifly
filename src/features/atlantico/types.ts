@@ -164,6 +164,8 @@ export type AtlanticoCardCopy = {
 export type AtlanticoUiCopy = {
   from: string;
   hours: string;
+  minutes: string;
+  notAllowed: string;
   allCategories: string;
   mainCategoriesLead: string;
   mainCategoriesAccent: string;

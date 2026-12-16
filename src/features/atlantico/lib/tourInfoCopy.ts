@@ -11,6 +11,7 @@ export type TourInfoCopy = {
   children: string;
   infants: string;
   years: string;
+  notAllowed: string;
 };
 
 const COPY: Record<Locale, TourInfoCopy> = {
@@ -25,6 +26,7 @@ const COPY: Record<Locale, TourInfoCopy> = {
     children: "Children",
     infants: "Infants",
     years: "years",
+    notAllowed: "Not allowed",
   },
   ru: {
     infoTitle: "Что входит и важная информация",
@@ -37,6 +39,7 @@ const COPY: Record<Locale, TourInfoCopy> = {
     children: "Дети",
     infants: "Младенцы",
     years: "лет",
+    notAllowed: "Не допускаются",
   },
   ua: {
     infoTitle: "Що входить і важлива інформація",
@@ -49,6 +52,7 @@ const COPY: Record<Locale, TourInfoCopy> = {
     children: "Діти",
     infants: "Немовлята",
     years: "років",
+    notAllowed: "Не допускаються",
   },
   pl: {
     infoTitle: "Co obejmuje cena i ważne informacje",
@@ -61,6 +65,7 @@ const COPY: Record<Locale, TourInfoCopy> = {
     children: "Dzieci",
     infants: "Niemowlęta",
     years: "lat",
+    notAllowed: "Niedozwolone",
   },
   fr: {
     infoTitle: "Ce qui est inclus et infos utiles",
@@ -73,6 +78,7 @@ const COPY: Record<Locale, TourInfoCopy> = {
     children: "Enfants",
     infants: "Bébés",
     years: "ans",
+    notAllowed: "Non autorisé",
   },
   de: {
     infoTitle: "Leistungen & wichtige Hinweise",
@@ -85,6 +91,7 @@ const COPY: Record<Locale, TourInfoCopy> = {
     children: "Kinder",
     infants: "Kleinkinder",
     years: "Jahre",
+    notAllowed: "Nicht erlaubt",
   },
   es: {
     infoTitle: "Qué incluye e información importante",
@@ -97,6 +104,7 @@ const COPY: Record<Locale, TourInfoCopy> = {
     children: "Niños",
     infants: "Bebés",
     years: "años",
+    notAllowed: "No permitido",
   },
 };
 

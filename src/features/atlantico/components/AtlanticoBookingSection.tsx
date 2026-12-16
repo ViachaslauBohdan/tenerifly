@@ -3,7 +3,10 @@
 import { AtlanticoBookingPanel } from "./AtlanticoBookingPanel";
 import { AtlanticoIframeBooking } from "./AtlanticoIframeBooking";
 import { getAtlanticoBookingChannel } from "@/features/atlantico/lib/bookingMode";
-import type { AtlanticoEventDetails } from "@/features/atlantico/types";
+import type {
+  AtlanticoEventDetails,
+  ParsedPrices,
+} from "@/features/atlantico/types";
 import type { Locale } from "@/types/locale";
 
 type AtlanticoBookingSectionProps = {
@@ -11,6 +14,9 @@ type AtlanticoBookingSectionProps = {
   tourName: string;
   events: AtlanticoEventDetails[];
   locale: Locale | string;
+  allowChildren?: boolean;
+  allowInfants?: boolean;
+  onPricesChange?: (prices: ParsedPrices | null) => void;
 };
 
 export function AtlanticoBookingSection({
@@ -18,6 +24,9 @@ export function AtlanticoBookingSection({
   tourName,
   events,
   locale,
+  allowChildren = true,
+  allowInfants = true,
+  onPricesChange,
 }: AtlanticoBookingSectionProps) {
   const channel = getAtlanticoBookingChannel();
 
@@ -28,6 +37,9 @@ export function AtlanticoBookingSection({
         tourName={tourName}
         events={events}
         locale={locale}
+        allowChildren={allowChildren}
+        allowInfants={allowInfants}
+        onPricesChange={onPricesChange}
       />
     );
   }

@@ -1,6 +1,7 @@
 "use client";
 
 import { getPropertyPeriodLabel } from "@/features/apartments/lib/propertyPrice";
+import { getLocation } from "@/features/apartments/lib/apartmentListingLabels";
 import { getApartmentBookingCopy } from "@/features/booking/lib/apartmentBookingCopy";
 import { managerContactButtonClass, managerTelegramIconClass, managerWhatsappIconClass, priceRequestButtonClass } from "@/features/booking/components/requestActionButton";
 import type { PropertyData, PropertyDetailCopy } from "@/features/apartments/types";
@@ -73,7 +74,7 @@ export function PropertyDetailSidebar({
         )}
 
         {/* Location */}
-        {property.location && (
+        {property.location && getLocation(property) !== "—" && (
           <div className="flex items-center text-gray-600 mb-6">
             <svg
               className="w-4 h-4 mr-2"
@@ -94,9 +95,7 @@ export function PropertyDetailSidebar({
                 d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
               />
             </svg>
-            <span className="text-sm">
-              {property.location.city}, {property.location.region}
-            </span>
+            <span className="text-sm">{getLocation(property)}</span>
           </div>
         )}
 

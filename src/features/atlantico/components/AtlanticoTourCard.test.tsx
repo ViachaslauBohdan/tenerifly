@@ -51,4 +51,26 @@ describe("AtlanticoTourCard", () => {
       "/en/tours/12"
     );
   });
+
+  it("renders minute-based transfer durations and hides €0 badges", () => {
+    render(
+      <AtlanticoTourCard
+        locale="en"
+        href="/en/tours/393"
+        tour={{
+          id: "393",
+          code: "393",
+          name: "Reina Sofia - Gigantes",
+          desc: "",
+          image: "transfer.jpg",
+          price: "0",
+          duration: "30 m ",
+        }}
+      />
+    );
+
+    expect(screen.getByText("30 min")).toBeInTheDocument();
+    expect(screen.queryByText(/30\s*hours/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/€0/)).not.toBeInTheDocument();
+  });
 });

@@ -1,4 +1,4 @@
-import { htmlToPlainText } from "@/features/atlantico/lib/parse";
+import { htmlToPlainText, isAgeDisallowed } from "@/features/atlantico/lib/parse";
 import { getTourInfoCopy } from "@/features/atlantico/lib/tourInfoCopy";
 import type {
   AtlanticoEventDetails,
@@ -79,8 +79,16 @@ export function tourFaq(
   if (pickup.length) items.push({ question: copy.questionPickup, answer: pickup.join(" ") });
 
   const ages = [
-    tour.childAge ? `${copy.children}: ${tour.childAge} ${copy.years}` : "",
-    tour.infantAge ? `${copy.infants}: ${tour.infantAge} ${copy.years}` : "",
+    tour.childAge
+      ? isAgeDisallowed(tour.childAge)
+        ? `${copy.children}: ${copy.notAllowed}`
+        : `${copy.children}: ${tour.childAge} ${copy.years}`
+      : "",
+    tour.infantAge
+      ? isAgeDisallowed(tour.infantAge)
+        ? `${copy.infants}: ${copy.notAllowed}`
+        : `${copy.infants}: ${tour.infantAge} ${copy.years}`
+      : "",
   ].filter(Boolean);
   if (ages.length) items.push({ question: copy.questionAges, answer: ages.join("; ") });
 

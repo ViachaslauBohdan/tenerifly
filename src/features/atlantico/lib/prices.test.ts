@@ -3,6 +3,8 @@ import {
   estimateBookingTotal,
   normalizeAtlanticoPriceRaw,
   parseAtlanticoPrices,
+  parseFromPrice,
+  startingPriceFromParsed,
 } from "./prices";
 
 /** Live body from api.atlanticoexcursiones.com/loadPrices/{code}/{date} */
@@ -143,5 +145,28 @@ describe("estimateBookingTotal", () => {
   it("returns null when no guests are selected", () => {
     const prices = parseAtlanticoPrices("42.00|30.00|0.00|6.30|4.50|0.00", "0");
     expect(estimateBookingTotal(prices, 0, 0, 0)).toBeNull();
+  });
+
+  it("treats zero or empty tour base prices as null instead of €0", () => {
+    expect(parseFromPrice("0")).toBeNull();
+    expect(parseFromPrice("0.00")).toBeNull();
+    expect(parseFromPrice("46.80")).toBe(46.8);
+  });
+
+  it("extracts display price from live parsed tariffs", () => {
+    expect(
+      startingPriceFromParsed({
+        kind: "perPerson",
+        adult: 39.5,
+        child: 18.5,
+        infant: 0,
+        adultCommission: 0,
+        childCommission: 0,
+        infantCommission: 0,
+      })
+    ).toEqual({ amount: 39.5, perPerson: true });
+    expect(
+      startingPriceFromParsed({ kind: "unique", price: 120.7, commission: 10 })
+    ).toEqual({ amount: 120.7, perPerson: false });
   });
 });

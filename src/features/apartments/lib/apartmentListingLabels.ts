@@ -1,3 +1,7 @@
+import {
+  normalizeApartmentCity,
+  sanitizeApartmentRegion,
+} from "@/features/apartments/lib/locationNormalization";
 import type { ApartmentCardTranslations, PropertyData } from "@/features/apartments/types";
 
 export function getImageUrl(property: PropertyData) {
@@ -26,8 +30,10 @@ export function getCurrency(property: PropertyData) {
 export function getLocation(property: PropertyData) {
   if (property.location) {
     const parts = [];
-    if (property.location.city) parts.push(property.location.city);
-    if (property.location.region) parts.push(property.location.region);
+    const city = normalizeApartmentCity(property.location.city);
+    const region = sanitizeApartmentRegion(property.location.region);
+    if (city) parts.push(city);
+    if (region) parts.push(region);
     return parts.join(", ") || "—";
   }
   return "—";
