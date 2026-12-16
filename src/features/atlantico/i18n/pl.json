@@ -81,7 +81,9 @@
       "faq": "W cenie: anglojęzyczny przewodnik, klimatyzowany autokar.\n\nNie wliczone w cenę: obiad oraz bilet na kolejkę linową na Teide.\n\nStart: ok. 08:30.\nCzas trwania: ok. 9 godzin.\n\nUwaga: przy wyjazdach z Puerto de la Cruz kolejność zwiedzania może przebiegać w odwrotnym kierunku (Icod de los Vinos, Garachico, Masca, Park Narodowy Teide).\n\nDostępność: składany wózek inwalidzki można umieścić w luku bagażowym."
     },
     "13": {
-      "name": "Pokaz średniowieczny"
+      "name": "Pokaz średniowieczny",
+      "desc": "Po przybyciu do Zamku San Miguel hrabia Don Rodrigo i młoda hrabina witają gości w sali turniejowej z 50-metrową piaszczystą areną dla 1 100 widzów. Podczas widowiskowego turnieju rycerskiego (sześciu rycerzy na koniach) podawana jest tradycyjna średniowieczna uczta (zupa z misy, pieczony kurczak jedzony rękami, dodatki, deser i napoje), a po walce goście bawią się na sali balowej.",
+      "faq": "Dni: wtorek, czwartek, sobota. Otwarcie: 18:30, początek pokazu: 19:30, koniec: 21:15.\n\nMenu: krem z sezonowych warzyw, pieczone udo z kurczaka z ziemniakami i sałatką z pomidorów, tort lodowy, białe i czerwone wino stołowe, oranżada i woda. Dostępne menu wegetariańskie (należy zgłosić przy rezerwacji)."
     },
     "14": {
       "name": "Siam Park",
@@ -89,10 +91,14 @@
       "faq": "Lokalizacja: Costa Adeje (południe Teneryfy).\n\nW cenie: bilet wstępu do parku, leżaki i parasole. Bilety są ważne przez 3 miesiące.\n\nTransfer: z Puerto de la Cruz oraz dalszych stref południa dostępny jest transfer autokarowy po wcześniejszej rezerwacji (transfer z Puerto de la Cruz gwarantuje co najmniej 5 godzin pobytu w parku)."
     },
     "16": {
-      "name": "Puerto de la Cruz na własną rękę"
+      "name": "Puerto de la Cruz na własną rękę",
+      "desc": "Odkryj we własnym tempie urokliwe nadmorskie miasteczko Puerto de la Cruz w dolinie Orotavy na północy Teneryfy. Czeka cały dzień wolny nad oceanem: spacer po Plaza del Charco i Muelle Viejo, słynny Ogród Botaniczny, kompleks basenów Lago Martiánez oraz zachód słońca na wybrzeżu San Telmo.",
+      "faq": "Autokar wysadza przy Playa Jardín; zbiórka powrotna na parkingu autobusowym Loro Parque.\n\nW cenie: klimatyzowany autokar. Nie wliczone w cenę: obiad oraz przewodnik (informacje przekazywane przed wyjazdem).\n\nStart z południa ok. 08:30, czas trwania ok. 9 godzin. Składany wózek inwalidzki można umieścić w luku bagażowym."
     },
     "26": {
-      "name": "Jacht Sofía: wędkarstwo pełnomorskie"
+      "name": "Jacht Sofía: wędkarstwo pełnomorskie",
+      "desc": "Yate Sofía to jedna z pierwszych firm oferujących rejsy na połów grubych ryb na Teneryfie (od 1967 roku). Aluminiowy jacht STRIKER 44 został specjalnie zaprojektowany do wędkarstwa pełnomorskiego i na bieżąco współpracuje z flotą rybacką, by namierzać ławice tuńczyków, marlinów, wahoo i dorado.",
+      "faq": "W cenie: kanapki, napoje i owoce na pokładzie.\nLiczba wędkarzy: minimum 4, maksimum 9 osób.\nMiejsce wypłynięcia: port Los Cristianos."
     },
     "33": {
       "name": "Jeep safari na Teide i do Maski",
@@ -100,7 +106,9 @@
       "faq": "Jeden kierowca na auto. Kameralne grupy do 8 osób w jeepie (kolumna kilku aut).\n\nObiad nie jest wliczony w cenę (postój w tradycyjnej restauracji lub czas na własny piknik).\n\nZalecenia: zabierz wodę, wygodne i ciepłe ubranie, zakryte buty, nakrycie głowy i krem z filtrem.\n\nBezpłatny odbiór z hotelu lub najbliższego punktu w południowej strefie wyspy. W cenie ubezpieczenie OC."
     },
     "46": {
-      "name": "Trekking i wędrówki z Canaventura"
+      "name": "Trekking i wędrówki z Canaventura",
+      "desc": "Piesze wycieczki trekkingowe po Teneryfie z Canaventura:\n— Camino Real (poziom średni): królewska ścieżka z widokiem na Teide oraz plantacje bananów, mango i papai.\n— Teide Light (łatwy): spacer po Parku Narodowym Teide (UNESCO) wokół skał Roques de García wśród pól lawy.\n— La Laguna – Anaga (łatwy): zabytkowa La Laguna (UNESCO), lokalny targ i wędrówka przez las wawrzynowy Las Mercedes.",
+      "faq": "W cenie: przewodnik i transport autokarem. Nie wliczone: piknik, woda i ekwipunek.\n\nWymagania: wiek 8–69 lat, brak przeciwwskazań zdrowotnych, własny plecak, obuwie górskie, kurtka, czapka, okulary przeciwsłoneczne i woda. Przed startem wymagane podpisanie oświadczenia."
     },
     "50": {
       "name": "Safari łodzią podwodną",
@@ -108,10 +116,14 @@
       "faq": "Ograniczenia wiekowe: ze względów bezpieczeństwa dzieci poniżej 2 lat nie mogą brać udziału w rejsie.\n\nMiejsce wypłynięcia: Amarilla Marina (San Miguel de Abona).\nCzas trwania: ok. 1 godziny (łącznie z wejściem i zejściem na ląd).\n\nAudioprzewodnik: dostępny w 12 językach — w tym PO POLSKU — z bezpłatnymi słuchawkami dla każdego uczestnika.\n\nZanurzenia: od niedzieli do piątku o 10:00, 11:00, 12:00, 13:00, 14:00 i 15:00. Dostępne transfery z Costa Adeje, Los Cristianos, Los Gigantes i Puerto de la Cruz. Dozwolone fotografowanie i filmowanie."
     },
     "53": {
-      "name": "Rowerowy zjazd z gór"
+      "name": "Rowerowy zjazd z gór",
+      "desc": "Zjazd rowerowy bez pedałowania spod wulkanu Teide aż nad ocean (ok. 35 km asfaltowymi drogami) w grupie z przewodnikiem i samochodem technicznym. Po dowozie minibusem na punkt startowy (~2 200 m n.p.m.) otrzymasz dopasowany rower, kask, rękawiczki i kamizelkę.\n\nPodczas 2,5-godzinnego zjazdu przez lasy sosnowe i wulkaniczne krajobrazy przewidziane są postoje na zdjęcia i piknik, a na mecie toast hiszpańską cavą.",
+      "faq": "Odbiór możliwy w Los Cristianos, Las Américas i Costa Adeje (z innych stref zbiórka przy stacji BP w Siam Mall o 12:45).\n\nWymagane wygodne ubranie, buty i krem z filtrem. Niezalecane dla osób z problemami oddechowymi lub krążeniowymi."
     },
     "54": {
-      "name": "Jeep safari na La Gomerze"
+      "name": "Jeep safari na La Gomerze",
+      "desc": "Wygodne zwiedzanie La Gomery w kameralnej grupie na pokładzie jeepów 4x4. Rano odbieramy Cię z hotelu lub okolicy (wyjazdy z północy i południa Teneryfy), a prom zabierze grupę do San Sebastián de La Gomera.\n\nKolumna jeepów przejedzie przez dolinę Hermigua, Park Narodowy Garajonay, Laguna Grande i Agulo, gdzie zjesz lunch w lokalnej restauracji i poznasz słynny język gwizdany „silbo gomero”.",
+      "faq": "Małe grupy: maks. 8 osób w jeepie (jazda w kolumnie kilku pojazdów).\n\nW cenie: bilet na prom tam i z powrotem, obiad, ubezpieczenie OC, transport z hotelu lub pobliskiego punktu."
     },
     "55": {
       "name": "Jeep safari na Teide (pół dnia)",
@@ -119,10 +131,14 @@
       "faq": "Jeden kierowca na samochód. Małe grupy do 8 osób (auta jadą w kolumnie kilku jeepów).\n\nObiad nie jest wliczony w cenę. Podczas wycieczki jest postój w tradycyjnej restauracji, gdzie można zjeść obiad, lub czas wolny na własny piknik w okolicy.\n\nZalecenia: zabierz wodę, wygodne i ciepłe ubrania, wygodne buty, nakrycie głowy i krem z filtrem.\n\nBezpłatny odbiór z hotelu lub najbliższego punktu. Z południowej części wyspy.\n\nW cenie ubezpieczenie OC."
     },
     "66": {
-      "name": "Park linowy Forestal Park"
+      "name": "Park linowy Forestal Park",
+      "desc": "Największy na Wyspach Kanaryjskich park linowy i tyrolkowy w stuletnim lesie sosnowym u wrót Parku Narodowego Teide. Ponad 90 przeszkód zawieszonych w koronach drzew: mosty linowe, siatki, liany i tyrolki o długości do 230 m z systemem ciągłej asekuracji.",
+      "faq": "Wymagania: wzrost pow. 1,10 m, maks. waga 110 kg, wiek 5–69 lat. Dzieci poniżej 13 lat pod opieką dorosłych.\n\nObowiązkowe zakryte buty sportowe i związane długie włosy; zalecane długie spodnie. Zakaz wstępu dla kobiet w ciąży oraz osób z problemami kardiologicznymi lub ruchowymi. Czynne: IV–X 10:00–19:00, XI–III 10:00–18:00."
     },
     "67": {
-      "name": "Piramidy w Güímar"
+      "name": "Piramidy w Güímar",
+      "desc": "Park Etnograficzny i Ogród Botaniczny Piramidy w Güímar — muzeum pod gołym niebem założone w 1998 roku przez Thora Heyerdahla. Na terenie ponad 64 000 m² czekają piramidy schodkowe, 4 szlaki tematyczne (botaniczny, kulturowy, wulkaniczny), Muzeum Casa Chacona, unikalny w Hiszpanii Ogród Trujących Roślin oraz Tropikarium.",
+      "faq": "Godziny otwarcia: od poniedziałku do piątku 10:00–18:00 (zamknięte 25 grudnia i 1 stycznia)."
     },
     "69": {
       "name": "Katamaran Freebird",
@@ -135,7 +151,9 @@
       "faq": "Ograniczenia: ze względu na dużą wysokość wjazd kolejką jest zabroniony dla osób z chorobami serca, kobiet w ciąży oraz dzieci poniżej 3 lat.\n\nZgodnie z przepisami bezpieczeństwa osoby z niepełnosprawnością ruchową nie mogą korzystać z kolejki linowej ze względu na ryzyko ewentualnej ewakuacji. W razie awarii technicznej powrót z górnej stacji odbywa się pieszo stromymi szlakami górskimi."
     },
     "78": {
-      "name": "Santa Cruz, La Laguna i las wawrzynowy"
+      "name": "Santa Cruz, La Laguna i las wawrzynowy",
+      "desc": "Wycieczka łącząca historię, kulturę i przyrodę północy Teneryfy: stolica Santa Cruz de Tenerife (Plaza de España, ulica Castillo, targ Nuestra Señora de África), prastary las wawrzynowy w górach Anaga z czasem wolnym na lunch oraz wpisane na listę UNESCO miasto San Cristóbal de La Laguna.",
+      "faq": "W cenie: transport klimatyzowanym autokarem, oficjalny przewodnik. Nie wliczone: wyżywienie.\n\nStart ok. 08:30, czas trwania ok. 9 godzin. Zalecane lekkie ciepłe ubranie i wygodne buty. Składany wózek mieści się w luku bagażowym."
     },
     "92": {
       "name": "Przygoda w buggy",
@@ -148,16 +166,24 @@
       "faq": "Czas trwania: ok. 8 godzin. Przewodnik w języku angielskim i hiszpańskim.\n\nOgraniczenia: osoby w sandałach, szortach lub krótkich rękawach nie zostaną wpuszczone ze względu na niskie temperatury wieczorem. Dzieci poniżej 8 lat nie mogą brać udziału w tej nocnej wycieczce.\n\nZe względu na przejazd kolejką linową obowiązuje zakaz wstępu dla kobiet w ciąży, osób z chorobami krążenia i z ograniczoną mobilnością. Zwierzęta są niedozwolone."
     },
     "101": {
-      "name": "Lot helikopterem Helidream"
+      "name": "Lot helikopterem Helidream",
+      "desc": "Widokowe loty helikopterem Helidream nad wulkanami, klifami i wybrzeżem Teneryfy z doświadczonymi pilotami — niezapomniany sposób na poznanie i sfotografowanie wyspy z lotu ptaka.",
+      "faq": "Loty codziennie pon.–niedz. zgodnie z harmonogramem. Start i lądowanie: Adeje Heliport (C/Charfa Pol. Ind. Las Torres, Adeje).\n\nUwaga: osoby ważące powyżej 110 kg ze względów wyważenia muszą wykupić dodatkowe sąsiednie miejsce (1,5 biletu). Cena dla dzieci jest taka sama jak dla dorosłych; zabierz lekką kurtkę."
     },
     "111": {
-      "name": "Tylko dla dorosłych: katamaran Abrazo"
+      "name": "Tylko dla dorosłych: katamaran Abrazo",
+      "desc": "Kameralny rejs żaglowcem Abrazo wyłącznie dla dorosłych (maks. 12 osób) po chronionym rezerwacie wielorybów, delfinów i żółwi morskich.\n\nDzięki podwodnemu mikrofonowi posłuchasz śpiewu wielorybów, zrelaksujesz się na leżakach dziobowych i wykąpiesz w malowniczej zatoce.",
+      "faq": "Wypłynięcie: Puerto Colón, pomost 6. Maks. 9 osób w rejsie grupowym (min. 6), do 11 w czarterze prywatnym.\n\nW cenie: kanapki, świeże owoce, piwo, woda i napoje. Rejsy 3-godzinne (10:15, 13:30) w pon., wt., śr., sob., niedz.; 6-godzinny (10:15) w czwartki. Certyfikat Blue Flag."
     },
     "116": {
-      "name": "Quady Quad Squad Tenerife"
+      "name": "Quady Quad Squad Tenerife",
+      "desc": "Bezpieczne i pełne przygód wyprawy quadami na południu Teneryfy (Arona) z doświadczonymi przewodnikami Quad Squad Tenerife. Trasy dopasowane do każdego poziomu — zarówno dla rodzin (dzieci od 7 lat jako pasażerowie) i par, jak i zaawansowanych kierowców.",
+      "faq": "Wymagania: prawo jazdy, kurtka i zakryte buty. Pasażerowie: minimum 7 lat i 120 cm wzrostu. Maksymalna waga na jednego quada: 180 kg."
     },
     "127": {
-      "name": "Mr. Bike — wypożyczalnia rowerów"
+      "name": "Mr. Bike — wypożyczalnia rowerów",
+      "desc": "Wypożyczalnia rowerów miejskich, trekkingowych, górskich, szosowych i dziecięcych z bezpłatnym dowozem do hotelu lub apartamentu w Los Cristianos, Las Américas i La Caleta. Dostępne foteliki, koszyki, zamki, pompki i zestawy naprawcze; przy wynajmie 1-dniowym nie jest wymagana kaucja.",
+      "faq": "Dostawa poza Los Cristianos, Las Américas i La Caleta: dopłata €10. Opcje dodatkowe: wózek dziecięcy €6/dzień, fotelik rowerowy €3/dzień."
     },
     "134": {
       "name": "Obserwatorium Teide",
@@ -170,13 +196,19 @@
       "faq": "Przewodnik Starlight: po angielsku lub hiszpańsku. Opcja VIP Private Tour obejmuje prywatną grupę do 4 osób (maks. 8 za dopłatą).\n\nOgraniczenia: obowiązkowe zakryte obuwie i ciepłe ubranie (sandały, szorty i krótkie rękawy nie są akceptowane). Dzieci poniżej 8 lat nie są przyjmowane na program wieczorny i nocny. Niezalecane dla osób z problemami kardiologicznymi, oddechowymi lub trudnościami w poruszaniu się."
     },
     "139": {
-      "name": "Plaże i targi południa"
+      "name": "Plaże i targi południa",
+      "desc": "Spokojny dzień na południu Teneryfy w nadmorskim Los Cristianos: czas wolny na plażowanie na Playa de Las Vistas lub Playa de Los Cristianos, zakupy oraz wizytę na lokalnym targu (wtorek i niedziela).",
+      "faq": "Autokar zatrzymuje się przy hotelu Sol Arona Tenerife. Targi: Los Cristianos (niedziela), Costa Adeje (czwartek i sobota).\n\nSkładany wózek inwalidzki można umieścić w luku bagażowym."
     },
     "155": {
-      "name": "Diving Atlantis: próbne nurkowanie"
+      "name": "Diving Atlantis: próbne nurkowanie",
+      "desc": "Szkoła nurkowania Diving Atlantis (Los Cristianos, od 2013 r.) organizuje próbne nurkowania i wyprawy dla certyfikowanych nurków z brzegu oraz łodzi, a także treningi w basenach (1,2–3,5 m) dla początkujących i dzieci.",
+      "faq": "Wypłynięcia z portu Las Galletas. Instruktorzy mówią po polsku, angielsku, rosyjsku, hiszpańsku, niemiecku i francusku.\n\nTransport płatny na miejscu w busie: €4/os. z południa (Costa Adeje, Las Américas, Los Cristianos, Golf del Sur i in.) lub €15/auto z El Médano i Puerto Santiago."
     },
     "167": {
-      "name": "Flamenco w Casa Ábaco"
+      "name": "Flamenco w Casa Ábaco",
+      "desc": "Pokaz hiszpańskiego tańca i tablao flamenco w zabytkowej, XVIII-wiecznej kanaryjskiej rezydencji Casa Ábaco w sercu Puerto de la Cruz. Ogrody, kwiatowe dekoracje i koktajle tworzą wyjątkową scenerię. Dostępna strefa VIP z lampką szampana przy samej scenie.",
+      "faq": "Przybycie gości: 20:00, początek pokazu ok. 20:30, zakończenie ok. 22:30."
     },
     "168": {
       "name": "Bilet do dwóch parków (Twin Ticket)",
@@ -184,28 +216,42 @@
       "faq": "Godziny otwarcia:\n— Loro Parque: 08:30–18:45 codziennie przez cały rok.\n— Siam Park: 10:00–18:00 (maj–październik) oraz 10:00–17:00 (listopad–kwiecień).\n\nUwaga: system Twin Ticket wykorzystuje przy wejściu weryfikację odcisku palca.\n\nTransport: bezpłatny autobus do Siam Park kursuje co 30 minut z głównych przystanków w Costa Adeje, Los Cristianos i Las Américas. Do Loro Parque dostępny jest płatny transfer z południa lub bezpłatny pociąg w Puerto de la Cruz."
     },
     "169": {
-      "name": "Bilet do dwóch parków"
+      "name": "Bilet do dwóch parków",
+      "desc": "Bilet łączony do dwóch parków na południu Teneryfy: parku dzikich zwierząt Jungle Park (słynne pokazy ptaków drapieżnych i egzotycznych) oraz parku wodnego i delfinarium Aqualand w Costa Adeje.",
+      "faq": "Jungle Park: 10:00–17:30 (wstęp do 16:30); pokazy ptaków egzotycznych 11:00 i 14:30, drapieżnych 12:00 i 16:00, lwów morskich 13:45 i 15:15.\nAqualand: 10:00–17:00 (IX–VI) / 10:00–18:00 (VII–VIII); pokazy delfinów o 15:30 (latem także 12:45)."
     },
     "175": {
-      "name": "Plantacja bananów: wycieczka"
+      "name": "Plantacja bananów: wycieczka",
+      "desc": "Wizyta na największej szklarniowej plantacji bananów na Teneryfie — Finca Las Margaritas w Las Galletas (działającej od 1977 r.). Poznasz tajniki uprawy kanaryjskich bananów odmiany Dwarf Cavendish oraz owoców mango, papai i awokado.",
+      "faq": "Lokalizacja: Finca Las Margaritas, Las Galletas. Godziny: wt., śr., czw. i sob. 09:30–13:00 (lipiec–sierpień 09:00–12:30), zamknięte w pon. i pt. Zwiedzanie z przewodnikiem (EN/ES/FR) we wtorki i czwartki."
     },
     "180": {
-      "name": "Wędkarstwo morskie Raggie"
+      "name": "Wędkarstwo morskie Raggie",
+      "desc": "Wędkarstwo denne z łodzi Raggie na krystalicznych wodach południa Teneryfy pod okiem doświadczonego kapitana. W cenie specjalistyczne wędki, kołowrotki i przynęty do połowu graników, lucjanów czy muren — dla początkujących i zaawansowanych.",
+      "faq": "Miejsce wypłynięcia: port Puerto Colón."
     },
     "186": {
-      "name": "Jeep safari do Maski"
+      "name": "Jeep safari do Maski",
+      "desc": "Jeep safari 4x4 z Puerto de la Cruz do górskiej wioski Masca, odbudowanego po erupcji wulkanu miasteczka Garachico, Icod de los Vinos z tysiącletnim drzewem smoczym oraz Santiago del Teide. W trakcie wycieczki postój na lunch w restauracji w El Tanque.",
+      "faq": "Jeden kierowca na auto, grupy do 8 osób w jeepie. Obiad nie jest wliczony w cenę. Zabierz wodę, wygodne i ciepłe ubranie, zakryte buty i krem z filtrem. Bezpłatny odbiór z północy wyspy; ubezpieczenie OC w cenie."
     },
     "189": {
-      "name": "Atlantic Moto — wypożyczalnia motocykli"
+      "name": "Atlantic Moto — wypożyczalnia motocykli",
+      "desc": "Wynajem motocykli na Teneryfie (umowa na 24h): w cenie ubezpieczenie, kask, blokada, nielimitowany przebieg, podatek 13,5% oraz bezpłatna dostawa i odbiór.\n\nWymagane prawo jazdy kat. B od min. 3 lat (dla 125 cm³) lub kat. A (pow. 125 cm³). Kaucja zwrotna za motocykl: €200."
     },
     "200": {
-      "name": "Safari buggy na Teneryfie"
+      "name": "Safari buggy na Teneryfie",
+      "desc": "Safari nowymi buggy Arctic Cat 700CC ze startem z ekologicznej farmy. Pod opieką przewodników przejedziesz trasą asfaltową i terenową aż ku wulkanicznym punktom widokowym w towarzystwie fotografa, a na koniec spróbujesz domowych serów i lokalnego wina."
     },
     "215": {
-      "name": "Ośrodek jeździecki Xanadú"
+      "name": "Ośrodek jeździecki Xanadú",
+      "desc": "Ośrodek jeździecki Xanadú zaprasza na przejażdżki konne po terenach wiejskich i wybrzeżu oraz przejazdy bryczką. Na miejscu działają również dwie restauracje kuchni kanaryjskiej.",
+      "faq": "Ze względów bezpieczeństwa i dobrostanu zwierząt: minimalny wiek 6 lat, maks. waga 95 kg.\n\nTransport z południa (Callao Salvaje – El Médano): €10 w obie strony dla maks. 7 osób z jednego miejsca odbioru (nie kursuje w weekendy)."
     },
     "216": {
-      "name": "Smaki i wina Teneryfy"
+      "name": "Smaki i wina Teneryfy",
+      "desc": "Półdniowa wycieczka kulinarna po południu Teneryfy: wizyta na plantacji bananów z degustacją lokalnych produktów, malownicza droga górska w stronę Vilaflor oraz degustacja win z kanaryjskimi przekąskami w winnicy Lagar de Chasna.",
+      "faq": "W cenie: klimatyzowany autokar, przewodnik, zwiedzanie plantacji bananów i winnicy, degustacja win i specjałów.\n\nStart ok. 08:00, czas trwania 4–5 godzin. Alergie i dietę wegetariańską zgłoś przy rezerwacji. Składany wózek mieści się w luku bagażowym."
     },
     "222": {
       "name": "Teide nocą",
@@ -213,7 +259,9 @@
       "faq": "W cenie: trzydaniowa kolacja oraz anglojęzyczny przewodnik (dostępne także terminy z językiem niemieckim, francuskim i niderlandzkim).\n\nZalecenia: obowiązkowo ciepłe ubranie i wygodne buty.\n\nDni wyjazdów (język angielski): strefa Los Gigantes – Los Cristianos (wt., czw., pt., niedz.), Golf del Sur / Costa Adeje (pt.), Puerto de la Cruz (śr., pt.).\n\nDostępność: składany wózek inwalidzki można umieścić w luku bagażowym."
     },
     "240": {
-      "name": "Wejście na szczyt Teide + kolejka linowa"
+      "name": "Wejście na szczyt Teide + kolejka linowa",
+      "desc": "Piesza wyprawa na najwyższy szczyt Hiszpanii — wulkan Teide (3 718 m n.p.m.) z oficjalnym przewodnikiem oraz biletami na kolejkę linową w obie strony. Od górnej stacji szlak prowadzi przez ok. godzinę aż na krawędź krateru z panoramą na La Gomerę, El Hierro, La Palmę i Gran Canarię.",
+      "faq": "W cenie: specjalne pozwolenie Parku Narodowego na wejście na krater, kolejka linowa tam i z powrotem, przewodnik (EN lub ES), opcjonalny transfer. Nie wliczone: wyżywienie.\n\nObowiązkowy dowód osobisty lub paszport przy wejściu na szlak oraz obuwie sportowe/trekkingowe. Zakaz wstępu dla dzieci poniżej 6 lat, kobiet w ciąży oraz osób z chorobami krążenia lub ograniczoną mobilnością."
     },
     "245": {
       "name": "Wycieczka na Teide + kolejka linowa",
@@ -221,40 +269,64 @@
       "faq": "W cenie: bilet na kolejkę linową Teide w górę i w dół, cyfrowy audioprzewodnik Teide Legend (iOS/Android, dostępny m.in. po polsku), oficjalny przewodnik (EN/ES/DE/FR/IT/NL), transport z północy lub południa, wystawa „Nauka i Legenda”.\n\nNie wliczone w cenę: wyżywienie oraz zezwolenie na piesze wejście na sam szczyt krateru.\n\nOgraniczenia: obowiązkowe obuwie sportowe lub trekkingowe. Zakaz wjazdu dla dzieci poniżej 3 lat, kobiet w ciąży, osób z chorobami krążenia oraz z niepełnosprawnością ruchową. Pobyt na górnej stacji trwa do 1 godziny."
     },
     "264": {
-      "name": "Paralotnie Brisa Paragliding Tenerife"
+      "name": "Paralotnie Brisa Paragliding Tenerife",
+      "desc": "Spełnij marzenie o lataniu i przeżyj podniebną przygodę w tandemie z Brisa Paragliding Tenerife nad górami i wybrzeżem Costa Adeje. Piloci z ponad 20-letnim doświadczeniem dbają o pełne bezpieczeństwo i niezapomniane widoki.",
+      "faq": "W cenie: transfer z rejonu Los Cristianos do Playa Paraíso. Opcjonalnie (dodatkowo płatne): zdjęcia i wideo GoPro.\n\nWymagania: waga 20–90 kg, wiek 8–70 lat. Czas lotu ok. 20 min (cała wyprawa ok. 2 godz.), zależnie od warunków pogodowych. Zalecane ciepłe ubranie i buty sportowe."
     },
     "270": {
-      "name": "White Tenerife: ekokatamaran"
+      "name": "White Tenerife: ekokatamaran",
+      "desc": "Ekokatamaran White Paradise (członek World Cetacean Alliance z certyfikatem Blue Flag) zaprasza na zrównoważone rejsy u południowych wybrzeży Teneryfy. Podwodny system audio pozwala nie tylko obserwować, ale i słuchać wielorybów oraz delfinów.\n\n— Rejs 5-godzinny: klify Los Gigantes i zatoka Masca, paella, napoje bez limitu i kąpiel.\n— Rejs 3-godzinny: obserwacja waleni, kanapki, napoje i czas na snorkeling.",
+      "faq": "Wypłynięcie: Marina Puerto Colón, pomost 8 (Costa Adeje). Statek posiada certyfikat Błękitnej Flagi."
     },
     "273": {
-      "name": "Gokarty Las Américas"
+      "name": "Gokarty Las Américas",
+      "desc": "Sprawdź swoje umiejętności kierowcy na nowoczesnym torze kartingowym Karting Las Américas — zaledwie 4 minuty od głównych kurortów południa Teneryfy. Gokarty dla dorosłych i dzieci oraz taras widokowy z barem (pizza, przekąski, napoje).",
+      "faq": "Minimalny wzrost na gokart junior: 125 cm. Przy dojeździe taksówką okaż paragon w barze, aby odebrać rabat na jedzenie i napoje. Dostępne rezerwacje na imprezy prywatne."
     },
     "281": {
-      "name": "Obserwacje astronomiczne"
+      "name": "Obserwacje astronomiczne",
+      "desc": "Profesjonalna obserwacja gwiazd na Teide (2 536 m n.p.m., przy dolnej stacji kolejki linowej) za pomocą zaawansowanych teleskopów dalekiego zasięgu pod jednym z najczystszych nieb na świecie.",
+      "faq": "Godzina rozpoczęcia zależy od zachodu słońca i pory roku; należy przybyć 20 min wcześniej. Przewodnicy z certyfikatem StarLight. Wymagany wydrukowany voucher, ciepłe ubranie, wygodne buty i woda."
     },
     "283": {
-      "name": "Czarter jachtów Tenerife Sailing Charters"
+      "name": "Czarter jachtów Tenerife Sailing Charters",
+      "desc": "Rejsy jachtami i żaglówkami Tenerife Sailing Charters w kameralnych grupach do 12 pasażerów. Obserwacja wielorybów i delfinów, przekąski z napojami na pokładzie oraz snorkeling w ustronnej zatoce z żółwiami.",
+      "faq": "Adres: Puerto Colón, pomost 7 (stawić się 15 min przed rejsem). Bezpłatny odbiór z hoteli na południu. Rejsy współdzielone codziennie na żaglówkach (09:45, 13:00; 9–11 os.) i jachcie Blue Boy (10:30, 13:30; 12 os.). Czartery 4h i 6h obejmują obiad. Certyfikat Blue Flag."
     },
     "284": {
-      "name": "Kolacja z pokazem Scandal"
+      "name": "Kolacja z pokazem Scandal",
+      "desc": "Scandal Dinner Show w Costa Adeje to ekstrawagancki, zmysłowy spektakl kabaretowy 16+ łączący muzykę, taniec i wykwintną kolację przygotowaną przez mistrzów kuchni (dostępne także opcje z samym drinkiem).",
+      "faq": "Każdy piątek i sobota. Rejestracja 20:00, otwarcie drzwi 20:15, show 20:30–22:45.\n\nDress code: elegancki strój wieczorowy (obowiązkowe długie spodnie). Wiek min. 16 lat. Dostęp dla wózków inwalidzkich. Zakaz fotografowania i filmowania. Alergie i menu wegetariańskie prosimy zgłaszać min. 24h przed pokazem."
     },
     "301": {
-      "name": "Wycieczka na Gran Canarię"
+      "name": "Wycieczka na Gran Canarię",
+      "desc": "Jednodniowa wycieczka na Gran Canarię szybkim promem Fred. Olsen Express. W programie: spacer po zabytkowej dzielnicy Vegueta w Las Palmas, nowoczesne oceanarium Poema del Mar z największą zakrzywioną szybą świata (350 gatunków) oraz zwiedzanie destylarni rumu Arehucas z degustacją.",
+      "faq": "Czas trwania: ok. 10 godzin (przeprawa promem ok. 1 godz. 20 min). Języki: angielski, niemiecki, hiszpański.\n\nWAŻNE: obowiązkowy dowód osobisty lub paszport przy wejściu na prom. Składany wózek mieści się w luku bagażowym."
     },
     "303": {
-      "name": "Wejście VIP na szczyt Teide pieszo"
+      "name": "Wejście VIP na szczyt Teide pieszo",
+      "desc": "Prywatne wejście piesze na szczyt wulkanu Teide (3 718 m n.p.m.) z własnym przewodnikiem. Trasa startuje z Montaña Blanca (2 320 m), prowadzi obok schroniska Altavista (3 260 m) i górnej stacji kolejki (3 550 m) aż na sam krater Teide z panoramą Wysp Kanaryjskich.",
+      "faq": "W cenie: pozwolenie na wejście do krateru oraz bilet na kolejkę. Cena za prywatną grupę 2 osób (maks. 8 za dopłatą).\n\nWymagany dowód osobisty/paszport i obuwie górskie (zakaz klapek). Zakaz wstępu dla dzieci poniżej 14 lat, kobiet w ciąży oraz osób z chorobami krążenia lub ograniczoną mobilnością."
     },
     "306": {
-      "name": "Wypożyczalnia rowerów na Teneryfie"
+      "name": "Wypożyczalnia rowerów na Teneryfie",
+      "desc": "Wypożyczalnia wysokiej klasy rowerów elektrycznych (miejskich i górskich z silnikami Bosch) z szybką, bezpłatną dostawą do hotelu lub apartamentu. W cenie kask, zamek, serwis i odbiór.",
+      "faq": "W cenie: rower, dostawa i odbiór, kask, zapięcie i pomoc techniczna. Bezpłatna dostawa w Las Américas, Los Cristianos i Costa Adeje (w Golf del Sur i Los Gigantes przy zamówieniu powyżej €100). Niepełnoletni pod opieką dorosłych."
     },
     "310": {
-      "name": "Nocne niebo Teneryfy"
+      "name": "Nocne niebo Teneryfy",
+      "desc": "Nocne obserwacje nieba w Parku Narodowym Teide z Night Skies Tenerife — pokazy z użyciem laserów, dużych teleskopów i pełnych humoru opowieści doświadczonych astronomów dla dzieci i dorosłych.",
+      "faq": "Wycieczka prowadzona w języku angielskim.\n\nDostępność: odpowiednia dla osób o ograniczonej mobilności potrafiących samodzielnie wsiąść do autokaru; składany wózek mieści się w luku bagażowym."
     },
     "314": {
-      "name": "Muzeum Artlandya"
+      "name": "Muzeum Artlandya",
+      "desc": "Muzeum Sztuki Lalek i Misiów Artlandya w malowniczej posiadłości w Icod de los Vinos: międzynarodowa kolekcja artystycznych lalek i misiów, własne studio szkła, tropikalny ogród z widokiem na Teide i ocean oraz taras kawiarni.",
+      "faq": "Godziny otwarcia: 12:00–18:00."
     },
     "321": {
-      "name": "Pokaz flamenco w Sala Coliseo"
+      "name": "Pokaz flamenco w Sala Coliseo",
+      "desc": "Spektakl tańca hiszpańskiego i flamenco „Pasión” w reżyserii Evy Rodríguez w sali Sala Coliseo. Pierwsza część to klasyczny taniec hiszpański, a druga — żywiołowe flamenco ze śpiewem i gitarą na żywo.",
+      "faq": "Lokalizacja: Coliseum, Aldea Blanca (San Miguel, przy zamku). Czas trwania: 1 godz. 30 min (dwie części)."
     },
     "326": {
       "name": "La Gomera",
@@ -262,10 +334,14 @@
       "faq": "Start: ok. 08:00. Czas trwania: ok. 10 godzin.\n\nWAŻNE: przy wejściu na prom każdy pasażer musi okazać ważny dowód osobisty lub paszport (brak dokumentu uniemożliwi wejście na pokład).\n\nProsimy o zgłoszenie alergii i preferencji żywieniowych (np. menu wegetariańskie) podczas rezerwacji.\n\nDostępność: składany wózek można umieścić w luku bagażowym autokaru."
     },
     "328": {
-      "name": "Park smoczego drzewa"
+      "name": "Park smoczego drzewa",
+      "desc": "Park Smoczego Drzewa (Parque del Drago) w Icod de los Vinos — pierwszy na Kanarach park rodzimej flory z ogrodem ziół leczniczych, tradycyjną mielerzą i główną atrakcją: tysiącletnim Drzewem Smoczym Drago Milenario (pomnik narodowy od 1917 r.).",
+      "faq": "Czas zwiedzania: ok. 45 min. Otwarte: zimą 08:00–19:30, latem 09:00–21:00. Dzieci poniżej 8 lat wchodzą bezpłatnie."
     },
     "330": {
-      "name": "Park morski w Santa Cruz"
+      "name": "Park morski w Santa Cruz",
+      "desc": "Park Morski im. Césara Manrique w Santa Cruz de Tenerife — nadmorski kompleks o powierzchni 22 000 m² z 3 basenami ze słoną wodą, wulkanicznymi skałami, restauracjami, leżakami i widokiem na Audytorium oraz ocean.",
+      "faq": "Czynne codziennie pon.–niedz.: latem 10:00–19:00, zimą 10:00–18:00."
     },
     "340": {
       "name": "Teide (pół dnia)",
@@ -273,76 +349,124 @@
       "faq": "W cenie: transport klimatyzowanym autokarem, opieka i komentarz przewodnika.\n\nNie wliczone w cenę: wyżywienie, bilet na kolejkę linową na Teide.\n\nCzas trwania: około 4–5 godzin.\n\nWażne informacje: wycieczka rozpoczyna się po zebraniu wszystkich uczestników. Odbiór odbywa się w punkcie najbliższym Twojego hotelu; możliwa jest przesiadka między autokarami. Program nie przewiduje przerwy obiadowej, dlatego warto zabrać przekąskę i wodę. Wycieczka nie obejmuje wjazdu kolejką linową na Teide. Trasa i godziny mogą ulec zmianie z powodu warunków pogodowych lub przyczyn niezależnych od organizatora.\n\nDostępność: atrakcja jest dostępna dla osób o ograniczonej mobilności, o ile mogą samodzielnie wsiąść do autokaru. Na części przystanków teren może być nierówny lub pochyły. Składany wózek inwalidzki można umieścić w luku bagażowym autokaru."
     },
     "347": {
-      "name": "Pokaz flamenco Olé"
+      "name": "Pokaz flamenco Olé",
+      "desc": "Olé Flamenco Show — autorski spektakl tancerza i choreografa Frana Chafino w sali Las Olas Showroom hotelu GF Victoria (Costa Adeje). Podróż od klasycznego tańca hiszpańskiego aż po najczystsze flamenco.",
+      "faq": "Lokalizacja: Hotel GF Victoria, Costa Adeje. W każdy czwartek: wejście 20:30, start pokazu 21:00. Zakaz fotografowania i filmowania. Sala dostępna dla wózków inwalidzkich."
     },
     "359": {
-      "name": "Dom Wina (Casa del Vino)"
+      "name": "Dom Wina (Casa del Vino)",
+      "desc": "Dom Wina (La Casa del Vino) w XVII-wiecznej kanaryjskiej posiadłości Finca La Baranda w El Sauzal z widokiem na Teide i ocean. Muzeum winiarstwa, ogród lokalnych szczepów winorośli, degustacje win oraz sklep z lokalnymi produktami.",
+      "faq": "Lokalizacja: Calle San Simón, 49, El Sauzal. Czynne: wt.–sob. 10:00–20:00; niedziele i święta 10:00–18:00."
     },
     "362": {
-      "name": "Impreza przy basenie Utopía"
+      "name": "Impreza przy basenie Utopía",
+      "desc": "Impreza przy basenie Utopía Pool Party w Cielo Skybar w Monkey Beach Club (Playa de Las Américas) przy muzyce House, RnB, Hip-Hop, DnB, EDM i Reggaeton.",
+      "faq": "Godziny: 12:00–18:00. Wejście na teren imprezy możliwe najpóźniej do 14:00 (później wejściówka przepada bez zwrotu). Wstęp wyłącznie od 18 lat."
     },
     "403": {
-      "name": "La Gomera VIP"
+      "name": "La Gomera VIP",
+      "desc": "Ekskluzywna wycieczka VIP na La Gomerę w małej grupie do 18 osób komfortowym minibusem Mercedes klasy V z oficjalnym przewodnikiem. W programie: San Sebastián, punkty widokowe Roque de Agando i Valle Gran Rey, lasy wawrzynowe Parku Garajonay, wioska garncarska El Cercado, język gwizdany Silbo Gomero i lokalne specjały.",
+      "faq": "Grupa VIP maks. 18 osób (Mercedes V-Class), oficjalny przewodnik. Powrót promem z La Gomery o 17:00.\n\nWAŻNE: obowiązkowy dowód osobisty lub paszport przy wejściu na prom. Składany wózek mieści się w luku bagażowym."
     },
     "416": {
-      "name": "Winnica Bodegas Ferrera"
+      "name": "Winnica Bodegas Ferrera",
+      "desc": "Magiczna ekologiczna winnica Bodegas Ferrera położona na wysokości 1 000 m n.p.m. w Arafo: spacer po winnicach o zachodzie słońca lub nocą połączony z degustacją win organicznych i kanaryjskich przekąsek.",
+      "faq": "Lokalizacja: Arafo. Minimalny wiek uczestników: 10 lat (dla niepełnoletnich wino zastępowane jest napojami bezalkoholowymi)."
     },
     "427": {
-      "name": "Przygoda Silent Disco"
+      "name": "Przygoda Silent Disco",
+      "desc": "Silent Disco Adventure Tour na południu Teneryfy — godzinny spacer pełen śmiechu, tańca i śpiewu ulicami i promenadą w bezprzewodowych słuchawkach z animatorami.",
+      "faq": "Zalecany wiek: 8–80 lat (niepełnoletni pod opieką rodzica lub opiekuna). Prowadzone wyłącznie w języku angielskim."
     },
     "432": {
-      "name": "Historia: ewolucja muzyki"
+      "name": "Historia: ewolucja muzyki",
+      "desc": "Widowiskowe show muzyczno-taneczne „History: The Evolution of Music” w Auditorio Pirámide de Arona z udziałem 30 artystów z 15 krajów: muzyka na żywo, akrobatyka i największe przeboje od Mozarta po The Beatles, Queen, ABBĘ i Michaela Jacksona.",
+      "faq": "W każdą sobotę w Auditorio Pirámide de Arona. Otwarcie drzwi: 20:00, początek: 21:00. Czas trwania: 2 godz. 15 min (15 min przerwy). Miejsca nienumerowane (według kolejności przyjścia)."
     },
     "438": {
-      "name": "Serowarnia Montesdeoca"
+      "name": "Serowarnia Montesdeoca",
+      "desc": "Rodzinna serowarnia Quesería Montesdeoca w Tijoco Bajo — laureat ponad 90 nagród wyspowych i międzynarodowych. Poznasz proces tradycyjnej produkcji serów kozich ze świeżego mleka oraz weźmiesz udział w degustacji.",
+      "faq": "Lokalizacja: Tijoco Bajo, południe Teneryfy. Języki: hiszpański i angielski."
     },
     "439": {
-      "name": "Quady Jurassic Quad Tenerife"
+      "name": "Quady Jurassic Quad Tenerife",
+      "desc": "Ekscytująca wyprawa quadami z Jurassic Quad Tenerife ku Parkowi Narodowemu Teide przez tereny wulkaniczne, lasy sosnowe i punkty widokowe na ocean pod opieką doświadczonych instruktorów.",
+      "faq": "W cenie: kaski dla 2 osób, ubezpieczenie OC, paliwo. Języki: ES, EN, FR, DE. Dostępny odbiór z hoteli na południu wyspy. Pasażerowie od 1,20 m wzrostu."
     },
     "440": {
-      "name": "Tuk-tuk Teneryfa"
+      "name": "Tuk-tuk Teneryfa",
+      "desc": "Zwiedzanie południa Teneryfy w 100% elektrycznym tuk-tuku: wygodny i pełen humoru sposób na odkrycie najważniejszych zakątków wybrzeża, historii oraz kultury kanaryjskiej.",
+      "faq": "Miejsce spotkania: przed hotelem Jacaranda, C.C. Fañabé Plaza, Avenida de Bruselas (Costa Adeje). Przy rezerwacji podaj preferowaną godzinę."
     },
     "453": {
-      "name": "Browar TACOA"
+      "name": "Browar TACOA",
+      "desc": "Pierwszy rzemieślniczy browar i restauracja na Wyspach Kanaryjskich — TACOA w El Sauzal. Zwiedzanie browaru z degustacją 4 rodzajów piwa rzemieślniczego (oraz opcjonalnie deską serów kanaryjskich lub obiadem).",
+      "faq": "Lokalizacja: Carretera General del Norte, 122, El Sauzal. Zwiedzanie z przewodnikiem od środy do niedzieli o 13:00. Minimalny wiek: 10 lat."
     },
     "459": {
-      "name": "Wycieczka motocyklowa po Teneryfie"
+      "name": "Wycieczka motocyklowa po Teneryfie",
+      "desc": "Wycieczki motocyklowe po Teneryfie dla posiadaczy prawa jazdy kat. A2: setki kilometrów górskich serpentyn, lasów sosnowych i widoków oceanu z pełnym wsparciem i opieką przewodnika.",
+      "faq": "W cenie: motocykl, paliwo, ubezpieczenie, kask, rękawice, kurtka, interkom, kawa/napój i przewodnik. Wyjazd z Puerto de la Cruz. Obiad nie wliczony. Wymagane prawo jazdy kat. A2, buty trekkingowe i długie spodnie."
     },
     "460": {
-      "name": "Wycieczka motocyklowa po Teneryfie: wynajem"
+      "name": "Wycieczka motocyklowa po Teneryfie: wynajem",
+      "desc": "Wynajem motocykli Moto Tour Tenerife w Puerto de la Cruz: w cenie nielimitowany przebieg, drugi kask gratis, uchwyt na telefon, ładowarka USB, kufer tylny, ubezpieczenie OC oraz całodobowe wsparcie na drodze.",
+      "faq": "Zależnie od dostępności. Odbiór w Puerto de la Cruz. Dostępne motocykle na prawo jazdy kat. A2."
     },
     "468": {
-      "name": "Green Car: wypożyczalnia skuterów"
+      "name": "Green Car: wypożyczalnia skuterów",
+      "desc": "Wypożyczalnia skuterów elektrycznych dla osób potrzebujących wsparcia mobilności na południu Teneryfy (Green Car, ponad 15 lat doświadczenia) z wygodną dostawą i odbiorem bezpośrednio z hotelu.",
+      "faq": "Dostawa i odbiór na życzenie od Golf del Sur do Los Gigantes. Maksymalne obciążenie skutera: 100 kg."
     },
     "477": {
-      "name": "Rezerwat przyrody San Blas"
+      "name": "Rezerwat przyrody San Blas",
+      "desc": "Rezerwat Przyrody San Blas to muzeum pod gołym niebem ze stanowiskami archeologicznymi, dawnymi jaskiniami i unikalnym księżycowym krajobrazem wulkanicznym sprzed ponad 4 mln lat oraz nowoczesnym Centrum Interpretacji z technologią 3D.",
+      "faq": "Lokalizacja: Hotel Barceló Tenerife, Los Abrigos (2. piętro budynku głównego, poniżej recepcji). Zabierz wygodne buty, nakrycie głowy, krem z filtrem i wodę. Niezalecane dla osób o ograniczonej mobilności ze względu na teren."
     },
     "480": {
-      "name": "Teide Exclusive"
+      "name": "Teide Exclusive",
+      "desc": "Kameralna wycieczka „Teide Exclusive” w maksymalnie 6-osobowej grupie luksusowym Mercedesem klasy V na wysokość 2 400 m n.p.m.: Vilaflor, sosna Pino Gordo w parku Corona Forestal, Roques de García i Las Minas de San José.",
+      "faq": "Języki: hiszpański, angielski lub włoski. Maks. 6 osób (Mercedes V-Class). Czas trwania ok. 4 godz., wyjazdy o 09:00 i 13:00. Nieodpowiednie dla osób na wózkach inwalidzkich."
     },
     "481": {
-      "name": "JLD Excursions — wycieczki quadami"
+      "name": "JLD Excursions — wycieczki quadami",
+      "desc": "3-godzinne wyprawy quadami z JLD Excursions (poranne lub o zachodzie słońca) w Parku Narodowym Teide lub wzdłuż dzikiego wybrzeża Teneryfy. Nie jest wymagane wcześniejsze doświadczenie — przed jazdą odbywa się pełny instruktaż.",
+      "faq": "Czas trwania: 3 godziny. Kierowcy poniżej 25 lat muszą posiadać prawo jazdy kat. B od min. 2 lat i okazać fizyczny dokument tożsamości.\n\nMaks. waga na quada: 180 kg (kierowca + pasażer). Pasażerowie od 120 cm wzrostu (~7 lat). Podstawowe ubezpieczenie OC w cenie; wymagane zakryte buty, kurtka i długie spodnie."
     },
     "482": {
-      "name": "Wypożyczalnia hulajnóg Punto Patinete"
+      "name": "Wypożyczalnia hulajnóg Punto Patinete",
+      "desc": "Wypożyczalnia łatwych w prowadzeniu skuterów i hulajnóg elektrycznych Punto Patinete w Los Cristianos i Costa Adeje — wygodny, ekologiczny i ekonomiczny sposób zwiedzania południa Teneryfy.",
+      "faq": "Przy odbiorze wymagana zwrotna kaucja gotówkowa €50."
     },
     "492": {
-      "name": "Wycieczka na Teide"
+      "name": "Wycieczka na Teide",
+      "desc": "Zorganizowana wycieczka grupowa do Parku Narodowego Teide z oficjalnym przewodnikiem oraz wyjazdami z południa, północy i strefy stołecznej (Santa Cruz, Candelaria). Obejmuje centrum dla zwiedzających, wystawę „Nauka i Legenda” oraz audioprzewodnik Teide Legend w 8 językach (w tym po polsku).",
+      "faq": "W cenie: oficjalny przewodnik, transport, cyfrowy audioprzewodnik Teide Legend (iOS/Android, dostępny po polsku) oraz wystawa „Nauka i Legenda”.\n\nNie wliczone: posiłki, bilet na kolejkę linową. Zakaz dużych walizek i zwierząt. Składany wózek mieści się w luku bagażowym."
     },
     "505": {
-      "name": "Los Rápidos"
+      "name": "Los Rápidos",
+      "desc": "Dwugodzinny rejs szybką łodzią Los Rápidos (maks. 12 pasażerów) z portu Los Gigantes: obserwacja wielorybów i delfinów, rejs pod 600-metrowymi klifami Maski i Los Gigantes oraz postój na kąpiel w krystalicznej zatoce.",
+      "faq": "Wypłynięcia: port Los Gigantes. Maks. 12 osób. Minimalny wiek: 3 lata. Rejsy 2-godzinne codziennie o 11:00, 13:00, 15:00 i 17:00."
     },
     "508": {
-      "name": "Masca + Teide VIP"
+      "name": "Masca + Teide VIP",
+      "desc": "Wycieczka VIP 4x4 klimatyzowanym minivanem (maks. 8 osób) po północy Teneryfy: punkt widokowy San Pedro, Garachico, wioska Masca z tradycyjnym lunchem, Park Narodowy Teide (Pico Viejo, Roques de García) i kolonialna La Orotava.",
+      "faq": "W cenie: minivan 4WD maks. 8 os., obiad w lokalnej restauracji, odbiór z hotelu, ubezpieczenie OC, przewodnik (ES, EN, DE, FR)."
     },
     "509": {
-      "name": "La Laguna + Anaga VIP"
+      "name": "La Laguna + Anaga VIP",
+      "desc": "Wycieczka VIP 4x4 (maks. 8 osób) do wpisanej na listę UNESCO La Laguny oraz prastarych lasów wawrzynowych w górach Anaga z obiadem w Tagananie i zwiedzaniem Santa Cruz de Tenerife.",
+      "faq": "W cenie: klimatyzowany minivan 4WD, obiad, odbiór z hotelu, ubezpieczenie OC, komentarz przewodnika (ES, EN, DE, FR, IT, NL)."
     },
     "510": {
-      "name": "Wycieczka dookoła wyspy VIP"
+      "name": "Wycieczka dookoła wyspy VIP",
+      "desc": "Ekskluzywna wycieczka dookoła Teneryfy VIP minivanem 4WD (maks. 8 osób): wioska Masca, odbudowane Garachico, tysiącletnie Drzewo Smocze w Icod, Park Narodowy Teide oraz lunch w restauracji w La Orotavie.",
+      "faq": "W cenie: minivan 4WD maks. 8 os., obiad, odbiór z hotelu, ubezpieczenie OC, przewodnik (ES, EN, DE, FR, IT, NL)."
     },
     "511": {
-      "name": "Wycieczka na La Gomerę VIP"
+      "name": "Wycieczka na La Gomerę VIP",
+      "desc": "Wycieczka VIP na La Gomerę: rejs promem w klasie premium z open-barem jedzenia i napojów, a następnie zwiedzanie wyspy minivanem 4WD (maks. 8 osób): centrum garncarskie, punkty widokowe Vallehermoso i Abrante, Park Garajonay, obiad oraz pokaz języka gwizdanego Silbo Gomero.",
+      "faq": "W cenie: prom klasy premium z open-barem, minivan 4WD, obiad, transport z hotelu, ubezpieczenie, przewodnik (ES, DE, FR). Obowiązkowy paszport/dowód osobisty."
     },
     "512": {
       "name": "Quady Click and Quads",
@@ -350,46 +474,74 @@
       "faq": "Kierowca: ukończone 18 lat i ważne prawo jazdy kategorii B.\nPasażerowie: od 7 lat.\nMaksymalna łączna waga na jednego quada: 175 kg."
     },
     "513": {
-      "name": "Wycieczka na Teide VIP"
+      "name": "Wycieczka na Teide VIP",
+      "desc": "Prywatna, 8-godzinna wycieczka VIP po Parku Narodowym Teide wyłącznie dla Twojej grupy przyjaciół lub rodziny — odkrywanie wulkanów, pól lawy i historii Wysp Kanaryjskich bez pośpiechu.",
+      "faq": "Obiad nie jest wliczony (czas wolny na posiłek). Kolejka linowa zabroniona dla dzieci poniżej 3 lat, kobiet w ciąży oraz osób z chorobami serca lub ograniczoną mobilnością. Do obserwatorium zakaz wstępu dzieci poniżej 8 lat i rowerów."
     },
     "514": {
-      "name": "La Palma z obiadem"
+      "name": "La Palma z obiadem",
+      "desc": "Całodniowa wycieczka na wyspę La Palma („La Isla Bonita”) z obiadem: spacer po zabytkowym centrum Santa Cruz de La Palma, wizyta w pobliżu młodego wulkanu Tajogaite (erupcja z 2021 r.), obiad w lokalnej restauracji oraz sanktuarium Nuestra Señora de las Nieves.",
+      "faq": "W cenie: zestaw obiadowy w restauracji. Obowiązkowy oryginał dowodu osobistego lub paszportu. Zalecane wygodne buty na teren wulkaniczny i bruk. Składany wózek mieści się w luku bagażowym."
     },
     "515": {
-      "name": "Teide nocą VIP"
+      "name": "Teide nocą VIP",
+      "desc": "Kameralna wyprawa VIP „Teide nocą”: zachód słońca w Parku Narodowym Teide oraz prywatne obserwacje nocnego nieba z przewodnikiem Starlight przez profesjonalne teleskopy przy dolnej stacji kolejki (2 356 m n.p.m.) — widać tu 83 z 88 gwiazdozbiorów.",
+      "faq": "Zalecane wygodne, ciepłe ubranie i odpowiednie obuwie. W przypadku problemów zdrowotnych skonsultuj się z lekarzem przed wycieczką."
     },
     "516": {
-      "name": "Wycieczka astronomiczna VIP"
+      "name": "Wycieczka astronomiczna VIP",
+      "desc": "Prywatna wycieczka astronomiczna VIP na Teide: popołudniowe zwiedzanie Obserwatorium Teide z obserwacją Słońca, zachód słońca nad oceanem i wulkanem oraz nocne obserwacje gwiazd, planet i galaktyk przez teleskopy dalekiego zasięgu z prywatnym przewodnikiem Starlight.",
+      "faq": "Przewodnik Starlight: EN lub ES. Pakiet VIP obejmuje grupę prywatną dla 4 osób (opcjonalna dopłata za kolejne osoby). W cenie napój, kanapka (także opcja wegetariańska) i deser.\n\nOgraniczenia: zakryte buty i ciepłe ubranie obowiązkowe; dzieci poniżej 8 lat oraz zwierzęta nie są akceptowane."
     },
     "517": {
-      "name": "Luksusowy jacht Bellini"
+      "name": "Luksusowy jacht Bellini",
+      "desc": "Prywatny czarter luksusowego jachtu Bellini (z portu na południu Teneryfy) — szyte na miarę rejsy do ukrytych zatok z obsługą załogi na najwyższym poziomie, idealne na uroczystości i kameralny wypoczynek.",
+      "faq": "Minimalny czas: 3 godziny. W cenie: bezpłatny transfer, świeże owoce, przekąski gourmet (w tym szynka 5J), open bar (wino, cava, piwo, napoje), Chandon Spritz, paddle surf, snorkeling, GoPro i Polaroid; od 5. godziny paella do wyboru."
     },
     "519": {
-      "name": "Nurkowanie Big Fish Diving"
+      "name": "Nurkowanie Big Fish Diving",
+      "desc": "Centrum nurkowe Big Fish Diving zapewnia bezpieczne nurkowanie z profesjonalnymi instruktorami: pierwsze nurkowania dla początkujących (Introduction / Discover Scuba Diver), kursy PADI Open Water Diver, nurkowania dla osób z licencją oraz snorkeling.",
+      "faq": "Codziennie o 09:00 i 11:00. Dostępne programy dla zupełnie początkujących, certyfikowanych nurków, pełne kursy PADI Open Water oraz snorkeling w masce i płetwach."
     },
     "534": {
-      "name": "Loro Parque: wycieczka Diamond"
+      "name": "Loro Parque: wycieczka Diamond",
+      "desc": "Ekskluzywny pakiet Loro Parque Diamond Tour: wstęp do parku, 90-minutowe zwiedzanie specjalnych stref z przewodnikiem Loro Explore, zarezerwowane miejsca VIP na pokazach (orki, delfiny, lwy morskie) oraz obiad w restauracji Brunellis Steakhouse z widokiem na ocean.",
+      "faq": "Języki: EN, ES. Rezerwacja min. 48 godz. wcześniej; przybycie o 09:30. Obiad w Brunellis między 13:00 a 15:30 (sałatka, urugwajski antrykot 300 g lub menu dziecięce, sernik i napój; dzieci 3–5 lat płacą na miejscu)."
     },
     "535": {
-      "name": "Loro Parque: wstęp i obiad w Brunellis"
+      "name": "Loro Parque: wstęp i obiad w Brunellis",
+      "desc": "Kompletny pakiet łączący całodniową wizytę w jednym z najlepszych ogrodów zoologicznych świata — Loro Parque — oraz pyszny obiad w renomowanej restauracji Brunellis Steakhouse z widokiem na Ocean Atlantycki.",
+      "faq": "Godziny parku: 09:30–17:30. Obiad w Brunellis: 13:00–15:30. Pokazy (po 20 min): lwy morskie (09:45, 10:45, 13:45, 14:45), papugi (10:25, 12:30, 14:30, 15:30, 16:45), delfiny (11:00, 13:00, 16:15), orki (11:55, 15:15)."
     },
     "536": {
-      "name": "Loro Parque: bilet all inclusive"
+      "name": "Loro Parque: bilet all inclusive",
+      "desc": "Bilet All Inclusive do Loro Parque dla pełnego komfortu VIP: wstęp, oprowadzanie Loro Explore, zarezerwowane miejsca na pokazach, oficjalna czapka w prezencie oraz nielimitowane posiłki i napoje w wybranych punktach gastronomicznych parku.",
+      "faq": "Rezerwacja min. 48 godz. wcześniej. Nie obejmuje czekoladek, koktajli, wybranych alkoholi oraz zakupów na Gambian Market i w sklepach z pamiątkami."
     },
     "537": {
-      "name": "Siam Park: kabina VIP"
+      "name": "Siam Park: kabina VIP",
+      "desc": "Prywatna kabina VIP w Siam Park: wydzielona strefa z leżakami, cieniem, lodówką, sejfem, ręcznikami, obsługą dedykowanego gospodarza, pełnym menu gourmet z napojami (również alkoholowymi) serwowanym do kabiny oraz nielimitowanym FastPassem bez kolejek.",
+      "faq": "Czynne 10:00–18:00. Liczba kabin jest ograniczona — wymagana wcześniejsza rezerwacja. Zabierz strój kąpielowy, buty antypoślizgowe i krem z filtrem."
     },
     "538": {
-      "name": "Siam Park: bilet all inclusive"
+      "name": "Siam Park: bilet all inclusive",
+      "desc": "Bilet All Inclusive do Siam Park gwarantujący zabawę bez zmartwień: wstęp do najlepszego parku wodnego świata, nielimitowany FastPass (z wyjątkiem Tower of Power), wyżywienie i napoje przez cały dzień (poza Floating Market), szafka oraz ręcznik.",
+      "faq": "Godziny otwarcia: zazwyczaj 10:00–18:00. Część zjeżdżalni ma ograniczenia wzrostu/wieku. Park posiada strefy dostosowane dla osób z ograniczoną mobilnością."
     },
     "539": {
-      "name": "Siam Park: domek VIP"
+      "name": "Siam Park: domek VIP",
+      "desc": "Domek VIP (Casa VIP) w Siam Park: prywatna strefa z leżakami, parasolami i serwisem napojów, wyborem menu gourmet lub bufetu, opieką gospodarza oraz priorytetowym wejściem bez kolejek na kultowe zjeżdżalnie The Dragon, Singha i Mekong Rapids.",
+      "faq": "Wymagana wcześniejsza rezerwacja (ograniczona dostępność). Zabierz strój kąpielowy, buty antypoślizgowe, krem z filtrem i potwierdzenie rezerwacji."
     },
     "540": {
-      "name": "Siam Park: willa VIP"
+      "name": "Siam Park: willa VIP",
+      "desc": "Willa VIP w Siam Park — najwyższy standard prywatności i wygody: priorytetowe wejście bez czekania, prywatna willa z luksusowymi ręcznikami i leżakami, menu gourmet, open bar (alkohole i napoje bezalkoholowe), sejf, dedykowany opiekun grupy oraz nielimitowany FastPass na wszystkie atrakcje.",
+      "faq": "Dostępna 10:00–18:00. Obowiązkowa rezerwacja z wyprzedzeniem. Na wybranych atrakcjach wymagany minimalny wzrost (od 1,20 m)."
     },
     "541": {
-      "name": "Siam Park: Champagne Club"
+      "name": "Siam Park: Champagne Club",
+      "desc": "Siam Park Champagne Club Bed to wyjątkowy pakiet VIP dla par i osób szukających prywatności: dwa bilety wstępu do parku wodnego, prywatne łóżko balijskie w wydzielonej strefie oraz butelka hiszpańskiej cavy.",
+      "faq": "W cenie: 2 bilety wstępu, łóżko balijskie i 1 butelka cavy. Nie wliczone: inne napoje, jedzenie i FastPass. Zakaz wnoszenia własnego jedzenia i napojów; zalecane buty antypoślizgowe."
     },
     "543": {
       "name": "Loro Parque: wstęp i transfer z południa Teneryfy",
@@ -397,58 +549,94 @@
       "faq": "Dni i strefy odbioru:\n— Od Playa Paraíso do Los Gigantes: poniedziałek i środa.\n— Golf del Sur: wtorek i czwartek.\n— El Médano i Costa del Silencio: wtorek.\n\nW cenie: bilet wstępu i transfer autokarem (gwarantowane co najmniej 5 godzin w parku).\n\nPrzedziały wiekowe w autokarze: dzieci 3–11 lat; maluchy 2–3 lata (bilet nieuwzględniony); niemowlęta 0–1 rok."
     },
     "548": {
-      "name": "Rejs łodzią Los Gigantes Blue"
+      "name": "Rejs łodzią Los Gigantes Blue",
+      "desc": "Kameralny rejs łodzią Los Gigantes Blue dla maksymalnie 12 osób wzdłuż najdzikszego wybrzeża Teneryfy — od Los Gigantes do Punta de Teno. Spektakularne klify, jaskinie morskie oraz postój na kąpiel w wąwozie Masca z napojem w cenie.",
+      "faq": "W cenie: rejs z komentarzem audio, napoje, przystanek na kąpiel, kamizelka ratunkowa oraz ubezpieczenie. Dzieci poniżej 3 lat nie mogą uczestniczyć."
     },
     "554": {
-      "name": "Tuk-tuk Santa Cruz de Tenerife"
+      "name": "Tuk-tuk Santa Cruz de Tenerife",
+      "desc": "Zwiedzanie stolicy wyspy Santa Cruz de Tenerife komfortowym tuk-tukiem Tuk Tuk Canarias: główne aleje, zabytki i miejskie historie prezentowane przez wielojęzyczny system audiowizualny.",
+      "faq": "Staw się 10 min przed startem w wyznaczonym punkcie. Osoby poniżej 18 lat pod opieką dorosłych. Maks. 4 osoby na jeden tuk-tuk. Czynne codziennie 10:00–18:00 (do 21:00 na zapytanie)."
     },
     "555": {
-      "name": "Tuk-tuk: Costa Adeje i południe Teneryfy"
+      "name": "Tuk-tuk: Costa Adeje i południe Teneryfy",
+      "desc": "Wycieczki elektrycznym tuk-tukiem po kurortach południa Teneryfy: Costa Adeje, Playa de Las Américas i Los Cristianos wzdłuż promenad i plaż z postojami na zdjęcia oraz systemem audio (trasy 1, 2 lub 3 godziny).",
+      "faq": "Staw się 10 min przed startem. Osoby poniżej 18 lat pod opieką dorosłych. Maks. 4 osoby na jeden tuk-tuk. Czynne codziennie 10:00–18:00 (do 21:00 na zapytanie)."
     },
     "556": {
-      "name": "Tuk-tuk: Puerto de la Cruz i La Orotava"
+      "name": "Tuk-tuk: Puerto de la Cruz i La Orotava",
+      "desc": "Wycieczki elektrycznym tuk-tukiem po północy Teneryfy: Puerto de la Cruz oraz zabytkowa La Orotava z tradycyjnymi balkonami, ogrodami i punktami widokowymi (trasy 1–3 godz. z systemem audiowizualnym).",
+      "faq": "Staw się 10 min przed startem. Osoby poniżej 18 lat pod opieką dorosłych. Maks. 4 osoby na jeden tuk-tuk. Czynne codziennie 10:00–18:00 (do 21:00 na zapytanie)."
     },
     "558": {
-      "name": "Historyczny spacer i szlak bananowy w Guía de Isora"
+      "name": "Historyczny spacer i szlak bananowy w Guía de Isora",
+      "desc": "Półdniowa wycieczka łącząca tradycję i ekologię w Guía de Isora: spacer zabytkowym centrum (Dziedzictwo Kulturowe) oraz wizyta w kanaryjskim gospodarstwie agroekologicznym Serviagroc z opowieścią o uprawie bananów i degustacją świeżych produktów z farmy.",
+      "faq": "W cenie: klimatyzowany autokar, przewodnik, degustacja. Nie wliczone: posiłki. Start ok. 09:00, czas trwania 4–5 godz. Składany wózek mieści się w luku bagażowym."
     },
     "562": {
-      "name": "Rejs z szampanem"
+      "name": "Rejs z szampanem",
+      "desc": "Ekskluzywny rejs z szampanem eleganckim jachtem motorowym Sealine SC29 dla kameralnej grupy (8–10 osób) u wybrzeży południa Teneryfy: profesjonalna załoga, open bar premium, lunch box gourmet oraz przystanek na kąpiel i snorkeling.",
+      "faq": "W cenie: wykwalifikowana załoga, lunch box (kanapka mięsna, rybna, wegetariańska lub wegańska, owoce i deser), open bar (cava, białe wino, piwo, napoje i woda), sprzęt do snorkelingu."
     },
     "563": {
-      "name": "Teneryfa i La Gomera (3 dni)"
+      "name": "Teneryfa i La Gomera (3 dni)",
+      "desc": "Trzydniowy rejs żeglarski między Teneryfą a La Gomerą: przeprawa przez kanał, żegluga pod potężnymi klifami i kotwiczenie w dzikich zatokach niedostępnych od strony lądu oraz czas na zwiedzanie portów wyspy.",
+      "faq": "Czas trwania: 3 dni. Maksymalnie 6 gości + 2 członków załogi. Wymagana zwrotna kaucja zabezpieczająca: €1 000."
     },
     "564": {
-      "name": "Teneryfa, La Gomera i La Palma (5 dni)"
+      "name": "Teneryfa, La Gomera i La Palma (5 dni)",
+      "desc": "Pięciodniowy rejs oceaniczny jachtem z Teneryfy na La Gomerę i La Palmę („La Isla Bonita”): połączenie żeglugi po otwartym oceanie z noclegami w malowniczych portach i zatokach pod jednym z najczystszych nieb na Ziemi.",
+      "faq": "Czas trwania: 5 dni. Noclegi w portach lub osłoniętych zatokach; możliwość bezpłatnej organizacji zakupów prowiantu przed rejsem (koszt jedzenia po stronie gości). Kaucja: €1 000."
     },
     "565": {
-      "name": "Teneryfa, La Gomera, La Palma i El Hierro (7 dni)"
+      "name": "Teneryfa, La Gomera, La Palma i El Hierro (7 dni)",
+      "desc": "Tygodniowy rejs żeglarski po zachodnich Wyspach Kanaryjskich: Teneryfa, La Gomera, La Palma oraz dzika wyspa El Hierro — dni pod żaglami, eksploracja lądu i kotwicowiska w rezerwatach morskich.",
+      "faq": "Czas trwania: 7 dni. Zespół brzegowy i załoga zapewniają rezerwacje portów oraz elastyczne dostosowanie trasy do pogody."
     },
     "566": {
-      "name": "Diving Atlantis: snorkeling"
+      "name": "Diving Atlantis: snorkeling",
+      "desc": "Wycieczka snorkelingowa ze szkołą Diving Atlantis (Los Cristianos) w krystalicznie czystych wodach południa Teneryfy. Ośrodek dysponuje własnymi basenami treningowymi, dzięki czemu zarówno dzieci, jak i dorośli mogą bezpiecznie oswoić się z maską i płetwami przed wyjściem w morze.",
+      "faq": "Wypłynięcia z portu Las Galletas. Instruktorzy mówią po polsku, angielsku, hiszpańsku, rosyjsku, niemiecku i francusku. Transport płatny na miejscu: €4/os. z południa lub €15/auto z El Médano i Puerto Santiago."
     },
     "569": {
-      "name": "Czarter prywatnej motorówki — Capitan Tres"
+      "name": "Czarter prywatnej motorówki — Capitan Tres",
+      "desc": "Prywatny czarter motorówki „Capitan Tres” (200 KM) z portu Puerto Colón dla maksymalnie 8 osób w formule all inclusive: sternik, paliwo, muzyka, bezpłatne napoje i kanapki, przystanki na snorkeling oraz podwodny skuter wodny.",
+      "faq": "Miejsce wypłynięcia: marina Puerto Colón, Costa Adeje. Maks. 8 osób na pokładzie. W cenie: sternik, paliwo, ubezpieczenie, sprzęt do snorkelingu, skuter wodny, kamizelki, muzyka, kanapki i napoje."
     },
     "571": {
-      "name": "Escape room Adventure Hunt"
+      "name": "Escape room Adventure Hunt",
+      "desc": "Plenerowa gra miejska i escape room Adventure Hunt za pośrednictwem aplikacji mobilnej (Android / iPhone): rozwiązuj zagadki, korzystając z pomników, szyldów i ukrytych detali otoczenia we własnym tempie (optymalnie 2–4 osoby).",
+      "faq": "Maks. 6 osób w grupie. Wymagany naładowany smartfon z dostępem do internetu mobilnego dla aplikacji Adventure Hunt, wygodne buty i woda."
     },
     "573": {
-      "name": "Ekofarma Tuno Canarias"
+      "name": "Ekofarma Tuno Canarias",
+      "desc": "90-minutowa wycieczka po ekologicznej farmie Tuno Canarias na południu Teneryfy: spacer wśród plantacji opuncji z widokiem na ocean i góry, wizyta w muzeum etnograficznym, prezentacja uprawy Tinto Fig® i degustacja rzemieślniczych produktów.",
+      "faq": "Czas trwania: ok. 90 min. Dojazd własny (transfer nie jest wliczony). Dla wszystkich grup wiekowych; w cenie oprowadzanie, muzeum, prezentacja i degustacja."
     },
     "577": {
-      "name": "Windward Catch: czarter wędkarski"
+      "name": "Windward Catch: czarter wędkarski",
+      "desc": "Morski czarter Windward Catch z portu Los Cristianos: wybierz emocjonujące wędkarstwo sportowe lub snorkeling pod klifami Maski pod okiem profesjonalnego kapitana z kompletem sprzętu, przekąskami i napojami na pokładzie.",
+      "faq": "Zbiórka o 09:15 w porcie Los Cristianos, wypłynięcie o 09:30 (przybyć 15 min wcześniej). W cenie: kapitan, sprzęt wędkarski/snorkelingowy, ubezpieczenie, woda, napoje i przekąski. Dojazd do portu własny."
     },
     "580": {
-      "name": "SeaTREK: podwodny spacer w hełmie"
+      "name": "SeaTREK: podwodny spacer w hełmie",
+      "desc": "SeaTREK Tenerife — wyjątkowy podwodny spacer po dnie oceanu w specjalnym hełmie umożliwiającym naturalne oddychanie bez aparatu nurkowego. Nie trzeba umieć pływać ani mieć licencji; można nurkować nawet w okularach lub soczewkach (ok. 20 minut pod wodą).",
+      "faq": "Całkowity czas: ok. 1 godz. 30 min (ok. 20 min pod wodą). Minimalny wiek: 8 lat. W cenie: hełm SeaTREK, pianka, buty do wody, instruktor, ubezpieczenie i szafka."
     },
     "581": {
-      "name": "Arona: pokaz muzyki i tradycji kanaryjskich"
+      "name": "Arona: pokaz muzyki i tradycji kanaryjskich",
+      "desc": "Spektakl muzyki i kanaryjskich tradycji „ARONA” w wykonaniu zespołu Compañía Pieles w Auditorio Infanta Leonor (Los Cristianos): muzyka na żywo, dawne pieśni robocze, rytuały i przedmioty codziennego użytku jako instrumenty.",
+      "faq": "Lokalizacja: Av. Juan Carlos I, 20, Arona (Audytorium w Los Cristianos). W każdą środę: otwarcie drzwi 19:30, start 20:30. Widowisko uniwersalne/wielojęzyczne. Klimatyzowana sala dostępna dla wózków inwalidzkich."
     },
     "585": {
-      "name": "Młyn gofio w El Hoyo"
+      "name": "Młyn gofio w El Hoyo",
+      "desc": "Poznaj kanaryjską tradycję kulinarną w XVII-wiecznym młynie Molino de Gofio del Hoyo w centrum La Orotavy. Multimedialne zwiedzanie z audioprzewodnikiem przybliża historię mąki gofio i dawnego młynarstwa (dostępny także Twin Ticket z Domem Balkonów).",
+      "faq": "Czas zwiedzania: 30–90 min. Czynne codziennie 10:00–18:30 (Twin Ticket do 18:00); degustacje pon.–pt. 10:00–18:00. Dzieci 0–5 lat bezpłatnie. Rezerwacja min. 24h wcześniej (72h przy degustacjach)."
     },
     "586": {
-      "name": "Dom Balkonów (Casa de los Balcones)"
+      "name": "Dom Balkonów (Casa de los Balcones)",
+      "desc": "Przenieś się w czasie do XVII wieku w słynnym Domu Balkonów (Casa de los Balcones) w La Orotavie: misternie rzeźbione drewniane balkony, zielony dziedziniec i historia kanaryjskiego rzemiosła opowiedziana przez multimedialny audioprzewodnik.",
+      "faq": "Czas zwiedzania: 30–90 min. Czynne codziennie 09:00–18:30 (Twin Ticket 10:00–18:00; degustacje pon.–pt. 10:00–18:00). Dzieci 0–5 lat bezpłatnie. W cenie audioprzewodnik i bezpłatny parking."
     }
   },
   "events": {

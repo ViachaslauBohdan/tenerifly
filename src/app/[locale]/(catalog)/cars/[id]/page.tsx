@@ -2,6 +2,7 @@ import { SITE_BRAND } from "@/lib/site";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllCarIds, getCarById } from "@/features/cars/api";
+import { carMetaDescription, carPageTitle } from "@/features/cars/lib/carSeo";
 import CarDetailPageClient from "@/features/cars/components/CarDetailPageClient";
 import { LOCALES } from "@/lib/locale";
 import type { Locale } from "@/types/locale";
@@ -58,8 +59,8 @@ export async function generateMetadata({
     const title =
       car.title ||
       `${car.specifications?.make || "Car"} ${car.specifications?.model || ""}`.trim();
-    const description =
-      car.description || "Reliable car for your journey in Tenerife";
+    const pageTitle = carPageTitle(title, locale);
+    const description = carMetaDescription(car, locale);
     const imageUrl = car.images?.[0]?.url
       ? car.images[0].url.startsWith("http")
         ? car.images[0].url
@@ -67,7 +68,7 @@ export async function generateMetadata({
       : "https://res.cloudinary.com/dlnvckilf/image/upload/v1745023888/532825115_v6u0nl.jpg";
 
     return {
-      title: title,
+      title: pageTitle,
       description: description,
       keywords: [
         "Tenerife car rental",
@@ -79,7 +80,7 @@ export async function generateMetadata({
         "Tenerife",
       ],
       openGraph: {
-        title: title,
+        title: pageTitle,
         description: description,
         url: absoluteUrlForLocale(locale, `/cars/${id}`),
         siteName: SITE_BRAND,
@@ -96,7 +97,7 @@ export async function generateMetadata({
       },
       twitter: {
         card: "summary_large_image",
-        title: title,
+        title: pageTitle,
         description: description,
         images: [imageUrl],
       },
@@ -151,7 +152,7 @@ export default async function CarDetailPage({
       productOfferJsonLd({
         url: pageUrl,
         name: title,
-        description: String(car.description || ""),
+        description: carMetaDescription(car, locale),
         image: imageUrl,
         price: dayRate,
         priceCurrency: "EUR",

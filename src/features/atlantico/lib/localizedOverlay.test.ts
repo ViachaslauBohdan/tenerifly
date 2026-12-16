@@ -29,10 +29,11 @@ describe("localizeAtlanticoTour", () => {
   });
 
   it("keeps English fields that have no translation", () => {
-    const tour = { id: "1", code: "13", name: "Medieval Show", desc: "EN" };
+    const tour = { id: "1", code: "189", name: "Atlantic Moto - Rent a Moto", desc: "EN", faq: "EN FAQ" };
     const result = localizeAtlanticoTour(tour, "ua");
-    expect(result.name).toBe("Середньовічне шоу");
-    expect(result.desc).toBe("EN");
+    expect(result.name).toBe("Atlantic Moto — прокат мотоциклів");
+    expect(result.desc).not.toBe("EN");
+    expect(result.faq).toBe("EN FAQ");
   });
 });
 
