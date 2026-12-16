@@ -1,14 +1,12 @@
 "use client";
 
 import { Car, Home, MapPin, type LucideIcon } from "lucide-react";
-import { DatesProvider } from "@mantine/dates";
 import { HeroSearchCtaButton } from "@/features/home/components/HeroSearchCta";
 import { HeroCompactDateInput } from "@/features/home/components/HeroCompactDateInput";
 import { ExcursionsIntermediaryNotice } from "@/components/ExcursionsIntermediaryNotice";
 import { CompactSearchField } from "@/features/home/components/CompactSearchField";
 import { CompactGuestSelect } from "@/features/home/components/CompactGuestSelect";
 import { CompactSelect } from "@/features/home/components/CompactSelect";
-import { dayjsLocale } from "@/lib/dateLocale";
 import type { HeroTab } from "@/features/home/lib/heroTab";
 import {
   heroBlockStackClass,
@@ -124,14 +122,7 @@ export function HomeHeroSection({
           </div>
           <div className={heroSearchInsetClass}>
             <div className={heroSearchWrapClass}>
-              <DatesProvider
-                settings={{
-                  locale: dayjsLocale(language),
-                  firstDayOfWeek: 1,
-                  weekendDays: [0, 6],
-                }}
-              >
-                <div className={heroSearchFieldsClass}>
+              <div className={heroSearchFieldsClass}>
                   <CompactSearchField
                     label={leisureLabel}
                     htmlFor="hero-leisure"
@@ -266,7 +257,6 @@ export function HomeHeroSection({
                   )}
                 </div>
                 <HeroSearchCtaButton label={hero.search} onClick={onSearch} />
-              </DatesProvider>
             </div>
           </div>
         </div>

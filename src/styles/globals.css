@@ -1115,3 +1115,8 @@ input.compact-date-input {
   justify-content: flex-start;
   border: none;
 }
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}

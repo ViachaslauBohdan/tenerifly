@@ -140,74 +140,92 @@ export function LocalePageClient({
         onSearch={handleSearch}
       />
 
-      <HomeAccommodationSection
-        items={accommodation}
-        dataLoading={dataLoading}
-        copy={t.sections.accommodation}
-        common={t.common}
-        language={language}
-        apartmentsHref={createLocaleLink("/apartments")}
-        createLocaleLink={createLocaleLink}
-        onBook={(item) => openBookingModal("accommodation", item)}
-      />
+      <div className="cv-auto">
+        <HomeAccommodationSection
+          items={accommodation}
+          dataLoading={dataLoading}
+          copy={t.sections.accommodation}
+          common={t.common}
+          language={language}
+          apartmentsHref={createLocaleLink("/apartments")}
+          createLocaleLink={createLocaleLink}
+          onBook={(item) => openBookingModal("accommodation", item)}
+        />
+      </div>
 
-      <HomeCarsSection
-        items={cars}
-        dataLoading={dataLoading}
-        language={language}
-        copy={t.sections.cars}
-        common={t.common}
-        carsHref={createLocaleLink("/cars")}
-        createLocaleLink={createLocaleLink}
-        onBook={(item) => openBookingModal("car", item)}
-      />
+      <div className="cv-auto">
+        <HomeCarsSection
+          items={cars}
+          dataLoading={dataLoading}
+          language={language}
+          copy={t.sections.cars}
+          common={t.common}
+          carsHref={createLocaleLink("/cars")}
+          createLocaleLink={createLocaleLink}
+          onBook={(item) => openBookingModal("car", item)}
+        />
+      </div>
 
-      <HomeTransfersSection
-        transfers={transfers}
-        cars={cars}
-        passengerCar={passengerCar}
-        language={language}
-        createLocaleLink={createLocaleLink}
-        onBook={(item) => openBookingModal("transfer", item)}
-      />
+      <div className="cv-auto">
+        <HomeTransfersSection
+          transfers={transfers}
+          cars={cars}
+          passengerCar={passengerCar}
+          language={language}
+          createLocaleLink={createLocaleLink}
+          onBook={(item) => openBookingModal("transfer", item)}
+        />
+      </div>
 
-      <HomeExcursionsSection
-        language={language}
-        copy={t.sections.excursions}
-        intermediaryNotice={excursionsIntermediaryNotice}
-        toursHref={createLocaleLink("/tours")}
-      />
+      <div className="cv-auto">
+        <HomeExcursionsSection
+          language={language}
+          copy={t.sections.excursions}
+          intermediaryNotice={excursionsIntermediaryNotice}
+          toursHref={createLocaleLink("/tours")}
+        />
+      </div>
 
-      <HomeWorldToursSection
-        hero={t.hero}
-        href={createLocaleLink("/world-tours")}
-      />
+      <div className="cv-auto">
+        <HomeWorldToursSection
+          hero={t.hero}
+          href={createLocaleLink("/world-tours")}
+        />
+      </div>
 
-      <HomeAuthorToursSection
-        language={language}
-        onBook={(item) => openBookingModal("package", item)}
-      />
+      <div className="cv-auto">
+        <HomeAuthorToursSection
+          language={language}
+          onBook={(item) => openBookingModal("package", item)}
+        />
+      </div>
 
       {BLOG_ENABLED ? (
-        <HomeBlogSection
-          items={blogPosts}
-          dataLoading={dataLoading}
-          copy={t.sections.blog}
-          common={t.common}
-          blogHref={createLocaleLink("/blog")}
-          createLocaleLink={createLocaleLink}
-        />
+        <div className="cv-auto">
+          <HomeBlogSection
+            items={blogPosts}
+            dataLoading={dataLoading}
+            copy={t.sections.blog}
+            common={t.common}
+            blogHref={createLocaleLink("/blog")}
+            createLocaleLink={createLocaleLink}
+          />
+        </div>
       ) : null}
 
-      <HomeFaqSection copy={t.faq} />
+      <div className="cv-auto">
+        <HomeFaqSection copy={t.faq} />
+      </div>
 
-      <HomeFooter
-        footer={t.footer}
-        excursionsTitle={t.sections.excursions.title}
-        legalPageTitle={legalPageTitle}
-        cookiePolicyTitle={cookiePolicyCopy(language).title}
-        createLocaleLink={createLocaleLink}
-      />
+      <div className="cv-auto">
+        <HomeFooter
+          footer={t.footer}
+          excursionsTitle={t.sections.excursions.title}
+          legalPageTitle={legalPageTitle}
+          cookiePolicyTitle={cookiePolicyCopy(language).title}
+          createLocaleLink={createLocaleLink}
+        />
+      </div>
 
       {bookingItem && isOpen && (
         <DeferredSimpleBookingPopup
