@@ -8,11 +8,13 @@ import type { AtlanticoClassification } from "@/features/atlantico/types";
 type AtlanticoCategoryCardProps = {
   classification: AtlanticoClassification;
   href: string;
+  priority?: boolean;
 };
 
 export function AtlanticoCategoryCard({
   classification,
   href,
+  priority = false,
 }: AtlanticoCategoryCardProps) {
   const count = classification.count ?? 0;
   const imageSrc = atlanticoImageUrl(classification.image);
@@ -26,6 +28,7 @@ export function AtlanticoCategoryCard({
         <AtlanticoImage
           src={imageSrc}
           alt={classification.name}
+          priority={priority}
           className="transition-transform duration-500 group-hover:scale-105"
         />
         <div

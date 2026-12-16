@@ -3,6 +3,7 @@ type TourTaglinesHeaderProps = {
   tourOfTheDay: string;
   chooseTour: string;
   variant?: "hero" | "page";
+  as?: "h1" | "h2";
   className?: string;
 };
 
@@ -11,15 +12,17 @@ export function TourTaglinesHeader({
   tourOfTheDay,
   chooseTour,
   variant = "page",
+  as = "h2",
   className = "",
 }: TourTaglinesHeaderProps) {
   const isHero = variant === "hero";
+  const Heading = as;
 
   return (
     <div
       className={`w-full text-center ${isHero ? "mt-5 sm:mt-8 mb-6 sm:mb-8" : "mb-6 sm:mb-8"} ${className}`}
     >
-      <h2
+      <Heading
         className={
           isHero
             ? "mb-3 text-4xl font-bold text-white drop-shadow-lg sm:mb-4 md:text-5xl lg:text-6xl"
@@ -27,7 +30,7 @@ export function TourTaglinesHeader({
         }
       >
         {dreamTrip}
-      </h2>
+      </Heading>
       <p
         className={
           isHero

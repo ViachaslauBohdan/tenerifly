@@ -50,6 +50,7 @@ export default function WorldToursPageClient() {
             tourOfTheDay={t.hero.tourTaglines.tourOfTheDay}
             chooseTour={t.hero.tourTaglines.chooseTour}
             variant="page"
+            as="h1"
           />
         </div>
         <OtpuskTourSearchSection

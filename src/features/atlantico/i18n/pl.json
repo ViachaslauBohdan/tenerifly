@@ -73,6 +73,11 @@
     "11": { "name": "Wycieczka po wyspie + Masca" },
     "12": { "name": "Teide i Masca (wielka wycieczka)" },
     "13": { "name": "Pokaz średniowieczny" },
+    "14": {
+      "name": "Siam Park",
+      "desc": "Siam Park na Teneryfie to jeden z najlepszych parków wodnych na świecie, urządzony w spektakularnej tajskiej scenerii. Czekają tu zarówno ekstremalne zjeżdżalnie, takie jak Tower of Power i The Dragon, jak i spokojny relaks na białej plaży, leniwa rzeka Mai Thai River oraz basen z wielkimi falami Wave Palace.\n\nLeżaki i parasole są wliczone w cenę biletu wstępu. Wszystkie bilety zachowują ważność przez trzy miesiące od daty zakupu.",
+      "faq": "Lokalizacja: Costa Adeje (południe Teneryfy).\n\nW cenie: bilet wstępu do parku, leżaki i parasole. Bilety są ważne przez 3 miesiące.\n\nTransfer: z Puerto de la Cruz oraz dalszych stref południa dostępny jest transfer autokarowy po wcześniejszej rezerwacji (transfer z Puerto de la Cruz gwarantuje co najmniej 5 godzin pobytu w parku)."
+    },
     "16": { "name": "Puerto de la Cruz na własną rękę" },
     "26": { "name": "Jacht Sofía: wędkarstwo pełnomorskie" },
     "33": { "name": "Jeep safari na Teide i do Maski" },
@@ -87,6 +92,11 @@
     },
     "66": { "name": "Park linowy Forestal Park" },
     "67": { "name": "Piramidy w Güímar" },
+    "69": {
+      "name": "Katamaran Freebird",
+      "desc": "Wypłyń na pokładzie katamaranu Freebird i przeżyj wyjątkową morską przygodę na Teneryfie: zrelaksuj się w słońcu i obserwuj wieloryby oraz delfiny w ich naturalnym środowisku. Poznaj ich zwyczaje w jednym z najlepszych miejsc na świecie do obserwacji waleni.\n\nWybierz 3-godzinny rejs wzdłuż wybrzeża Costa Adeje lub pełną, 4,5-godzinną wyprawę do imponujących klifów Los Gigantes i zatoki Masca. Po obserwacji wielorybów i delfinów czeka Cię orzeźwiająca kąpiel w oceanie. Katamarany Freebird działają zgodnie z Kartą Zrównoważonej Obserwacji Waleni Turismo de Tenerife.",
+      "faq": "Miejsce wypłynięcia: port Puerto Colón.\n\nW cenie:\n— Rejs 3-godzinny: kanapka i napoje (napoje bezalkoholowe, piwo, wino i woda).\n— Rejs 4,5-godzinny: marynowany kurczak z kanaryjskimi ziemniakami „papas arrugadas” z sosem mojo, sałatka, pieczywo oraz napoje (napoje bezalkoholowe, piwo, wino i woda).\n\nCertyfikaty: Błękitna Flaga (Blue Flag) — oficjalne zezwolenie na odpowiedzialną obserwację waleni na Wyspach Kanaryjskich."
+    },
     "74": { "name": "Kolejka linowa na Teide" },
     "78": { "name": "Santa Cruz, La Laguna i las wawrzynowy" },
     "92": { "name": "Przygoda w buggy" },
@@ -192,6 +202,38 @@
     "586": { "name": "Dom Balkonów (Casa de los Balcones)" }
   },
   "events": {
+    "20": {
+      "name": "Bilet wstępu",
+      "desc": "Bilet wstępu do parku wodnego Siam Park (bezzwrotny). Leżaki i parasole są wliczone w cenę."
+    },
+    "479": {
+      "name": "Bilet All Inclusive",
+      "desc": "W cenie: wstęp do parku, nielimitowany obiad, Fast Pass (z wyjątkiem Tower of Power), szafka i ręcznik. Nie obowiązuje na pływającym targu."
+    },
+    "570": {
+      "name": "Kabina VIP (Cabaña VIP)",
+      "desc": "Prywatna strefa z hamakami, TV i minibarem, wraz ze wstępem do parku i priorytetowym dostępem do atrakcji bez kolejek. Cena obejmuje 4 osoby (maks. 6)."
+    },
+    "580": {
+      "name": "Rejs 3 godz.",
+      "desc": "3-godzinny rejs z Puerto Colón na obserwację wielorybów i delfinów w rejonie Costa Adeje.\nW cenie: bezpłatny transfer z południa wyspy, czas na opalanie i kąpiel w oceanie, kanapka z szynką i serem, woda, piwo, sangria i napoje bezalkoholowe."
+    },
+    "581": {
+      "name": "Rejs 4,5 godz. (z transferem z północy)",
+      "desc": "4,5-godzinny rejs katamaranem Freebird do klifów Los Gigantes i zatoki Masca.\nW cenie: bezpłatny transfer z północy wyspy, czas na kąpiel w oceanie, obiad i napoje (woda, sangria, piwo, napoje bezalkoholowe)."
+    },
+    "582": {
+      "name": "Rejs 4,5 godz.",
+      "desc": "4,5-godzinny rejs katamaranem Freebird z Puerto Colón do klifów Los Gigantes i zatoki Masca.\nW cenie: bezpłatny transfer z południa wyspy, czas na kąpiel w oceanie, obiad i napoje (woda, sangria, piwo, napoje bezalkoholowe)."
+    },
+    "609": {
+      "name": "Transfer autokarowy z Puerto de la Cruz",
+      "desc": "Transfer z północnej części Teneryfy do Siam Park. Bilet wstępu do parku nie jest wliczony w cenę."
+    },
+    "1197": {
+      "name": "Champagne Club (2 osoby)",
+      "desc": "W cenie: wstęp do parku dla 2 osób, łóżko balijskie oraz butelka cavy."
+    },
     "1920": {
       "name": "Wyjazd z południa (do Los Gigantes)",
       "desc": "Odbiór w południowej części Teneryfy aż do Los Gigantes.\nAby wybrać miejsce odbioru, wskaż datę i dokończ rezerwację."
@@ -203,6 +245,13 @@
     "1922": {
       "name": "Wyjazd z Puerto de la Cruz",
       "desc": "Odbiór w Puerto de la Cruz.\nAby wybrać miejsce odbioru, wskaż datę i dokończ rezerwację."
+    },
+    "2750": {
+      "name": "Rejs 2 godz.",
+      "desc": "2-godzinny rejs z Puerto Colón (11:00–13:00) na obserwację wielorybów i delfinów z kąpielą u wybrzeży Bahía del Duque. W cenie nielimitowane napoje (woda, piwo, sangria, napoje bezalkoholowe). Transfer nie jest wliczony."
+    },
+    "2751": {
+      "name": "Bilet + autokar z Puerto de la Cruz"
     }
   },
   "eventNames": {

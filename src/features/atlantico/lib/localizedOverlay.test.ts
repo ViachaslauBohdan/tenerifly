@@ -24,8 +24,8 @@ describe("localizeAtlanticoTour", () => {
   it("keeps supplier text for other locales and untranslated tours", () => {
     expect(localizeAtlanticoTour(teide, "en")).toBe(teide);
     expect(localizeAtlanticoTour(teide, "ru")).toBe(teide);
-    const brand = { id: "1", code: "14", name: "Siam Park", desc: "EN" };
-    expect(localizeAtlanticoTour(brand, "pl")).toBe(brand);
+    const untranslated = { id: "1", code: "9999", name: "Untranslated Brand", desc: "EN" };
+    expect(localizeAtlanticoTour(untranslated, "pl")).toBe(untranslated);
   });
 
   it("keeps English fields that have no translation", () => {
