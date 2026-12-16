@@ -7,12 +7,17 @@ import { isCatalogDocument } from "@/lib/cmsDocumentGuard";
 import type { PropertyData } from "@/features/apartments/types";
 import type { CmsDocument } from "@/types/cms";
 
+function isRentListing(item: unknown): boolean {
+  return String((item as { type?: unknown })?.type ?? "").trim().toLowerCase() !== "sale";
+}
+
 export async function fetchPropertiesForCmsLocale(cmsKey: string) {
-  return fetchWithCache(
+  const rows = await fetchWithCache(
     `/properties?populate=*&pagination[pageSize]=1000&locale=${cmsKey}`,
     `all-properties-${cmsKey}`,
     [CMS_CACHE_TAGS.properties, CMS_CACHE_TAGS.apartments]
   );
+  return Array.isArray(rows) ? rows.filter(isRentListing) : rows;
 }
 
 // Получение всех апартаментов с оптимизированным SSG (locale → Strapi `uk` for `ua`)
@@ -90,5 +95,6 @@ export async function getPropertyById(
     CMS_CACHE_TAGS.properties,
     CMS_CACHE_TAGS.apartments,
   ]);
-  return isCatalogDocument(document) ? (document as unknown as PropertyData) : null;
+  if (!isCatalogDocument(document) || !isRentListing(document)) return null;
+  return document as unknown as PropertyData;
 }

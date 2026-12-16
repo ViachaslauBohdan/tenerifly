@@ -37,7 +37,10 @@ export async function fetchCarsByLocale(): Promise<Record<string, unknown[]>> {
     }
 
     const data = await response.json();
-    const batch = data.data || [];
+    const batch = (data.data || []).filter(
+      (car: { type?: unknown }) =>
+        String(car?.type ?? "").trim().toLowerCase() !== "sale"
+    );
     allItems.push(...batch);
 
     const pageCount = data?.meta?.pagination?.pageCount;

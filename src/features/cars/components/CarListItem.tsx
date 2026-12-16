@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { carTransmissionLabel } from "@/features/cars/lib/carSpecLabels";
+import { apartmentListingTypeLabel } from "@/features/apartments/lib/apartmentCardCopy";
 import { getApartmentBookingCopy } from "@/features/booking/lib/apartmentBookingCopy";
 import { IconBrandTelegram, IconBrandWhatsapp } from "@tabler/icons-react";
 import { managerContactButtonClass, managerTelegramIconClass, managerWhatsappIconClass, priceRequestButtonClass } from "@/features/booking/components/requestActionButton";
@@ -76,7 +77,7 @@ export function CarListItem({
             {car.title}
           </h3>
           <p className="text-sm text-gray-500 mb-2">
-            {car.type === "rent" ? "For Rent" : "For Sale"} •{" "}
+            {apartmentListingTypeLabel("rent", language)} •{" "}
             {getYear(car)}
           </p>
           <p className="text-sm text-gray-600 mb-4 line-clamp-2">

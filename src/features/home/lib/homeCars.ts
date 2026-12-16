@@ -1,5 +1,5 @@
 import type { HomeCar } from "@/features/home/types";
-import { carTransmissionLabel } from "@/features/cars/lib/carSpecLabels";
+import { carFuelLabel, carTransmissionLabel } from "@/features/cars/lib/carSpecLabels";
 import type { CarsCurrencyMap } from "@/features/home/types";
 
 export function getHomeCarPrice(car: HomeCar): number {
@@ -18,11 +18,11 @@ export function getHomeCarCurrency(
 }
 
 export function getHomeCarFeatures(car: HomeCar, locale = "en"): string {
+  const fuel = carFuelLabel(car.specifications?.fuel, locale);
   const parts = [
     car.specifications?.make,
     car.specifications?.model,
-    car.type,
-    car.specifications?.fuel,
+    fuel || undefined,
     car.specifications?.transmission
       ? carTransmissionLabel(car.specifications.transmission, locale)
       : undefined,

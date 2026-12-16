@@ -58,7 +58,7 @@ export function HomeTransfersSection({
           {renault ? (
             <div className="flex h-full flex-col bg-white border border-gray-200 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
               <Link
-                href={createLocaleLink(`/cars/${renault.documentId}`)}
+                href={createLocaleLink("/tours?category=1394099409")}
                 prefetch
                 className="block aspect-video relative overflow-hidden bg-gray-100 group"
               >
@@ -117,7 +117,7 @@ export function HomeTransfersSection({
                 ) : null}
                 <div className="mt-auto grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <ViewDetailsLink
-                    href={createLocaleLink(`/cars/${renault.documentId}`)}
+                    href={createLocaleLink("/tours?category=1394099409")}
                   >
                     {transferCopy.viewDetails}
                   </ViewDetailsLink>

@@ -107,14 +107,8 @@ export default function CarDetailPageClient({ car }: { car: CarData }) {
                 >
                   {getStatusText(car.car_status)}
                 </span>
-                <span
-                  className={`px-3 py-1 rounded-full text-sm font-medium ${
-                    car.type === "rent"
-                      ? "bg-blue-100 text-blue-800"
-                      : "bg-purple-100 text-purple-800"
-                  }`}
-                >
-                  {car.type === "rent" ? t.rent : t.sale}
+                <span className="px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                  {t.rent}
                 </span>
               </div>
 

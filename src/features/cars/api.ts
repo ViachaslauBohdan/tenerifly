@@ -34,7 +34,11 @@ export async function getAllCars() {
     const batch: Array<Record<string, unknown>> = json.data || [];
 
     console.log(`📊 Page ${page}: got ${batch.length} cars`);
-    allItems.push(...batch);
+    allItems.push(
+      ...batch.filter(
+        (car) => String(car?.type ?? "").trim().toLowerCase() !== "sale"
+      )
+    );
 
     const pageCount: number | undefined = json?.meta?.pagination?.pageCount;
     const currentPage: number | undefined = json?.meta?.pagination?.page;
@@ -181,7 +185,13 @@ export async function getCarById(
     CMS_CACHE_TAGS.cars,
     CMS_CACHE_TAGS.carsAll,
   ]);
-  return isCatalogDocument(document) ? (document as unknown as CarData) : null;
+  if (
+    !isCatalogDocument(document) ||
+    String((document as { type?: unknown }).type ?? "").trim().toLowerCase() === "sale"
+  ) {
+    return null;
+  }
+  return document as unknown as CarData;
 }
 
 // Получение всех ID автомобилей для генерации статических путей через Documents API

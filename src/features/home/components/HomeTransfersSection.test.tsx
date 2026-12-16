@@ -125,7 +125,7 @@ describe("HomeTransfersSection locale copy", () => {
     expect(screen.getByRole("heading", { name: "Renault Captur" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Renault Captur" })).toHaveAttribute(
       "href",
-      "/ru/cars/renault-captur"
+      "/ru/tours?category=1394099409"
     );
     expect(screen.getByText("5 мест")).toBeInTheDocument();
     expect(screen.getByText("на 8 и на 13 мест")).toBeInTheDocument();
@@ -173,7 +173,7 @@ describe("HomeTransfersSection locale copy", () => {
     ]);
     expect(screen.getByRole("link", { name: "Renault Captur" })).toHaveAttribute(
       "href",
-      "/en/cars/ti2y8r8d2ey4zadqznszt27y"
+      "/en/tours?category=1394099409"
     );
     expect(screen.queryByText("AC Citroen C3")).not.toBeInTheDocument();
   });

@@ -5,6 +5,9 @@ import type { CarFilterRecord, FilterOptions, FilterState } from "@/features/car
 export function filterCars<T extends CarFilterRecord>(cars: T[], filterState: FilterState): T[] {
   const query = catalogSearchQuery(filterState.q);
   return cars.filter((car) => {
+    if ((car.type ?? "").trim().toLowerCase() === "sale") {
+      return false;
+    }
     if (
       !matchesCatalogSearch(query, [
         car.title,
@@ -178,11 +181,14 @@ export function filterCars<T extends CarFilterRecord>(cars: T[], filterState: Fi
 
 /** Distinct select options (brands, models, fuels, transmissions, seats) found in the catalog. */
 export function carFilterOptions(cars: CarFilterRecord[]): FilterOptions {
+  const active = cars.filter(
+    (car) => (car.type ?? "").trim().toLowerCase() !== "sale"
+  );
 
   // Извлекаем уникальные значения для фильтров
   const brands: string[] = [
     ...new Set(
-      cars
+      active
         .map((car) => car.specifications?.make)
         .filter(
           (value): value is string =>
@@ -193,7 +199,7 @@ export function carFilterOptions(cars: CarFilterRecord[]): FilterOptions {
 
   const models: string[] = [
     ...new Set(
-      cars
+      active
         .map((car) => car.specifications?.model)
         .filter(
           (value): value is string =>
@@ -204,7 +210,7 @@ export function carFilterOptions(cars: CarFilterRecord[]): FilterOptions {
 
   const fuels: string[] = [
     ...new Set(
-      cars
+      active
         .map((car) => car.specifications?.fuel)
         .filter(
           (value): value is string =>
@@ -215,7 +221,7 @@ export function carFilterOptions(cars: CarFilterRecord[]): FilterOptions {
 
   const transmissions: string[] = [
     ...new Set(
-      cars
+      active
         .map((car) => car.specifications?.transmission)
         .filter(
           (value): value is string =>
@@ -226,7 +232,7 @@ export function carFilterOptions(cars: CarFilterRecord[]): FilterOptions {
 
   const seats: string[] = [
     ...new Set(
-      cars
+      active
         .map((car) => car.specifications?.seats)
         .filter((value): value is number => typeof value === "number")
         .map((value) => String(value))

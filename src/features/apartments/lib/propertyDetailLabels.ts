@@ -30,12 +30,10 @@ export function getStatusColor(status: string) {
   }
 }
 
-export function getTypeText(type: string, t: PropertyDetailCopy) {
-  return type === "rent" ? t.rent : t.sale;
+export function getTypeText(_type: string, t: PropertyDetailCopy) {
+  return t.rent;
 }
 
-export function getTypeColor(type: string) {
-  return type === "rent"
-    ? "bg-blue-100 text-blue-800"
-    : "bg-purple-100 text-purple-800";
+export function getTypeColor(_type?: string) {
+  return "bg-blue-100 text-blue-800";
 }

@@ -23,5 +23,8 @@ export async function fetchApartmentsForLocale(
   }
 
   const data = await response.json();
-  return data.data || undefined;
+  if (!Array.isArray(data.data)) return undefined;
+  return (data.data as PropertyData[]).filter(
+    (property) => String(property?.type ?? "").trim().toLowerCase() !== "sale"
+  );
 }

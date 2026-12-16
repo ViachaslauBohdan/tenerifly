@@ -55,6 +55,9 @@ describe("HomeCarsSection transmission locale", () => {
 
     expect(screen.getAllByText(/Automatyczna/).length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByText(/^automatic$/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Benzyna/)).toBeInTheDocument();
+    expect(screen.queryByText(/\bpetrol\b/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\brent\b/i)).not.toBeInTheDocument();
     expect(screen.getByText("120")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /Poznaj dokładną cenę/i })

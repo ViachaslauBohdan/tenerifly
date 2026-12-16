@@ -92,3 +92,56 @@ export function carTransmissionLabel(
   const lang = localeContentKey(locale);
   return bundle[lang] || bundle.en;
 }
+
+const FUEL_LABELS: Record<string, Record<string, string>> = {
+  petrol: {
+    en: "Petrol",
+    ru: "Бензин",
+    pl: "Benzyna",
+    fr: "Essence",
+    uk: "Бензин",
+    de: "Benzin",
+    es: "Gasolina",
+  },
+  diesel: {
+    en: "Diesel",
+    ru: "Дизель",
+    pl: "Diesel",
+    fr: "Diesel",
+    uk: "Дизель",
+    de: "Diesel",
+    es: "Diésel",
+  },
+  hybrid: {
+    en: "Hybrid",
+    ru: "Гибрид",
+    pl: "Hybryda",
+    fr: "Hybride",
+    uk: "Гібрид",
+    de: "Hybrid",
+    es: "Híbrido",
+  },
+  electric: {
+    en: "Electric",
+    ru: "Электро",
+    pl: "Elektryczny",
+    fr: "Électrique",
+    uk: "Електро",
+    de: "Elektro",
+    es: "Eléctrico",
+  },
+};
+
+/** Localizes CMS fuel keys (`petrol`, `diesel`, `hybrid`, `electric`). */
+export function carFuelLabel(
+  value: string | null | undefined,
+  locale: string
+): string {
+  if (!value || !value.trim()) return "";
+  const raw = value.trim().toLowerCase();
+  const normalized = raw === "gasoline" ? "petrol" : raw;
+  const bundle = FUEL_LABELS[normalized];
+  if (!bundle) return value;
+  const lang = localeContentKey(locale);
+  return bundle[lang] || bundle.en;
+}

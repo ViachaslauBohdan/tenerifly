@@ -98,10 +98,10 @@ export default function ApartmentsFilter<T extends ApartmentFilterRecord>({
 
       console.log("🎯 Applying filters:", { hasActiveFilters });
 
-      // Если нет активных фильтров, показываем все апартаменты
+      // Если нет активных фильтров, показываем все доступные апартаменты (без sale)
       if (!hasActiveFilters) {
         console.log("✅ No active filters, showing all apartments");
-        onApartmentsUpdate(allApartments);
+        onApartmentsUpdate(filterApartments(allApartments, filters));
         return;
       }
 
@@ -174,7 +174,6 @@ export default function ApartmentsFilter<T extends ApartmentFilterRecord>({
           >
             <option value="">{t.allTypes}</option>
             <option value="rent">{t.rent || "Rent"}</option>
-            <option value="sale">{t.sale || "Sale"}</option>
           </select>
         </div>
 

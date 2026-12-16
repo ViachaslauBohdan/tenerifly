@@ -7,6 +7,7 @@ import {
   apartmentFilterOptions,
   filterApartments,
 } from "./apartmentFilters";
+import { filterCars } from "@/features/cars/lib/carFilters";
 import { getLocation } from "./apartmentListingLabels";
 import type { PropertyData } from "@/features/apartments/types";
 
@@ -85,5 +86,41 @@ describe("locationNormalization", () => {
       location: { city: "Playa de las Americas", region: "Test District" },
     } as PropertyData;
     expect(getLocation(property)).toBe("Playa de las Américas");
+  });
+
+  it("excludes type=sale cars in filterCars", () => {
+    const matched = filterCars(
+      [
+        { id: 1, title: "Opel Corsa", type: "rent" },
+        { id: 2, title: "Sale Car", type: "sale" },
+      ],
+      {
+        brand: "",
+        model: "",
+        yearFrom: "",
+        yearTo: "",
+        mileageFrom: "",
+        mileageTo: "",
+        priceFrom: "",
+        priceTo: "",
+        fuel: "",
+        transmission: "",
+        doors: "",
+        seats: "",
+        bodyType: "",
+        powerFrom: "",
+        powerTo: "",
+        color: "",
+        type: "",
+        carStatus: "",
+        location: "",
+        airConditioner: false,
+        rearCamera: false,
+        multimedia: false,
+        availableFrom: "",
+        q: "",
+      }
+    );
+    expect(matched.map((c) => c.title)).toEqual(["Opel Corsa"]);
   });
 });

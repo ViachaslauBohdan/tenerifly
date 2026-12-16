@@ -44,12 +44,21 @@ export default function ApartmentsPageClient({
     return { ...DEFAULT_APARTMENT_FILTERS };
   });
 
+  const visibleInitialProperties = useMemo(
+    () =>
+      (initialProperties || []).filter(
+        (property) =>
+          String(property?.type ?? "").trim().toLowerCase() !== "sale"
+      ),
+    [initialProperties]
+  );
+
   // Состояния для всех и отфильтрованных апартаментов
   const [allApartments, setAllApartments] = useState<PropertyData[]>(
-    initialProperties || []
+    visibleInitialProperties
   );
   const [filteredApartments, setFilteredApartments] = useState<PropertyData[]>(
-    initialProperties || []
+    visibleInitialProperties
   );
   const [initialLoadComplete, setInitialLoadComplete] =
     useState(!!initialProperties);
@@ -93,12 +102,12 @@ export default function ApartmentsPageClient({
 
   // SSG data initialization - use server data if available
   useEffect(() => {
-    if (initialProperties && initialProperties.length > 0) {
+    if (visibleInitialProperties.length > 0) {
       // Use SSG data - this is the primary path for production
-      console.log("🏠 Using SSG data:", initialProperties.length, "properties");
-      setAllApartments(initialProperties);
+      console.log("🏠 Using SSG data:", visibleInitialProperties.length, "properties");
+      setAllApartments(visibleInitialProperties);
       setInitialLoadComplete(true);
-    } else {
+    } else if (!initialProperties || initialProperties.length === 0) {
       // Fallback: only load on client if no SSG data available
       console.log("⚠️ No SSG data, loading on client as fallback");
       const loadAllApartments = async () => {
@@ -118,7 +127,7 @@ export default function ApartmentsPageClient({
 
       loadAllApartments();
     }
-  }, [initialProperties, locale]);
+  }, [initialProperties, visibleInitialProperties, locale]);
 
   const t = pickLocaleBundle(translations, locale);
 

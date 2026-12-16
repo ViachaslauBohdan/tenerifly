@@ -46,12 +46,12 @@ describe("homeCars helpers", () => {
     expect(getHomeCarCurrency({ title: "X" })).toBe("€");
   });
 
-  it("joins car features and localizes transmission", () => {
+  it("joins car features and localizes fuel and transmission without raw rent", () => {
     expect(getHomeCarFeatures(baseCar, "en")).toBe(
-      "KIA • Picanto • rent • petrol • Manual"
+      "KIA • Picanto • Petrol • Manual"
     );
     expect(getHomeCarFeatures(baseCar, "pl")).toBe(
-      "KIA • Picanto • rent • petrol • Manualna"
+      "KIA • Picanto • Benzyna • Manualna"
     );
     expect(
       getHomeCarFeatures(
@@ -61,7 +61,7 @@ describe("homeCars helpers", () => {
         },
         "pl"
       )
-    ).toBe("KIA • Picanto • rent • petrol • Automatyczna");
-    expect(getHomeCarFeatures({ title: "Empty" })).toBe("—");
+    ).toBe("KIA • Picanto • Benzyna • Automatyczna");
+    expect(getHomeCarFeatures({ title: "Empty", type: "rent" })).toBe("—");
   });
 });

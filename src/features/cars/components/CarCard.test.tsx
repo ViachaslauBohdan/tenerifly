@@ -73,6 +73,8 @@ describe("CarCard transmission locale", () => {
 
     expect(screen.getByText("Automatyczna")).toBeInTheDocument();
     expect(screen.queryByText(/^automatic$/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Na wynajem/)).toBeInTheDocument();
+    expect(screen.queryByText(/For Rent/i)).not.toBeInTheDocument();
     expect(screen.getByText("€120/dzień")).toBeInTheDocument();
     expect(screen.queryByText(/Cena \(€\/dzień\)/)).not.toBeInTheDocument();
     expect(

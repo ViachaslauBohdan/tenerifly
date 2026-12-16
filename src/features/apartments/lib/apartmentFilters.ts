@@ -12,6 +12,9 @@ export function filterApartments<T extends ApartmentFilterRecord>(
 ): T[] {
   const query = catalogSearchQuery(filterState.q);
   return apartments.filter((property) => {
+    if ((property.type ?? "").trim().toLowerCase() === "sale") {
+      return false;
+    }
     if (!matchesCatalogName(query, property.title)) {
       return false;
     }
@@ -177,11 +180,14 @@ export function filterApartments<T extends ApartmentFilterRecord>(
 export function apartmentFilterOptions(
   properties: ApartmentFilterRecord[]
 ): FilterOptions {
+  const active = properties.filter(
+    (property) => (property.type ?? "").trim().toLowerCase() !== "sale"
+  );
 
   // Извлекаем уникальные значения для фильтров
   const cities: string[] = [
     ...new Set(
-      properties
+      active
         .map((property) => normalizeApartmentCity(property.location?.city))
         .filter((value) => value.length > 0)
     ),
@@ -189,7 +195,7 @@ export function apartmentFilterOptions(
 
   const districts: string[] = [
     ...new Set(
-      properties
+      active
         .map((property) => sanitizeApartmentRegion(property.location?.region))
         .filter((value) => value.length > 0)
     ),
@@ -197,7 +203,7 @@ export function apartmentFilterOptions(
 
   const propertyTypes: string[] = [
     ...new Set(
-      properties
+      active
         .map((property) => property.category)
         .filter(
           (value): value is string =>
