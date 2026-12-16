@@ -1,205 +1,455 @@
 {
   "classifications": {
-    "1312481776": {
-      "name": "Wycieczki autokarowe",
-      "desc": "Wycieczki po Teneryfie i La Gomerze klimatyzowanymi autokarami z opieką profesjonalnych przewodników."
-    },
     "1265045344": {
       "name": "Parki rozrywki",
       "desc": "Bilety i transport do parków tematycznych Teneryfy dla dorosłych i dzieci."
-    },
-    "1445940121": {
-      "name": "Bilety wstępu",
-      "desc": "Kup bilety wcześniej bez kolejek do parków tematycznych i na pokazy na Teneryfie."
-    },
-    "1265045414": {
-      "name": "Pokazy i wieczory",
-      "desc": "Wieczorne atrakcje dla każdego: turnieje rycerskie, musicale, kolacje z pokazem, flamenco i więcej."
     },
     "1265045392": {
       "name": "Rejsy statkiem",
       "desc": "Rejsy wzdłuż klifów i plaż z obserwacją wielorybów i delfinów w ich naturalnym środowisku."
     },
-    "1312487407": {
-      "name": "Przygoda i natura",
-      "desc": "Aktywny wypoczynek: quady, gokarty, trekking, paralotnie, jeep safari i wiele więcej."
-    },
-    "1265046317": {
-      "name": "Sporty wodne",
-      "desc": "Atrakcje wodne na plażach Teneryfy: skutery wodne, kajaki, parasailing i inne."
-    },
-    "1426163087": {
-      "name": "Kolejka linowa i obserwatorium",
-      "desc": "Odkryj najwyższy szczyt Hiszpanii kolejką linową na Teide i odwiedź obserwatorium słoneczne Izaña."
+    "1265045414": {
+      "name": "Pokazy i wieczory",
+      "desc": "Wieczorne atrakcje dla każdego: turnieje rycerskie, musicale, kolacje z pokazem, flamenco i więcej."
     },
     "1265045434": {
       "name": "Nurkowanie i wędkarstwo",
       "desc": "Wędkarstwo morskie i nurkowanie w Oceanie Atlantyckim pod opieką doświadczonych instruktorów."
     },
-    "1750147182": {
-      "name": "Atrakcje VIP",
-      "desc": "Kameralne wycieczki w małych grupach z indywidualną opieką i najwyższym komfortem."
+    "1265046317": {
+      "name": "Sporty wodne",
+      "desc": "Atrakcje wodne na plażach Teneryfy: skutery wodne, kajaki, parasailing i inne."
     },
-    "1717760499": {
-      "name": "Gastronomia",
-      "desc": "Poznaj smaki Teneryfy podczas wycieczek do winnic, serowarni i lokalnych gospodarstw."
+    "1312481776": {
+      "name": "Wycieczki autokarowe",
+      "desc": "Wycieczki po Teneryfie i La Gomerze klimatyzowanymi autokarami z opieką profesjonalnych przewodników."
     },
-    "1780307100": {
-      "name": "Wypożyczalnia artykułów dla dzieci",
-      "desc": "Wynajem łóżeczek, wózków, fotelików samochodowych i akcesoriów dziecięcych z dostawą i odbiorem."
-    },
-    "1457430923": {
-      "name": "Wynajem aut i motocykli",
-      "desc": "Zwiedzaj Teneryfę nowoczesnymi samochodami i motocyklami z dostawą do hotelu lub na lotnisko."
-    },
-    "1779974235": {
-      "name": "Wycieczki tuk-tukiem",
-      "desc": "Stylowe przejażdżki miejskie elektrycznym tuk-tukiem: szybko, ekologicznie i niezapomnianie."
-    },
-    "1403121758": {
-      "name": "Wycieczki i wynajem rowerów",
-      "desc": "Wypożyczalnia rowerów, hulajnóg elektrycznych i skuterów oraz trasy rowerowe po Teneryfie."
+    "1312487407": {
+      "name": "Przygoda i natura",
+      "desc": "Aktywny wypoczynek: quady, gokarty, trekking, paralotnie, jeep safari i wiele więcej."
     },
     "1394099409": {
       "name": "Transfery lotniskowe",
       "desc": "Indywidualne i grupowe transfery z lotniska lub hotelu, opcjonalnie z przewodnikiem."
     },
+    "1403121758": {
+      "name": "Wycieczki i wynajem rowerów",
+      "desc": "Wypożyczalnia rowerów, hulajnóg elektrycznych i skuterów oraz trasy rowerowe po Teneryfie."
+    },
+    "1426163087": {
+      "name": "Kolejka linowa i obserwatorium",
+      "desc": "Odkryj najwyższy szczyt Hiszpanii kolejką linową na Teide i odwiedź obserwatorium słoneczne Izaña."
+    },
+    "1445940121": {
+      "name": "Bilety wstępu",
+      "desc": "Kup bilety wcześniej bez kolejek do parków tematycznych i na pokazy na Teneryfie."
+    },
+    "1457430923": {
+      "name": "Wynajem aut i motocykli",
+      "desc": "Zwiedzaj Teneryfę nowoczesnymi samochodami i motocyklami z dostawą do hotelu lub na lotnisko."
+    },
     "1529399015": {
       "name": "Usługi dla osób z niepełnosprawnością",
       "desc": "Wycieczki dostosowanymi autobusami, wynajem wózków, skuterów i sprzętu wspomagającego."
+    },
+    "1717760499": {
+      "name": "Gastronomia",
+      "desc": "Poznaj smaki Teneryfy podczas wycieczek do winnic, serowarni i lokalnych gospodarstw."
+    },
+    "1750147182": {
+      "name": "Atrakcje VIP",
+      "desc": "Kameralne wycieczki w małych grupach z indywidualną opieką i najwyższym komfortem."
+    },
+    "1779974235": {
+      "name": "Wycieczki tuk-tukiem",
+      "desc": "Stylowe przejażdżki miejskie elektrycznym tuk-tukiem: szybko, ekologicznie i niezapomnianie."
+    },
+    "1780307100": {
+      "name": "Wypożyczalnia artykułów dla dzieci",
+      "desc": "Wynajem łóżeczek, wózków, fotelików samochodowych i akcesoriów dziecięcych z dostawą i odbiorem."
     }
   },
   "tours": {
-    "11": { "name": "Wycieczka po wyspie + Masca" },
-    "12": { "name": "Teide i Masca (wielka wycieczka)" },
-    "13": { "name": "Pokaz średniowieczny" },
+    "11": {
+      "name": "Wycieczka po wyspie + Masca",
+      "desc": "Ta wycieczka pozwala poznać prawdziwą esencję Teneryfy w jeden dzień.\n\nDzień zaczynamy od Candelarii — nadmorskiego miasteczka z Bazyliką Matki Bożej z Candelarii oraz monumentalnymi posągami dawnych królów Guanczów na wybrzeżu.\n\nNastępnie udamy się do zabytkowej La Orotavy, spacerując brukowanymi uliczkami obok Domu Balkonów (Casa de los Balcones), placu Ratuszowego i kościoła Nuestra Señora de la Concepción.\n\nKolejny punkt to północna miejscowość Garachico, której historię naznaczyła erupcja wulkanu w 1706 r. Zobaczymy tam naturalne baseny wulkaniczne El Caletón oraz zamek San Miguel, a także będzie czas wolny na obiad.\n\nNa koniec wjedziemy krętymi drogami Parku Krajobrazowego Teno do malowniczej górskiej wioski Masca otoczonej spektakularnymi klifami.",
+      "faq": "W cenie: anglojęzyczny przewodnik, klimatyzowany autokar.\n\nNie wliczone w cenę: obiad.\n\nStart: ok. 08:30.\nCzas trwania: ok. 9 godzin.\n\nWażne: wycieczka rozpoczyna się po zebraniu wszystkich uczestników z punktu najbliższego Twojego hotelu (możliwa przesiadka). Trasa i godziny mogą ulec zmianie ze względu na pogodę.\n\nDostępność: odpowiednia dla osób o ograniczonej mobilności potrafiących samodzielnie wsiąść do autokaru; składany wózek mieści się w luku bagażowym."
+    },
+    "12": {
+      "name": "Teide i Masca (wielka wycieczka)",
+      "desc": "Całodniowa, przekrojowa wycieczka po najważniejszych miejscach Teneryfy i północy wyspy.\n\nPierwszym przystankiem jest Park Narodowy Teide z najwyższym szczytem Hiszpanii — wulkanem Teide. Zatrzymamy się tu na ok. 30 minut, podziwiając wulkaniczną kalderę Las Cañadas del Teide oraz słynne skały Roques de García.\n\nNastępnie zjedziemy do Icod de los Vinos, by zobaczyć słynne, ponad 800-letnie Smocze Drzewo (Drago Milenario), z czasem wolnym na lunch.\n\nKolejne punkty to kolorowe Garachico z lawowymi basenami El Caletón i twierdzą San Miguel oraz przejazd przez Park Krajobrazowy Teno do tradycyjnej wioski Masca.",
+      "faq": "W cenie: anglojęzyczny przewodnik, klimatyzowany autokar.\n\nNie wliczone w cenę: obiad oraz bilet na kolejkę linową na Teide.\n\nStart: ok. 08:30.\nCzas trwania: ok. 9 godzin.\n\nUwaga: przy wyjazdach z Puerto de la Cruz kolejność zwiedzania może przebiegać w odwrotnym kierunku (Icod de los Vinos, Garachico, Masca, Park Narodowy Teide).\n\nDostępność: składany wózek inwalidzki można umieścić w luku bagażowym."
+    },
+    "13": {
+      "name": "Pokaz średniowieczny"
+    },
     "14": {
       "name": "Siam Park",
       "desc": "Siam Park na Teneryfie to jeden z najlepszych parków wodnych na świecie, urządzony w spektakularnej tajskiej scenerii. Czekają tu zarówno ekstremalne zjeżdżalnie, takie jak Tower of Power i The Dragon, jak i spokojny relaks na białej plaży, leniwa rzeka Mai Thai River oraz basen z wielkimi falami Wave Palace.\n\nLeżaki i parasole są wliczone w cenę biletu wstępu. Wszystkie bilety zachowują ważność przez trzy miesiące od daty zakupu.",
       "faq": "Lokalizacja: Costa Adeje (południe Teneryfy).\n\nW cenie: bilet wstępu do parku, leżaki i parasole. Bilety są ważne przez 3 miesiące.\n\nTransfer: z Puerto de la Cruz oraz dalszych stref południa dostępny jest transfer autokarowy po wcześniejszej rezerwacji (transfer z Puerto de la Cruz gwarantuje co najmniej 5 godzin pobytu w parku)."
     },
-    "16": { "name": "Puerto de la Cruz na własną rękę" },
-    "26": { "name": "Jacht Sofía: wędkarstwo pełnomorskie" },
-    "33": { "name": "Jeep safari na Teide i do Maski" },
-    "46": { "name": "Trekking i wędrówki z Canaventura" },
-    "50": { "name": "Safari łodzią podwodną" },
-    "53": { "name": "Rowerowy zjazd z gór" },
-    "54": { "name": "Jeep safari na La Gomerze" },
+    "16": {
+      "name": "Puerto de la Cruz na własną rękę"
+    },
+    "26": {
+      "name": "Jacht Sofía: wędkarstwo pełnomorskie"
+    },
+    "33": {
+      "name": "Jeep safari na Teide i do Maski",
+      "desc": "7-godzinne jeep safari 4x4 łączące największe atrakcje Parku Narodowego Teide (Lista Światowego Dziedzictwa UNESCO) z tradycyjną górską wioską Masca.\n\nTrasa wyrusza z Playa de las Américas przez najwyżej położoną wioskę w Hiszpanii — Vilaflor — oraz punkty widokowe, prowadząc do wielobarwnego krateru Pico Viejo (800 m średnicy) i na spacer wąskimi uliczkami Maski z zabudową z XVIII wieku.\n\nNa każdym przystanku przewodnik dzieli się ciekawostkami, a w trakcie dnia przewidziany jest postój na lunch w tradycyjnej kanaryjskiej restauracji.",
+      "faq": "Jeden kierowca na auto. Kameralne grupy do 8 osób w jeepie (kolumna kilku aut).\n\nObiad nie jest wliczony w cenę (postój w tradycyjnej restauracji lub czas na własny piknik).\n\nZalecenia: zabierz wodę, wygodne i ciepłe ubranie, zakryte buty, nakrycie głowy i krem z filtrem.\n\nBezpłatny odbiór z hotelu lub najbliższego punktu w południowej strefie wyspy. W cenie ubezpieczenie OC."
+    },
+    "46": {
+      "name": "Trekking i wędrówki z Canaventura"
+    },
+    "50": {
+      "name": "Safari łodzią podwodną",
+      "desc": "Wejdź na pokład jednej z najnowocześniejszych łodzi podwodnych na świecie i zanurz się pod powierzchnię Oceanu Atlantyckiego w okolicy Marina de San Miguel.\n\nKrystaliczna woda i bogate życie morskie Teneryfy sprawiają, że to jedyne w swoim rodzaju przeżycie. Na każdym rejsie przewodnik opowiada o łodzi i podwodnym świecie. Usiądziesz przy dużym iluminatorze o średnicy 800 mm, a monitory TV pokażą dodatkowo obraz z innych kamer na zewnątrz.",
+      "faq": "Ograniczenia wiekowe: ze względów bezpieczeństwa dzieci poniżej 2 lat nie mogą brać udziału w rejsie.\n\nMiejsce wypłynięcia: Amarilla Marina (San Miguel de Abona).\nCzas trwania: ok. 1 godziny (łącznie z wejściem i zejściem na ląd).\n\nAudioprzewodnik: dostępny w 12 językach — w tym PO POLSKU — z bezpłatnymi słuchawkami dla każdego uczestnika.\n\nZanurzenia: od niedzieli do piątku o 10:00, 11:00, 12:00, 13:00, 14:00 i 15:00. Dostępne transfery z Costa Adeje, Los Cristianos, Los Gigantes i Puerto de la Cruz. Dozwolone fotografowanie i filmowanie."
+    },
+    "53": {
+      "name": "Rowerowy zjazd z gór"
+    },
+    "54": {
+      "name": "Jeep safari na La Gomerze"
+    },
     "55": {
       "name": "Jeep safari na Teide (pół dnia)",
       "desc": "Wyrusz na ekscytujące, półdniowe jeep safari 4x4 po zapierającym dech w piersiach Parku Narodowym Teide. Ta przygoda jest idealna dla rodzin: zobaczysz wyjątkowe wulkaniczne krajobrazy, takie jak wielobarwny krater Pico Viejo i słynne skały Roques de García. To w sam raz tyle czasu, by zachwycić się urokami i ciekawostkami Teide.\n\nJeep safari wygodnie zabierze Cię w mniej znane zakątki południa Teneryfy, gdzie małe wioski, takie jak Vilaflor, nauczyły się żyć na zboczach uśpionego wulkanu Teide. Jeśli szukasz przygody — właśnie ją znalazłeś! Wycieczka zaczyna się przy Twoim hotelu (lub w pobliskim punkcie), skąd jeep odbierze Cię na chwilę przed startem. Dokładną godzinę potwierdzimy po rezerwacji. Następnie trasa prowadzi do parku narodowego wpisanego na Listę Światowego Dziedzictwa UNESCO, gdzie zobaczysz i poznasz historię tej naturalnej świątyni — m.in. symboliczne skały Roques de García i Pico Viejo.",
       "faq": "Jeden kierowca na samochód. Małe grupy do 8 osób (auta jadą w kolumnie kilku jeepów).\n\nObiad nie jest wliczony w cenę. Podczas wycieczki jest postój w tradycyjnej restauracji, gdzie można zjeść obiad, lub czas wolny na własny piknik w okolicy.\n\nZalecenia: zabierz wodę, wygodne i ciepłe ubrania, wygodne buty, nakrycie głowy i krem z filtrem.\n\nBezpłatny odbiór z hotelu lub najbliższego punktu. Z południowej części wyspy.\n\nW cenie ubezpieczenie OC."
     },
-    "66": { "name": "Park linowy Forestal Park" },
-    "67": { "name": "Piramidy w Güímar" },
+    "66": {
+      "name": "Park linowy Forestal Park"
+    },
+    "67": {
+      "name": "Piramidy w Güímar"
+    },
     "69": {
       "name": "Katamaran Freebird",
       "desc": "Wypłyń na pokładzie katamaranu Freebird i przeżyj wyjątkową morską przygodę na Teneryfie: zrelaksuj się w słońcu i obserwuj wieloryby oraz delfiny w ich naturalnym środowisku. Poznaj ich zwyczaje w jednym z najlepszych miejsc na świecie do obserwacji waleni.\n\nWybierz 3-godzinny rejs wzdłuż wybrzeża Costa Adeje lub pełną, 4,5-godzinną wyprawę do imponujących klifów Los Gigantes i zatoki Masca. Po obserwacji wielorybów i delfinów czeka Cię orzeźwiająca kąpiel w oceanie. Katamarany Freebird działają zgodnie z Kartą Zrównoważonej Obserwacji Waleni Turismo de Tenerife.",
       "faq": "Miejsce wypłynięcia: port Puerto Colón.\n\nW cenie:\n— Rejs 3-godzinny: kanapka i napoje (napoje bezalkoholowe, piwo, wino i woda).\n— Rejs 4,5-godzinny: marynowany kurczak z kanaryjskimi ziemniakami „papas arrugadas” z sosem mojo, sałatka, pieczywo oraz napoje (napoje bezalkoholowe, piwo, wino i woda).\n\nCertyfikaty: Błękitna Flaga (Blue Flag) — oficjalne zezwolenie na odpowiedzialną obserwację waleni na Wyspach Kanaryjskich."
     },
-    "74": { "name": "Kolejka linowa na Teide" },
-    "78": { "name": "Santa Cruz, La Laguna i las wawrzynowy" },
-    "92": { "name": "Przygoda w buggy" },
-    "97": { "name": "Zachód słońca i gwiazdy na Teide" },
-    "101": { "name": "Lot helikopterem Helidream" },
-    "111": { "name": "Tylko dla dorosłych: katamaran Abrazo" },
-    "116": { "name": "Quady Quad Squad Tenerife" },
-    "127": { "name": "Mr. Bike — wypożyczalnia rowerów" },
-    "134": { "name": "Obserwatorium Teide" },
-    "137": { "name": "Wycieczka astronomiczna" },
-    "139": { "name": "Plaże i targi południa" },
-    "155": { "name": "Diving Atlantis: próbne nurkowanie" },
-    "167": { "name": "Flamenco w Casa Ábaco" },
-    "168": { "name": "Bilet do dwóch parków (Twin Ticket)" },
-    "169": { "name": "Bilet do dwóch parków" },
-    "175": { "name": "Plantacja bananów: wycieczka" },
-    "180": { "name": "Wędkarstwo morskie Raggie" },
-    "186": { "name": "Jeep safari do Maski" },
-    "189": { "name": "Atlantic Moto — wypożyczalnia motocykli" },
-    "200": { "name": "Safari buggy na Teneryfie" },
-    "215": { "name": "Ośrodek jeździecki Xanadú" },
-    "216": { "name": "Smaki i wina Teneryfy" },
-    "222": { "name": "Teide nocą" },
-    "240": { "name": "Wejście na szczyt Teide + kolejka linowa" },
-    "245": { "name": "Wycieczka na Teide + kolejka linowa" },
-    "264": { "name": "Paralotnie Brisa Paragliding Tenerife" },
-    "270": { "name": "White Tenerife: ekokatamaran" },
-    "273": { "name": "Gokarty Las Américas" },
-    "281": { "name": "Obserwacje astronomiczne" },
-    "283": { "name": "Czarter jachtów Tenerife Sailing Charters" },
-    "284": { "name": "Kolacja z pokazem Scandal" },
-    "301": { "name": "Wycieczka na Gran Canarię" },
-    "303": { "name": "Wejście VIP na szczyt Teide pieszo" },
-    "306": { "name": "Wypożyczalnia rowerów na Teneryfie" },
-    "310": { "name": "Nocne niebo Teneryfy" },
-    "314": { "name": "Muzeum Artlandya" },
-    "321": { "name": "Pokaz flamenco w Sala Coliseo" },
-    "326": { "name": "La Gomera" },
-    "328": { "name": "Park smoczego drzewa" },
-    "330": { "name": "Park morski w Santa Cruz" },
+    "74": {
+      "name": "Kolejka linowa na Teide",
+      "desc": "Dla rdzennych mieszkańców wyspy, Guanczów, wulkan Teide był świętą górą. Wjazd kolejką linową pozwala podziwiać największy park narodowy Wysp Kanaryjskich z wysokości 3 555 m n.p.m.\n\nZmienne światło dnia, wulkaniczne formacje i majestatyczna cisza sprawiają, że każda wizyta jest niepowtarzalna. Jeśli chcesz połączyć wjazd kolejką z wycieczką autokarową, wybierz odpowiednią opcję z transferem.",
+      "faq": "Ograniczenia: ze względu na dużą wysokość wjazd kolejką jest zabroniony dla osób z chorobami serca, kobiet w ciąży oraz dzieci poniżej 3 lat.\n\nZgodnie z przepisami bezpieczeństwa osoby z niepełnosprawnością ruchową nie mogą korzystać z kolejki linowej ze względu na ryzyko ewentualnej ewakuacji. W razie awarii technicznej powrót z górnej stacji odbywa się pieszo stromymi szlakami górskimi."
+    },
+    "78": {
+      "name": "Santa Cruz, La Laguna i las wawrzynowy"
+    },
+    "92": {
+      "name": "Przygoda w buggy",
+      "desc": "Szukasz emocji i adrenaliny podczas pobytu na Teneryfie? Top Buggy Adventure zaprasza za kierownicę buggy, by odkryć spektakularne wulkaniczne zakątki południa wyspy.\n\nPod opieką doświadczonego zespołu przejedziesz bezpieczną, pełną wrażeń trasę — idealną dla par, rodzin i grup przyjaciół.",
+      "faq": "Odbiór na życzenie: Fañabé, Torviscas, Golf del Sur, Los Cristianos, Las Américas. Baza: strefa Las Chafiras (ul. Plasencia, bud. C15).\n\nWymagania: kierowca musi mieć ukończone 18 lat i ważne prawo jazdy (tymczasowe dokumenty nie są akceptowane). Pojazdy: CFMOTO 1000 i CAN-AM 1000R z automatyczną skrzynią biegów (2- i 4-osobowe).\n\nDzieci: od 1,20 m wzrostu w buggy 2-osobowym; od 3 lat w foteliku w buggy 4-osobowym.\n\nObowiązkowe zakryte obuwie; zalecane ciepłe ubranie."
+    },
+    "97": {
+      "name": "Zachód słońca i gwiazdy na Teide",
+      "desc": "Podziwiaj magiczny zachód słońca na najwyższym szczycie Hiszpanii i obserwuj gwiazdy na jednym z najlepszych miejsc astronomicznych świata.\n\nKolejka linowa zabierze Cię na 3 555 m n.p.m., by zobaczyć słynny cień Teide na horyzoncie. Po zachodzie słońca czeka kolacja piknikowa przy dolnej stacji kolejki oraz obserwacja nocnego nieba przez teleskopy z certyfikowanymi przewodnikami Starlight.",
+      "faq": "Czas trwania: ok. 8 godzin. Przewodnik w języku angielskim i hiszpańskim.\n\nOgraniczenia: osoby w sandałach, szortach lub krótkich rękawach nie zostaną wpuszczone ze względu na niskie temperatury wieczorem. Dzieci poniżej 8 lat nie mogą brać udziału w tej nocnej wycieczce.\n\nZe względu na przejazd kolejką linową obowiązuje zakaz wstępu dla kobiet w ciąży, osób z chorobami krążenia i z ograniczoną mobilnością. Zwierzęta są niedozwolone."
+    },
+    "101": {
+      "name": "Lot helikopterem Helidream"
+    },
+    "111": {
+      "name": "Tylko dla dorosłych: katamaran Abrazo"
+    },
+    "116": {
+      "name": "Quady Quad Squad Tenerife"
+    },
+    "127": {
+      "name": "Mr. Bike — wypożyczalnia rowerów"
+    },
+    "134": {
+      "name": "Obserwatorium Teide",
+      "desc": "Wyspy Kanaryjskie (obok Chile i Hawajów) to jedno z trzech najlepszych miejsc na Ziemi do obserwacji nieba. Obserwatorium Teide na wysokości 2 390 m w strefie Izaña (37. km drogi TF-24) jest największym obserwatorium słonecznym na świecie.\n\nPodczas zwiedzania z przewodnikiem poznasz pracę europejskich teleskopów i projektów Instytutu Astrofizyki Wysp Kanaryjskich.",
+      "faq": "Dla osób z własnym dojazdem: należy stawić się przy bramie Obserwatorium najpóźniej 15 minut przed rozpoczęciem zwiedzania (spóźnieni nie zostaną wpuszczeni). Od szlabanu do wejścia jest 2 km, dlatego konieczny jest własny samochód lub taksówka czekająca na miejscu.\n\nRowery są niedozwolone. Dzieci poniżej 8 lat nie mogą uczestniczyć. Przewodnik dostępny w języku hiszpańskim, angielskim i/lub niemieckim."
+    },
+    "137": {
+      "name": "Wycieczka astronomiczna",
+      "desc": "Idealna wycieczka dla pasjonatów astronomii. Zaczynamy od wizyty w Obserwatorium Teide z przewodnikiem Starlight, który opowie o czystości kanaryjskiego nieba i umożliwi obserwację Słońca przez teleskop.\n\nPo zachodzie słońca nad wulkanem i oceanem udamy się w okolice dolnej stacji kolejki na nocne obserwacje gwiazd, planet i galaktyk gołym okiem oraz przez teleskopy dalekiego zasięgu (z Teide widać 83 z 88 gwiazdozbiorów). W trakcie przewidziana jest przerwa na posiłek.",
+      "faq": "Przewodnik Starlight: po angielsku lub hiszpańsku. Opcja VIP Private Tour obejmuje prywatną grupę do 4 osób (maks. 8 za dopłatą).\n\nOgraniczenia: obowiązkowe zakryte obuwie i ciepłe ubranie (sandały, szorty i krótkie rękawy nie są akceptowane). Dzieci poniżej 8 lat nie są przyjmowane na program wieczorny i nocny. Niezalecane dla osób z problemami kardiologicznymi, oddechowymi lub trudnościami w poruszaniu się."
+    },
+    "139": {
+      "name": "Plaże i targi południa"
+    },
+    "155": {
+      "name": "Diving Atlantis: próbne nurkowanie"
+    },
+    "167": {
+      "name": "Flamenco w Casa Ábaco"
+    },
+    "168": {
+      "name": "Bilet do dwóch parków (Twin Ticket)",
+      "desc": "Twin Ticket to korzystny cenowo bilet łączony do dwóch najlepszych parków na świecie: ogrodu zoologicznego Loro Parque (Puerto de la Cruz) oraz parku wodnego Siam Park (Costa Adeje).\n\nW Loro Parque czeka największa na świecie kolekcja papug, akwarium z rekinami, pingwiny, orki i pokazy. Siam Park to największy park wodny Europy (185 000 m²) w tajskim stylu z ekstremalnymi zjeżdżalniami i plażą.",
+      "faq": "Godziny otwarcia:\n— Loro Parque: 08:30–18:45 codziennie przez cały rok.\n— Siam Park: 10:00–18:00 (maj–październik) oraz 10:00–17:00 (listopad–kwiecień).\n\nUwaga: system Twin Ticket wykorzystuje przy wejściu weryfikację odcisku palca.\n\nTransport: bezpłatny autobus do Siam Park kursuje co 30 minut z głównych przystanków w Costa Adeje, Los Cristianos i Las Américas. Do Loro Parque dostępny jest płatny transfer z południa lub bezpłatny pociąg w Puerto de la Cruz."
+    },
+    "169": {
+      "name": "Bilet do dwóch parków"
+    },
+    "175": {
+      "name": "Plantacja bananów: wycieczka"
+    },
+    "180": {
+      "name": "Wędkarstwo morskie Raggie"
+    },
+    "186": {
+      "name": "Jeep safari do Maski"
+    },
+    "189": {
+      "name": "Atlantic Moto — wypożyczalnia motocykli"
+    },
+    "200": {
+      "name": "Safari buggy na Teneryfie"
+    },
+    "215": {
+      "name": "Ośrodek jeździecki Xanadú"
+    },
+    "216": {
+      "name": "Smaki i wina Teneryfy"
+    },
+    "222": {
+      "name": "Teide nocą",
+      "desc": "Oryginalna wycieczka „Teide nocą”! Popołudniowy przejazd przez lasy sosnowe do Parku Narodowego Teide z przystankami w najlepszych punktach widokowych.\n\nNa wysokości ok. 2 000 m obejrzysz zachód słońca ponad morzem chmur z widokiem na La Gomerę. Następnie zjesz trzydaniową kolację z hiszpańskimi winami w jednej z najwyżej położonych restauracji Teneryfy, a wieczór zwieńczy pokaz nieba z certyfikowanymi przewodnikami Starlight, laserami i teleskopami.",
+      "faq": "W cenie: trzydaniowa kolacja oraz anglojęzyczny przewodnik (dostępne także terminy z językiem niemieckim, francuskim i niderlandzkim).\n\nZalecenia: obowiązkowo ciepłe ubranie i wygodne buty.\n\nDni wyjazdów (język angielski): strefa Los Gigantes – Los Cristianos (wt., czw., pt., niedz.), Golf del Sur / Costa Adeje (pt.), Puerto de la Cruz (śr., pt.).\n\nDostępność: składany wózek inwalidzki można umieścić w luku bagażowym."
+    },
+    "240": {
+      "name": "Wejście na szczyt Teide + kolejka linowa"
+    },
+    "245": {
+      "name": "Wycieczka na Teide + kolejka linowa",
+      "desc": "Poznaj Park Narodowy Teide podczas wycieczki z oficjalnym przewodnikiem oraz biletami na kolejkę linową w obie strony.\n\nNa górnej stacji wybierzesz jedną z trzech tras widokowych (La Rambleta, Sendero de La Fortaleza lub punkt widokowy na krater Pico Viejo). Rezerwacja obejmuje bezpłatny cyfrowy audioprzewodnik Teide Legend w 8 językach — w tym PO POLSKU — oraz wstęp na wystawę „Nauka i Legenda”.",
+      "faq": "W cenie: bilet na kolejkę linową Teide w górę i w dół, cyfrowy audioprzewodnik Teide Legend (iOS/Android, dostępny m.in. po polsku), oficjalny przewodnik (EN/ES/DE/FR/IT/NL), transport z północy lub południa, wystawa „Nauka i Legenda”.\n\nNie wliczone w cenę: wyżywienie oraz zezwolenie na piesze wejście na sam szczyt krateru.\n\nOgraniczenia: obowiązkowe obuwie sportowe lub trekkingowe. Zakaz wjazdu dla dzieci poniżej 3 lat, kobiet w ciąży, osób z chorobami krążenia oraz z niepełnosprawnością ruchową. Pobyt na górnej stacji trwa do 1 godziny."
+    },
+    "264": {
+      "name": "Paralotnie Brisa Paragliding Tenerife"
+    },
+    "270": {
+      "name": "White Tenerife: ekokatamaran"
+    },
+    "273": {
+      "name": "Gokarty Las Américas"
+    },
+    "281": {
+      "name": "Obserwacje astronomiczne"
+    },
+    "283": {
+      "name": "Czarter jachtów Tenerife Sailing Charters"
+    },
+    "284": {
+      "name": "Kolacja z pokazem Scandal"
+    },
+    "301": {
+      "name": "Wycieczka na Gran Canarię"
+    },
+    "303": {
+      "name": "Wejście VIP na szczyt Teide pieszo"
+    },
+    "306": {
+      "name": "Wypożyczalnia rowerów na Teneryfie"
+    },
+    "310": {
+      "name": "Nocne niebo Teneryfy"
+    },
+    "314": {
+      "name": "Muzeum Artlandya"
+    },
+    "321": {
+      "name": "Pokaz flamenco w Sala Coliseo"
+    },
+    "326": {
+      "name": "La Gomera",
+      "desc": "Chcesz odkryć sąsiednią wyspę La Gomera podczas jednodniowej wycieczki z Teneryfy? Wyruszamy promem z portu Los Cristianos.\n\nAutokarem przejedziemy przez malowniczą dolinę Hermigua do Agulo, gdzie podczas lokalnego lunchu zobaczymy pokaz języka gwizdanego „silbo gomero” (dziedzictwo UNESCO). Odwiedzimy też prastare lasy wawrzynowe Parku Narodowego Garajonay, imponującą skałę Roque de Agando i stolicę San Sebastián ze śladami Krzysztofa Kolumba.",
+      "faq": "Start: ok. 08:00. Czas trwania: ok. 10 godzin.\n\nWAŻNE: przy wejściu na prom każdy pasażer musi okazać ważny dowód osobisty lub paszport (brak dokumentu uniemożliwi wejście na pokład).\n\nProsimy o zgłoszenie alergii i preferencji żywieniowych (np. menu wegetariańskie) podczas rezerwacji.\n\nDostępność: składany wózek można umieścić w luku bagażowym autokaru."
+    },
+    "328": {
+      "name": "Park smoczego drzewa"
+    },
+    "330": {
+      "name": "Park morski w Santa Cruz"
+    },
     "340": {
       "name": "Teide (pół dnia)",
       "desc": "Podczas tej półdniowej wycieczki odwiedzisz największy i najstarszy park narodowy Wysp Kanaryjskich, a po powrocie do hotelu zostanie Ci jeszcze czas na odpoczynek przez resztę dnia. Trasa prowadzi od wybrzeża ku najwyższemu punktowi Teneryfy przez kanaryjskie lasy sosnowe i tradycyjne górskie wioski, takie jak Vilaflor.\n\nNastępnie zagłębimy się w wulkaniczne krajobrazy i pola zastygłej lawy. Zatrzymamy się w punktach widokowych, aby podziwiać jedną z największych kalder świata — Las Cañadas del Teide — oraz odwiedzimy słynne formacje skalne Los Roques de García u stóp najwyższego szczytu Hiszpanii, wulkanu Teide (3 718 m n.p.m.). Uwaga: wycieczka nie obejmuje wjazdu kolejką linową na Teide ani wizyty na jej stacji. W drodze powrotnej nadal będziesz podziwiać niezwykłe krajobrazy parku narodowego.",
       "faq": "W cenie: transport klimatyzowanym autokarem, opieka i komentarz przewodnika.\n\nNie wliczone w cenę: wyżywienie, bilet na kolejkę linową na Teide.\n\nCzas trwania: około 4–5 godzin.\n\nWażne informacje: wycieczka rozpoczyna się po zebraniu wszystkich uczestników. Odbiór odbywa się w punkcie najbliższym Twojego hotelu; możliwa jest przesiadka między autokarami. Program nie przewiduje przerwy obiadowej, dlatego warto zabrać przekąskę i wodę. Wycieczka nie obejmuje wjazdu kolejką linową na Teide. Trasa i godziny mogą ulec zmianie z powodu warunków pogodowych lub przyczyn niezależnych od organizatora.\n\nDostępność: atrakcja jest dostępna dla osób o ograniczonej mobilności, o ile mogą samodzielnie wsiąść do autokaru. Na części przystanków teren może być nierówny lub pochyły. Składany wózek inwalidzki można umieścić w luku bagażowym autokaru."
     },
-    "347": { "name": "Pokaz flamenco Olé" },
-    "359": { "name": "Dom Wina (Casa del Vino)" },
-    "362": { "name": "Impreza przy basenie Utopía" },
-    "403": { "name": "La Gomera VIP" },
-    "416": { "name": "Winnica Bodegas Ferrera" },
-    "427": { "name": "Przygoda Silent Disco" },
-    "432": { "name": "Historia: ewolucja muzyki" },
-    "438": { "name": "Serowarnia Montesdeoca" },
-    "439": { "name": "Quady Jurassic Quad Tenerife" },
-    "440": { "name": "Tuk-tuk Teneryfa" },
-    "453": { "name": "Browar TACOA" },
-    "459": { "name": "Wycieczka motocyklowa po Teneryfie" },
-    "460": { "name": "Wycieczka motocyklowa po Teneryfie: wynajem" },
-    "468": { "name": "Green Car: wypożyczalnia skuterów" },
-    "477": { "name": "Rezerwat przyrody San Blas" },
-    "480": { "name": "Teide Exclusive" },
-    "481": { "name": "JLD Excursions — wycieczki quadami" },
-    "482": { "name": "Wypożyczalnia hulajnóg Punto Patinete" },
-    "492": { "name": "Wycieczka na Teide" },
-    "505": { "name": "Los Rápidos" },
-    "508": { "name": "Masca + Teide VIP" },
-    "509": { "name": "La Laguna + Anaga VIP" },
-    "510": { "name": "Wycieczka dookoła wyspy VIP" },
-    "511": { "name": "Wycieczka na La Gomerę VIP" },
-    "512": { "name": "Quady Click and Quads" },
-    "513": { "name": "Wycieczka na Teide VIP" },
-    "514": { "name": "La Palma z obiadem" },
-    "515": { "name": "Teide nocą VIP" },
-    "516": { "name": "Wycieczka astronomiczna VIP" },
-    "517": { "name": "Luksusowy jacht Bellini" },
-    "519": { "name": "Nurkowanie Big Fish Diving" },
-    "534": { "name": "Loro Parque: wycieczka Diamond" },
-    "535": { "name": "Loro Parque: wstęp i obiad w Brunellis" },
-    "536": { "name": "Loro Parque: bilet all inclusive" },
-    "537": { "name": "Siam Park: kabina VIP" },
-    "538": { "name": "Siam Park: bilet all inclusive" },
-    "539": { "name": "Siam Park: domek VIP" },
-    "540": { "name": "Siam Park: willa VIP" },
-    "541": { "name": "Siam Park: Champagne Club" },
-    "543": { "name": "Loro Parque: wstęp i transfer z południa Teneryfy" },
-    "548": { "name": "Rejs łodzią Los Gigantes Blue" },
-    "554": { "name": "Tuk-tuk Santa Cruz de Tenerife" },
-    "555": { "name": "Tuk-tuk: Costa Adeje i południe Teneryfy" },
-    "556": { "name": "Tuk-tuk: Puerto de la Cruz i La Orotava" },
-    "558": { "name": "Historyczny spacer i szlak bananowy w Guía de Isora" },
-    "562": { "name": "Rejs z szampanem" },
-    "563": { "name": "Teneryfa i La Gomera (3 dni)" },
-    "564": { "name": "Teneryfa, La Gomera i La Palma (5 dni)" },
-    "565": { "name": "Teneryfa, La Gomera, La Palma i El Hierro (7 dni)" },
-    "566": { "name": "Diving Atlantis: snorkeling" },
-    "569": { "name": "Czarter prywatnej motorówki — Capitan Tres" },
-    "571": { "name": "Escape room Adventure Hunt" },
-    "573": { "name": "Ekofarma Tuno Canarias" },
-    "577": { "name": "Windward Catch: czarter wędkarski" },
-    "580": { "name": "SeaTREK: podwodny spacer w hełmie" },
-    "581": { "name": "Arona: pokaz muzyki i tradycji kanaryjskich" },
-    "585": { "name": "Młyn gofio w El Hoyo" },
-    "586": { "name": "Dom Balkonów (Casa de los Balcones)" }
+    "347": {
+      "name": "Pokaz flamenco Olé"
+    },
+    "359": {
+      "name": "Dom Wina (Casa del Vino)"
+    },
+    "362": {
+      "name": "Impreza przy basenie Utopía"
+    },
+    "403": {
+      "name": "La Gomera VIP"
+    },
+    "416": {
+      "name": "Winnica Bodegas Ferrera"
+    },
+    "427": {
+      "name": "Przygoda Silent Disco"
+    },
+    "432": {
+      "name": "Historia: ewolucja muzyki"
+    },
+    "438": {
+      "name": "Serowarnia Montesdeoca"
+    },
+    "439": {
+      "name": "Quady Jurassic Quad Tenerife"
+    },
+    "440": {
+      "name": "Tuk-tuk Teneryfa"
+    },
+    "453": {
+      "name": "Browar TACOA"
+    },
+    "459": {
+      "name": "Wycieczka motocyklowa po Teneryfie"
+    },
+    "460": {
+      "name": "Wycieczka motocyklowa po Teneryfie: wynajem"
+    },
+    "468": {
+      "name": "Green Car: wypożyczalnia skuterów"
+    },
+    "477": {
+      "name": "Rezerwat przyrody San Blas"
+    },
+    "480": {
+      "name": "Teide Exclusive"
+    },
+    "481": {
+      "name": "JLD Excursions — wycieczki quadami"
+    },
+    "482": {
+      "name": "Wypożyczalnia hulajnóg Punto Patinete"
+    },
+    "492": {
+      "name": "Wycieczka na Teide"
+    },
+    "505": {
+      "name": "Los Rápidos"
+    },
+    "508": {
+      "name": "Masca + Teide VIP"
+    },
+    "509": {
+      "name": "La Laguna + Anaga VIP"
+    },
+    "510": {
+      "name": "Wycieczka dookoła wyspy VIP"
+    },
+    "511": {
+      "name": "Wycieczka na La Gomerę VIP"
+    },
+    "512": {
+      "name": "Quady Click and Quads",
+      "desc": "Wyjątkowe wyprawy quadami po najbardziej autentycznej północy Teneryfy — połączenie górskich krajobrazów, lokalnej historii i adrenaliny.\n\n— Trasa na Teide (100% asfaltu): przez zabytkowe centrum La Orotavy, lasy sosnowe i pola lawy do punktów widokowych La Bermeja i Corral del Niño (2 300 m n.p.m.) z widokiem na Teide i morze chmur, z przekąską i napojem.\n— Trasa Off-Road na północy: z Puerto de la Cruz na dziką plażę, Los Realejos oraz 30-minutowy odcinek terenowy do punktu widokowego El Lance (800 m) nad doliną Orotavy.",
+      "faq": "Kierowca: ukończone 18 lat i ważne prawo jazdy kategorii B.\nPasażerowie: od 7 lat.\nMaksymalna łączna waga na jednego quada: 175 kg."
+    },
+    "513": {
+      "name": "Wycieczka na Teide VIP"
+    },
+    "514": {
+      "name": "La Palma z obiadem"
+    },
+    "515": {
+      "name": "Teide nocą VIP"
+    },
+    "516": {
+      "name": "Wycieczka astronomiczna VIP"
+    },
+    "517": {
+      "name": "Luksusowy jacht Bellini"
+    },
+    "519": {
+      "name": "Nurkowanie Big Fish Diving"
+    },
+    "534": {
+      "name": "Loro Parque: wycieczka Diamond"
+    },
+    "535": {
+      "name": "Loro Parque: wstęp i obiad w Brunellis"
+    },
+    "536": {
+      "name": "Loro Parque: bilet all inclusive"
+    },
+    "537": {
+      "name": "Siam Park: kabina VIP"
+    },
+    "538": {
+      "name": "Siam Park: bilet all inclusive"
+    },
+    "539": {
+      "name": "Siam Park: domek VIP"
+    },
+    "540": {
+      "name": "Siam Park: willa VIP"
+    },
+    "541": {
+      "name": "Siam Park: Champagne Club"
+    },
+    "543": {
+      "name": "Loro Parque: wstęp i transfer z południa Teneryfy",
+      "desc": "Spędź niezapomniany dzień w Loro Parque — jednym z najsłynniejszych ogrodów zoologicznych na świecie, cenionym za ochronę przyrody i dobrostan zwierząt.\n\nPakiet obejmuje bilet wstępu oraz wygodny transfer w obie strony z południa Teneryfy. Zobaczysz orki, delfiny, pingwiny, goryle, tygrysy, największą kolekcję papug na świecie i edukacyjne pokazy dla całej rodziny.",
+      "faq": "Dni i strefy odbioru:\n— Od Playa Paraíso do Los Gigantes: poniedziałek i środa.\n— Golf del Sur: wtorek i czwartek.\n— El Médano i Costa del Silencio: wtorek.\n\nW cenie: bilet wstępu i transfer autokarem (gwarantowane co najmniej 5 godzin w parku).\n\nPrzedziały wiekowe w autokarze: dzieci 3–11 lat; maluchy 2–3 lata (bilet nieuwzględniony); niemowlęta 0–1 rok."
+    },
+    "548": {
+      "name": "Rejs łodzią Los Gigantes Blue"
+    },
+    "554": {
+      "name": "Tuk-tuk Santa Cruz de Tenerife"
+    },
+    "555": {
+      "name": "Tuk-tuk: Costa Adeje i południe Teneryfy"
+    },
+    "556": {
+      "name": "Tuk-tuk: Puerto de la Cruz i La Orotava"
+    },
+    "558": {
+      "name": "Historyczny spacer i szlak bananowy w Guía de Isora"
+    },
+    "562": {
+      "name": "Rejs z szampanem"
+    },
+    "563": {
+      "name": "Teneryfa i La Gomera (3 dni)"
+    },
+    "564": {
+      "name": "Teneryfa, La Gomera i La Palma (5 dni)"
+    },
+    "565": {
+      "name": "Teneryfa, La Gomera, La Palma i El Hierro (7 dni)"
+    },
+    "566": {
+      "name": "Diving Atlantis: snorkeling"
+    },
+    "569": {
+      "name": "Czarter prywatnej motorówki — Capitan Tres"
+    },
+    "571": {
+      "name": "Escape room Adventure Hunt"
+    },
+    "573": {
+      "name": "Ekofarma Tuno Canarias"
+    },
+    "577": {
+      "name": "Windward Catch: czarter wędkarski"
+    },
+    "580": {
+      "name": "SeaTREK: podwodny spacer w hełmie"
+    },
+    "581": {
+      "name": "Arona: pokaz muzyki i tradycji kanaryjskich"
+    },
+    "585": {
+      "name": "Młyn gofio w El Hoyo"
+    },
+    "586": {
+      "name": "Dom Balkonów (Casa de los Balcones)"
+    }
   },
   "events": {
     "20": {

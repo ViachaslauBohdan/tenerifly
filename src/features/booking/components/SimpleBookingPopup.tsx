@@ -16,6 +16,7 @@ import {
 } from "@mantine/core";
 import { DatePickerInput, DatesProvider } from "@mantine/dates";
 import type { DatesRangeValue } from "@mantine/dates";
+import "@mantine/dates/styles.css";
 import { useMediaQuery } from "@mantine/hooks";
 import { IconSend, IconCalendar, IconCheck, IconX } from "@tabler/icons-react";
 import type { Locale } from "@/types/locale";

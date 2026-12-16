@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import "../../styles/globals.css";
-import "@mantine/core/styles.css";
-import "@mantine/dates/styles.css";
 import { LOCALES } from "@/lib/locale";
 import type { Locale } from "@/types/locale";
 import {

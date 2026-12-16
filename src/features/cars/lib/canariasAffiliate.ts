@@ -52,5 +52,5 @@ export function getCanariasRentacarBannerImageUrl(
 ): string {
   const path = resolveCanariasPath(appLocale);
   const suffix = canariasPathToBannerSuffix[path] ?? "EN";
-  return `${BASE}/Content/images/banner/afiliados-themes/1/dim6${suffix}.jpg`;
+  return `/images/canarias/dim6${suffix}.jpg`;
 }

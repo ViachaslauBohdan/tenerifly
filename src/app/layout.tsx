@@ -4,7 +4,6 @@ import {headers} from "next/headers";
 import {Inter} from "next/font/google";
 import "../styles/globals.css";
 import "@mantine/core/styles.css";
-import "@mantine/dates/styles.css";
 import {ColorSchemeScript} from "@mantine/core";
 import {MantineProvider} from "@/components/providers/MantineProvider";
 

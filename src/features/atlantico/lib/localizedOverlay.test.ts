@@ -29,9 +29,9 @@ describe("localizeAtlanticoTour", () => {
   });
 
   it("keeps English fields that have no translation", () => {
-    const tour = { id: "1", code: "97", name: "Sunset and Stars on Teide", desc: "EN" };
+    const tour = { id: "1", code: "13", name: "Medieval Show", desc: "EN" };
     const result = localizeAtlanticoTour(tour, "ua");
-    expect(result.name).toBe("Захід сонця і зорі на Тейде");
+    expect(result.name).toBe("Середньовічне шоу");
     expect(result.desc).toBe("EN");
   });
 });
