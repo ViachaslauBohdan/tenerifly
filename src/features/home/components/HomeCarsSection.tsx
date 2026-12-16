@@ -88,6 +88,8 @@ export function HomeCarsSection({
             <img
               src={getCanariasRentacarBannerImageUrl(language)}
               alt="rentacar canarias.com"
+              loading="lazy"
+              decoding="async"
               className="max-w-full h-auto"
             />
           </a>

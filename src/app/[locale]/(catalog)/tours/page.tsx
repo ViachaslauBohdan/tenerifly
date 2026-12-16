@@ -2,6 +2,7 @@ import { SITE_BRAND } from "@/lib/site";
 import { Metadata } from "next";
 import { Suspense } from "react";
 import ToursPageClient from "@/features/tours/components/ToursPageClient";
+import { listAtlanticoClassificationsWithCounts } from "@/features/atlantico/lib/client";
 import { LOCALES } from "@/lib/locale";
 import type { Locale } from "@/types/locale";
 import {
@@ -56,10 +57,19 @@ export async function generateMetadata({
   };
 }
 
-export default async function ToursPage() {
+export default async function ToursPage({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}) {
+  const { locale } = await params;
+  const initialClassifications = await listAtlanticoClassificationsWithCounts(
+    locale
+  ).catch(() => []);
+
   return (
     <Suspense fallback={null}>
-      <ToursPageClient />
+      <ToursPageClient initialClassifications={initialClassifications} />
     </Suspense>
   );
 }

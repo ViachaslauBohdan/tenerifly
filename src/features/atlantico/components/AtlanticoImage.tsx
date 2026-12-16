@@ -39,7 +39,6 @@ export function AtlanticoImage({
       alt={alt}
       fill
       priority={priority}
-      unoptimized
       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       className={`object-cover ${onClick ? "cursor-pointer hover:scale-105 transition-transform duration-300" : ""} ${className}`.trim()}
       onClick={onClick}

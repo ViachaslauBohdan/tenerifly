@@ -33,6 +33,7 @@ const inter = Inter({
     variable: "--font-inter",
     subsets: ["latin", "latin-ext", "cyrillic"],
     display: "swap",
+    preload: false,
 });
 
 // 7 days — keep in sync with CMS_PAGE_REVALIDATE in src/config/cmsCache.ts

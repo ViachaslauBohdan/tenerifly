@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CatalogSearchField } from "@/components/CatalogSearchField";
 import {
   catalogSearchCopy,
@@ -23,24 +23,38 @@ import type { Locale } from "@/types/locale";
 
 type AtlanticoTourCatalogProps = {
   locale: Locale | string;
+  initialClassifications?: AtlanticoClassification[];
 };
 
-function AtlanticoTourCatalogApi({ locale }: AtlanticoTourCatalogProps) {
+function AtlanticoTourCatalogApi({
+  locale,
+  initialClassifications,
+}: AtlanticoTourCatalogProps) {
   const { createLocaleLink } = useTranslation();
   const searchParams = useSearchParams();
   const copy = getAtlanticoUiCopy(locale);
   const categoryId = searchParams.get("category") || "";
+  const hasInitial = Boolean(initialClassifications && initialClassifications.length > 0);
+  const initialLocaleRef = useRef<string | null>(
+    hasInitial ? String(locale) : null
+  );
 
   const [classifications, setClassifications] = useState<
     AtlanticoClassification[]
-  >([]);
+  >(initialClassifications ?? []);
   const [tours, setTours] = useState<AtlanticoTourSummary[]>([]);
-  const [loadingCategories, setLoadingCategories] = useState(true);
+  const [loadingCategories, setLoadingCategories] = useState(!hasInitial);
   const [loadingTours, setLoadingTours] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [query, setQuery] = useState("");
 
   useEffect(() => {
+    if (initialLocaleRef.current === String(locale)) {
+      initialLocaleRef.current = null;
+      return;
+    }
+    initialLocaleRef.current = null;
+
     let cancelled = false;
 
     async function loadCategories() {
@@ -249,7 +263,10 @@ function AtlanticoTourCatalogApi({ locale }: AtlanticoTourCatalogProps) {
   );
 }
 
-export function AtlanticoTourCatalog({ locale }: AtlanticoTourCatalogProps) {
+export function AtlanticoTourCatalog({
+  locale,
+  initialClassifications,
+}: AtlanticoTourCatalogProps) {
   return (
     <AtlanticoExcursionsByChannel
       locale={locale}
@@ -259,7 +276,12 @@ export function AtlanticoTourCatalog({ locale }: AtlanticoTourCatalogProps) {
           <AtlanticoIframeBooking locale={locale} />
         </div>
       }
-      api={<AtlanticoTourCatalogApi locale={locale} />}
+      api={
+        <AtlanticoTourCatalogApi
+          locale={locale}
+          initialClassifications={initialClassifications}
+        />
+      }
     />
   );
 }

@@ -8,9 +8,16 @@ import { CatalogBackLink } from "@/components/CatalogBackLink";
 import { CatalogDetailShell } from "@/components/CatalogDetailShell";
 import translations from "@/i18n/tours.json";
 import mainJson from "@/i18n/main.json";
+import type { AtlanticoClassification } from "@/features/atlantico/types";
 import type { MainBundle } from "@/features/tours/types";
 
-export default function ToursPageClient() {
+type ToursPageClientProps = {
+  initialClassifications?: AtlanticoClassification[];
+};
+
+export default function ToursPageClient({
+  initialClassifications,
+}: ToursPageClientProps) {
   const { locale, createLocaleLink } = useTranslation();
   const language = locale;
 
@@ -27,7 +34,10 @@ export default function ToursPageClient() {
         <p className="mb-8 text-center text-sm text-gray-500">{notice}</p>
       ) : null}
       <div id="tour-catalog">
-        <AtlanticoTourCatalog locale={language} />
+        <AtlanticoTourCatalog
+          locale={language}
+          initialClassifications={initialClassifications}
+        />
       </div>
       <PanaferaRecommendationsSection language={language} />
     </CatalogDetailShell>

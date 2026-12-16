@@ -97,7 +97,7 @@ export function HomeHeroSection({
         aria-hidden="true"
         fetchPriority="high"
         loading="eager"
-        decoding="async"
+        decoding="sync"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover"
       />
       <div
