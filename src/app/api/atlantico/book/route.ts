@@ -6,8 +6,14 @@ import {
   isAtlanticoBookingConfigured,
 } from "@/features/atlantico/lib/config";
 import { atlanticoErrorResponse } from "@/features/atlantico/lib/errorResponse";
+import { sendBitrix24Lead } from "@/features/booking/lib/bitrix24Lead";
+import { normalizeUtm } from "@/lib/utm";
 
 export const dynamic = "force-dynamic";
+
+function optionalString(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
 
 export async function POST(request: Request) {
   if (!isAtlanticoBookingConfigured()) {
@@ -28,9 +34,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const parsed = validateBookRequest(
-    body && typeof body === "object" ? (body as Record<string, unknown>) : {}
-  );
+  const record =
+    body && typeof body === "object" ? (body as Record<string, unknown>) : {};
+  const parsed = validateBookRequest(record);
   if (!parsed.ok) {
     return NextResponse.json({ error: parsed.error }, { status: 400 });
   }
@@ -42,6 +48,46 @@ export async function POST(request: Request) {
       ...parsed.value,
       userId,
     });
+
+    const tourName = optionalString(record.tourName) || `Tour #${parsed.value.t_group}`;
+    const optionName = optionalString(record.optionName);
+    const locale = optionalString(record.locale) || parsed.value.language;
+    const pageUrl = optionalString(record.pageUrl);
+    const total =
+      typeof record.total === "number" && Number.isFinite(record.total)
+        ? `EUR ${record.total}`
+        : undefined;
+    const details = [
+      `Экскурсия: ${tourName} (${parsed.value.t_group})`,
+      optionName ? `Вариант: ${optionName}` : "",
+      `Дата: ${parsed.value.tourDate}`,
+      parsed.value.sesTime && parsed.value.sesTime !== "00:00"
+        ? `Время: ${parsed.value.sesTime}`
+        : "Время: уточняется после бронирования",
+      `Гости: взрослые ${parsed.value.adults}, дети ${parsed.value.childs}, младенцы ${parsed.value.infants}`,
+      parsed.value.hotel ? `Отель: ${parsed.value.hotel}` : "",
+      parsed.value.Notes ? `Комментарий: ${parsed.value.Notes}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    try {
+      await sendBitrix24Lead({
+        subject: `Excursion booking - ${tourName}`,
+        email: parsed.value.email,
+        message: `Имя: ${parsed.value.name}\nТелефон: ${parsed.value.phone}\nEmail: ${parsed.value.email}\n${details}`,
+        utm: normalizeUtm(record.utm),
+        locale,
+        customerNote: details,
+        checkIn: parsed.value.tourDate,
+        budget: total,
+        site: process.env.NEXT_PUBLIC_DOMAIN || "tenerifejoy.com",
+        pageUrl,
+      });
+    } catch (crmError) {
+      console.error("Bitrix24 excursion lead failed:", crmError);
+    }
+
     return NextResponse.json(result);
   } catch (error) {
     return atlanticoErrorResponse(error);

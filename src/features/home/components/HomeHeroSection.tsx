@@ -23,9 +23,11 @@ import type { LanguageCode } from "@/features/home/types";
 import translationsJson from "@/i18n/main.json";
 import { pickLocaleBundle } from "@/lib/locale";
 import type { HeroCopy } from "@/features/home/types";
-import { HOME_HERO_IMAGE } from "@/features/home/lib/heroImage";
-
-const HERO_BG = HOME_HERO_IMAGE;
+import {
+  HOME_HERO_IMAGE,
+  HOME_HERO_IMAGE_SIZES,
+  HOME_HERO_IMAGE_SRCSET,
+} from "@/features/home/lib/heroImage";
 
 const compactControlClass =
   "w-full min-w-0 border-0 bg-transparent p-0 text-base font-semibold leading-snug text-gray-900 shadow-none outline-none focus:ring-0 placeholder:font-normal placeholder:text-gray-400";
@@ -87,12 +89,24 @@ export function HomeHeroSection({
   return (
     <section
       id="home"
-      className={heroSectionClass}
-      style={{
-        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('${HERO_BG}')`,
-      }}
+      className={`relative overflow-hidden ${heroSectionClass}`}
     >
-      <div className={heroInnerClass}>
+      <img
+        src={HOME_HERO_IMAGE}
+        srcSet={HOME_HERO_IMAGE_SRCSET}
+        sizes={HOME_HERO_IMAGE_SIZES}
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        loading="eager"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-black/40"
+        aria-hidden="true"
+      />
+      <div className={`relative z-10 ${heroInnerClass}`}>
         <div
           className={`mx-auto w-full max-w-5xl xl:max-w-6xl ${heroBlockStackClass}`}
         >

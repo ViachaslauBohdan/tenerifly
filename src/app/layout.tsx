@@ -126,6 +126,7 @@ export default async function RootLayout({
                 }}
             />
             <ColorSchemeScript defaultColorScheme="light"/>
+            <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous"/>
         </head>
         <body suppressHydrationWarning>
         <script

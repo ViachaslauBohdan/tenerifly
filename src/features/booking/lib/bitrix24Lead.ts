@@ -152,6 +152,7 @@ export function bitrixBookingComment(input: {
   checkIn?: string;
   checkOut?: string;
   note?: string;
+  pageUrl?: string;
 }): string {
   const leadId = input.leadId == null ? "" : String(input.leadId).trim();
   const lines = [
@@ -169,6 +170,8 @@ export function bitrixBookingComment(input: {
   if (dates) lines.push(`Даты: ${dates}`);
   const note = bitrixCustomerNote(input.note);
   if (note) lines.push(`Дополнительная информация: ${note}`);
+  const pageUrl = bitrixCustomerNote(input.pageUrl);
+  if (pageUrl) lines.push(`Страница заявки: ${pageUrl}`);
   return lines.join("\n");
 }
 
@@ -203,6 +206,7 @@ export function bitrix24LeadFields(input: Bitrix24LeadInput, leadId?: number | s
       checkIn: input.checkIn,
       checkOut: input.checkOut,
       note: customerNote,
+      pageUrl: input.pageUrl,
     }),
     SOURCE_ID: BITRIX_SOURCE_ID,
     SOURCE_DESCRIPTION: bookingSiteHost(input.site),

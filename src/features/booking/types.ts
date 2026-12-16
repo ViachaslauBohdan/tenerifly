@@ -43,6 +43,8 @@ export type Bitrix24LeadInput = {
   district?: string;
   /** Site host shown next to the source, for example tenerifejoy.com. */
   site?: string;
+  /** Full page URL where the request was submitted. */
+  pageUrl?: string;
 };
 
 export type BookingApplicantProfile = {

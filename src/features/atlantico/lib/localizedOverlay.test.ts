@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  localizeAtlanticoClassification,
   localizeAtlanticoEvent,
   localizeAtlanticoTour,
 } from "./localizedOverlay";
@@ -40,5 +41,28 @@ describe("localizeAtlanticoEvent", () => {
     const event = { id: "2558", code: "509", name: " Departures from South zone " };
     expect(localizeAtlanticoEvent(event, "pl").name).toBe("Wyjazdy z południa wyspy");
     expect(localizeAtlanticoEvent(event, "en")).toBe(event);
+  });
+
+  it("translates event name and pick-up description by event id for tour 340", () => {
+    const event = { id: "1920", code: "1920", name: "from the South", desc: "Pick-up in the South Zone" };
+    const ua = localizeAtlanticoEvent(event, "ua");
+    const pl = localizeAtlanticoEvent(event, "pl");
+    expect(ua.name).toContain("півдня");
+    expect(ua.desc).toContain("Збір у південній зоні");
+    expect(pl.name).toContain("południa");
+    expect(pl.desc).toContain("Odbiór w południowej części");
+  });
+});
+
+describe("localizeAtlanticoClassification", () => {
+  it("translates Atlantico categories for Ukrainian and Polish catalogs", () => {
+    const coach = { id: "1312481776", code: "20", name: "Coach Tours", desc: "EN desc" };
+    const parks = { id: "1265045344", code: "22", name: "Theme parks", desc: "EN desc" };
+
+    expect(localizeAtlanticoClassification(coach, "ua").name).toBe("Автобусні екскурсії");
+    expect(localizeAtlanticoClassification(parks, "ua").name).toBe("Тематичні парки");
+    expect(localizeAtlanticoClassification(coach, "pl").name).toBe("Wycieczki autokarowe");
+    expect(localizeAtlanticoClassification(parks, "pl").name).toBe("Parki rozrywki");
+    expect(localizeAtlanticoClassification(coach, "en")).toBe(coach);
   });
 });

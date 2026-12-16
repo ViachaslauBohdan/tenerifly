@@ -15,6 +15,7 @@ import type {
   AtlanticoTourSummary,
 } from "@/features/atlantico/types";
 import {
+  localizeAtlanticoClassification,
   localizeAtlanticoEvent,
   localizeAtlanticoTour,
 } from "./localizedOverlay";
@@ -150,7 +151,9 @@ export async function listAtlanticoClassifications(
   const data = await atlanticoFetch(path, {
     revalidateSeconds: 3600,
   });
-  return asArray<AtlanticoClassification>(data);
+  return asArray<AtlanticoClassification>(data).map((classification) =>
+    localizeAtlanticoClassification(classification, locale)
+  );
 }
 
 async function fetchAtlanticoToursForClassification(

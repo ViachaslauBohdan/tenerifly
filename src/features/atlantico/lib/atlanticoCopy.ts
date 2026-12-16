@@ -50,7 +50,7 @@ const COPY: Record<string, AtlanticoUiCopy> = {
     nameError: "Bitte Ihren Namen eingeben.",
     partnerPowered: "Buchung über Atlántico Excursiones",
     notConfigured: "Die Atlántico-API ist noch nicht konfiguriert.",
-    noSession: "Kein Zeitslot — Standard 00:00",
+    noSession: "Die genaue Abfahrts- und Abholzeit bestätigen wir nach der Buchung.",
     iframeTitle: "Atlántico Excursiones Katalog",
     iframeHint:
       "Buchen Sie über den offiziellen Atlántico-Katalog (Affiliate 3726).",
@@ -104,7 +104,7 @@ const COPY: Record<string, AtlanticoUiCopy> = {
     nameError: "Please enter your name.",
     partnerPowered: "Booked with Atlántico Excursiones",
     notConfigured: "The Atlántico API is not configured yet.",
-    noSession: "No time slot — default 00:00",
+    noSession: "Exact departure and pick-up time will be confirmed after booking.",
     iframeTitle: "Atlántico Excursiones catalog",
     iframeHint:
       "Book through the official Atlántico white-label catalog (affiliate 3726).",
@@ -158,7 +158,7 @@ const COPY: Record<string, AtlanticoUiCopy> = {
     nameError: "Introduce tu nombre.",
     partnerPowered: "Reserva con Atlántico Excursiones",
     notConfigured: "La API de Atlántico aún no está configurada.",
-    noSession: "Sin horario — se usa 00:00",
+    noSession: "Confirmaremos la hora exacta de salida y recogida tras la reserva.",
     iframeTitle: "Catálogo Atlántico Excursiones",
     iframeHint:
       "Reserve a través del catálogo white-label oficial de Atlántico (afiliado 3726).",
@@ -212,7 +212,7 @@ const COPY: Record<string, AtlanticoUiCopy> = {
     nameError: "Veuillez saisir votre nom.",
     partnerPowered: "Réservation via Atlántico Excursiones",
     notConfigured: "L'API Atlántico n'est pas encore configurée.",
-    noSession: "Pas de créneau — 00:00 par défaut",
+    noSession: "L'heure exacte de départ et de prise en charge sera confirmée après la réservation.",
     iframeTitle: "Catalogue Atlántico Excursiones",
     iframeHint:
       "Réservez via le catalogue white-label officiel Atlántico (affilié 3726).",
@@ -266,7 +266,7 @@ const COPY: Record<string, AtlanticoUiCopy> = {
     nameError: "Podaj imię i nazwisko.",
     partnerPowered: "Rezerwacja przez Atlántico Excursiones",
     notConfigured: "API Atlántico nie jest jeszcze skonfigurowane.",
-    noSession: "Brak godziny — domyślnie 00:00",
+    noSession: "Dokładną godzinę wyjazdu i odbioru potwierdzimy po rezerwacji.",
     iframeTitle: "Katalog Atlántico Excursiones",
     iframeHint:
       "Zarezerwuj przez oficjalny katalog white-label Atlántico (afiliant 3726).",
@@ -320,7 +320,7 @@ const COPY: Record<string, AtlanticoUiCopy> = {
     nameError: "Введите имя.",
     partnerPowered: "Бронирование через Atlántico Excursiones",
     notConfigured: "API Atlántico ещё не настроено.",
-    noSession: "Нет слота — по умолчанию 00:00",
+    noSession: "Точное время отправления и сбора подтвердим после бронирования.",
     iframeTitle: "Каталог Atlántico Excursiones",
     iframeHint:
       "Бронируйте через официальный white-label каталог Atlántico (affiliate 3726).",
@@ -374,7 +374,7 @@ const COPY: Record<string, AtlanticoUiCopy> = {
     nameError: "Введіть ім’я.",
     partnerPowered: "Бронювання через Atlántico Excursiones",
     notConfigured: "API Atlántico ще не налаштовано.",
-    noSession: "Немає слота — за замовчуванням 00:00",
+    noSession: "Точний час відправлення та збору підтвердимо після бронювання.",
     iframeTitle: "Каталог Atlántico Excursiones",
     iframeHint:
       "Бронюйте через офіційний white-label каталог Atlántico (affiliate 3726).",

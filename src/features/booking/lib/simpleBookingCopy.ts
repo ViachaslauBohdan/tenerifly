@@ -51,6 +51,7 @@ export const contactTranslations = {
     secureBooking: "Безопасное бронирование",
     next: "Далее",
     back: "Назад",
+    sendError: "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в WhatsApp.",
   },
 
   pl: {
@@ -77,6 +78,7 @@ export const contactTranslations = {
     secureBooking: "Bezpieczna rezerwacja",
     next: "Dalej",
     back: "Wstecz",
+    sendError: "Nie udało się wysłać zapytania. Spróbuj ponownie lub napisz do nas na WhatsApp.",
   },
 
   fr: {
@@ -104,6 +106,7 @@ export const contactTranslations = {
     secureBooking: "Réservation Sécurisée",
     next: "Suivant",
     back: "Retour",
+    sendError: "Impossible d'envoyer votre demande. Veuillez réessayer ou nous contacter sur WhatsApp.",
   },
 
   ua: {
@@ -130,6 +133,7 @@ export const contactTranslations = {
     secureBooking: "Безпечне бронювання",
     next: "Далі",
     back: "Назад",
+    sendError: "Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у WhatsApp.",
   },
 
   de: {
@@ -157,6 +161,7 @@ export const contactTranslations = {
     secureBooking: "Sichere Buchung",
     next: "Weiter",
     back: "Zurück",
+    sendError: "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns auf WhatsApp.",
   },
 
   es: {
@@ -183,6 +188,7 @@ export const contactTranslations = {
     secureBooking: "Reserva Segura",
     next: "Siguiente",
     back: "Atrás",
+    sendError: "No se pudo enviar su solicitud. Inténtelo de nuevo o contáctenos por WhatsApp.",
   },
 };
 
@@ -282,6 +288,7 @@ export const bookingTranslations = {
     secureBooking: "Безопасное бронирование",
     next: "Далее",
     back: "Назад",
+    sendError: "Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в WhatsApp.",
   },
 
   pl: {
@@ -308,6 +315,7 @@ export const bookingTranslations = {
     secureBooking: "Bezpieczna rezerwacja",
     next: "Dalej",
     back: "Wstecz",
+    sendError: "Nie udało się wysłać zapytania. Spróbuj ponownie lub napisz do nas na WhatsApp.",
   },
 
   fr: {
@@ -335,6 +343,7 @@ export const bookingTranslations = {
     secureBooking: "Réservation Sécurisée",
     next: "Suivant",
     back: "Retour",
+    sendError: "Impossible d'envoyer votre demande. Veuillez réessayer ou nous contacter sur WhatsApp.",
   },
 
   ua: {
@@ -361,6 +370,7 @@ export const bookingTranslations = {
     secureBooking: "Безпечне бронювання",
     next: "Далі",
     back: "Назад",
+    sendError: "Не вдалося надіслати заявку. Спробуйте ще раз або напишіть нам у WhatsApp.",
   },
 
   de: {
@@ -388,6 +398,7 @@ export const bookingTranslations = {
     secureBooking: "Sichere Buchung",
     next: "Weiter",
     back: "Zurück",
+    sendError: "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns auf WhatsApp.",
   },
 
   es: {
@@ -414,6 +425,7 @@ export const bookingTranslations = {
     secureBooking: "Reserva Segura",
     next: "Siguiente",
     back: "Atrás",
+    sendError: "No se pudo enviar su solicitud. Inténtelo de nuevo o contáctenos por WhatsApp.",
   },
 };
 

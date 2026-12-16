@@ -28,7 +28,9 @@ export function useTranslation() {
       segments.splice(1, 0, newLocale);
     }
 
-    const newPath = segments.join("/");
+    const search = typeof window !== "undefined" ? window.location.search : "";
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
+    const newPath = `${segments.join("/")}${search}${hash}`;
     router.push(newPath);
   };
 

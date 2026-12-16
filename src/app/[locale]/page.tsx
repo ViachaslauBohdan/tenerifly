@@ -3,7 +3,11 @@ import { getHomePageData } from "@/features/home/api";
 import { Metadata } from "next";
 import { Suspense } from "react";
 import { preload } from "react-dom";
-import { HOME_HERO_IMAGE } from "@/features/home/lib/heroImage";
+import {
+  HOME_HERO_IMAGE,
+  HOME_HERO_IMAGE_SIZES,
+  HOME_HERO_IMAGE_SRCSET,
+} from "@/features/home/lib/heroImage";
 import { HomePageFallback } from "@/features/home/components/HomePageFallback";
 import { LocalePageClient } from "@/features/home/components/LocalePageClient";
 import { LOCALES } from "@/lib/locale";
@@ -75,7 +79,12 @@ export default async function LocaleRootPage({
   // Получаем данные на сервере для SSG с трансформацией
   const homeData = await getHomePageData(localeCode);
   // Hero background is the LCP element: start it early, only on the home page.
-  preload(HOME_HERO_IMAGE, { as: "image", fetchPriority: "high" });
+  preload(HOME_HERO_IMAGE, {
+    as: "image",
+    fetchPriority: "high",
+    imageSrcSet: HOME_HERO_IMAGE_SRCSET,
+    imageSizes: HOME_HERO_IMAGE_SIZES,
+  });
 
   return (
     <Suspense fallback={<HomePageFallback />}>

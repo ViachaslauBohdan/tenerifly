@@ -26,10 +26,18 @@ describe("useTranslation locale from URL", () => {
     );
   });
 
-  it("rewrites the locale segment when switching language", () => {
+  it("rewrites the locale segment when switching language and preserves query params and hash", () => {
     push.mockClear();
+    window.history.replaceState(
+      {},
+      "",
+      "/pl/tours?category=1312481776&utm_source=meta&utm_campaign=teide#excursions"
+    );
     const { result } = renderHook(() => useTranslation());
-    result.current.switchLocale("es");
-    expect(push).toHaveBeenCalledWith("/es");
+    result.current.switchLocale("ua");
+    expect(push).toHaveBeenCalledWith(
+      "/ua?category=1312481776&utm_source=meta&utm_campaign=teide#excursions"
+    );
+    window.history.replaceState({}, "", "/");
   });
 });

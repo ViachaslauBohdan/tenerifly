@@ -1,4 +1,74 @@
 {
+  "classifications": {
+    "1312481776": {
+      "name": "Wycieczki autokarowe",
+      "desc": "Wycieczki po Teneryfie i La Gomerze klimatyzowanymi autokarami z opieką profesjonalnych przewodników."
+    },
+    "1265045344": {
+      "name": "Parki rozrywki",
+      "desc": "Bilety i transport do parków tematycznych Teneryfy dla dorosłych i dzieci."
+    },
+    "1445940121": {
+      "name": "Bilety wstępu",
+      "desc": "Kup bilety wcześniej bez kolejek do parków tematycznych i na pokazy na Teneryfie."
+    },
+    "1265045414": {
+      "name": "Pokazy i wieczory",
+      "desc": "Wieczorne atrakcje dla każdego: turnieje rycerskie, musicale, kolacje z pokazem, flamenco i więcej."
+    },
+    "1265045392": {
+      "name": "Rejsy statkiem",
+      "desc": "Rejsy wzdłuż klifów i plaż z obserwacją wielorybów i delfinów w ich naturalnym środowisku."
+    },
+    "1312487407": {
+      "name": "Przygoda i natura",
+      "desc": "Aktywny wypoczynek: quady, gokarty, trekking, paralotnie, jeep safari i wiele więcej."
+    },
+    "1265046317": {
+      "name": "Sporty wodne",
+      "desc": "Atrakcje wodne na plażach Teneryfy: skutery wodne, kajaki, parasailing i inne."
+    },
+    "1426163087": {
+      "name": "Kolejka linowa i obserwatorium",
+      "desc": "Odkryj najwyższy szczyt Hiszpanii kolejką linową na Teide i odwiedź obserwatorium słoneczne Izaña."
+    },
+    "1265045434": {
+      "name": "Nurkowanie i wędkarstwo",
+      "desc": "Wędkarstwo morskie i nurkowanie w Oceanie Atlantyckim pod opieką doświadczonych instruktorów."
+    },
+    "1750147182": {
+      "name": "Atrakcje VIP",
+      "desc": "Kameralne wycieczki w małych grupach z indywidualną opieką i najwyższym komfortem."
+    },
+    "1717760499": {
+      "name": "Gastronomia",
+      "desc": "Poznaj smaki Teneryfy podczas wycieczek do winnic, serowarni i lokalnych gospodarstw."
+    },
+    "1780307100": {
+      "name": "Wypożyczalnia artykułów dla dzieci",
+      "desc": "Wynajem łóżeczek, wózków, fotelików samochodowych i akcesoriów dziecięcych z dostawą i odbiorem."
+    },
+    "1457430923": {
+      "name": "Wynajem aut i motocykli",
+      "desc": "Zwiedzaj Teneryfę nowoczesnymi samochodami i motocyklami z dostawą do hotelu lub na lotnisko."
+    },
+    "1779974235": {
+      "name": "Wycieczki tuk-tukiem",
+      "desc": "Stylowe przejażdżki miejskie elektrycznym tuk-tukiem: szybko, ekologicznie i niezapomnianie."
+    },
+    "1403121758": {
+      "name": "Wycieczki i wynajem rowerów",
+      "desc": "Wypożyczalnia rowerów, hulajnóg elektrycznych i skuterów oraz trasy rowerowe po Teneryfie."
+    },
+    "1394099409": {
+      "name": "Transfery lotniskowe",
+      "desc": "Indywidualne i grupowe transfery z lotniska lub hotelu, opcjonalnie z przewodnikiem."
+    },
+    "1529399015": {
+      "name": "Usługi dla osób z niepełnosprawnością",
+      "desc": "Wycieczki dostosowanymi autobusami, wynajem wózków, skuterów i sprzętu wspomagającego."
+    }
+  },
   "tours": {
     "11": { "name": "Wycieczka po wyspie + Masca" },
     "12": { "name": "Teide i Masca (wielka wycieczka)" },
@@ -57,7 +127,11 @@
     "326": { "name": "La Gomera" },
     "328": { "name": "Park smoczego drzewa" },
     "330": { "name": "Park morski w Santa Cruz" },
-    "340": { "name": "Teide (pół dnia)" },
+    "340": {
+      "name": "Teide (pół dnia)",
+      "desc": "Podczas tej półdniowej wycieczki odwiedzisz największy i najstarszy park narodowy Wysp Kanaryjskich, a po powrocie do hotelu zostanie Ci jeszcze czas na odpoczynek przez resztę dnia. Trasa prowadzi od wybrzeża ku najwyższemu punktowi Teneryfy przez kanaryjskie lasy sosnowe i tradycyjne górskie wioski, takie jak Vilaflor.\n\nNastępnie zagłębimy się w wulkaniczne krajobrazy i pola zastygłej lawy. Zatrzymamy się w punktach widokowych, aby podziwiać jedną z największych kalder świata — Las Cañadas del Teide — oraz odwiedzimy słynne formacje skalne Los Roques de García u stóp najwyższego szczytu Hiszpanii, wulkanu Teide (3 718 m n.p.m.). Uwaga: wycieczka nie obejmuje wjazdu kolejką linową na Teide ani wizyty na jej stacji. W drodze powrotnej nadal będziesz podziwiać niezwykłe krajobrazy parku narodowego.",
+      "faq": "W cenie: transport klimatyzowanym autokarem, opieka i komentarz przewodnika.\n\nNie wliczone w cenę: wyżywienie, bilet na kolejkę linową na Teide.\n\nCzas trwania: około 4–5 godzin.\n\nWażne informacje: wycieczka rozpoczyna się po zebraniu wszystkich uczestników. Odbiór odbywa się w punkcie najbliższym Twojego hotelu; możliwa jest przesiadka między autokarami. Program nie przewiduje przerwy obiadowej, dlatego warto zabrać przekąskę i wodę. Wycieczka nie obejmuje wjazdu kolejką linową na Teide. Trasa i godziny mogą ulec zmianie z powodu warunków pogodowych lub przyczyn niezależnych od organizatora.\n\nDostępność: atrakcja jest dostępna dla osób o ograniczonej mobilności, o ile mogą samodzielnie wsiąść do autokaru. Na części przystanków teren może być nierówny lub pochyły. Składany wózek inwalidzki można umieścić w luku bagażowym autokaru."
+    },
     "347": { "name": "Pokaz flamenco Olé" },
     "359": { "name": "Dom Wina (Casa del Vino)" },
     "362": { "name": "Impreza przy basenie Utopía" },
@@ -117,8 +191,25 @@
     "585": { "name": "Młyn gofio w El Hoyo" },
     "586": { "name": "Dom Balkonów (Casa de los Balcones)" }
   },
+  "events": {
+    "1920": {
+      "name": "Wyjazd z południa (do Los Gigantes)",
+      "desc": "Odbiór w południowej części Teneryfy aż do Los Gigantes.\nAby wybrać miejsce odbioru, wskaż datę i dokończ rezerwację."
+    },
+    "1921": {
+      "name": "Wyjazd z Los Cristianos, Costa Adeje i El Médano",
+      "desc": "Odbiór w południowej części Teneryfy aż do El Médano.\nAby wybrać miejsce odbioru, wskaż datę i dokończ rezerwację."
+    },
+    "1922": {
+      "name": "Wyjazd z Puerto de la Cruz",
+      "desc": "Odbiór w Puerto de la Cruz.\nAby wybrać miejsce odbioru, wskaż datę i dokończ rezerwację."
+    }
+  },
   "eventNames": {
     "Departures from South zone": "Wyjazdy z południa wyspy",
-    "Departures from North zone": "Wyjazdy z północy wyspy"
+    "Departures from North zone": "Wyjazdy z północy wyspy",
+    "from the South": "Wyjazd z południa",
+    "from Puerto de la Cruz": "Wyjazd z Puerto de la Cruz",
+    "from (Los Cristianos + Costa Adeje + El Médano)": "Wyjazd z Los Cristianos, Costa Adeje i El Médano"
   }
 }

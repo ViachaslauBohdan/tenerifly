@@ -177,4 +177,29 @@ describe("AtlanticoBookingPanel", () => {
     expect(await screen.findByText(/Total:\s*€19/i)).toBeInTheDocument();
     expect(screen.queryByText(/Total:\s*€0\b/i)).not.toBeInTheDocument();
   });
+
+  it("shows scheduled weekday departure time and friendly confirmation copy instead of 00:00", async () => {
+    render(
+      <AtlanticoBookingPanel
+        tourCode="340"
+        tourName="Teide Half Day"
+        events={[
+          {
+            id: "1920",
+            code: "1920",
+            name: "from the South",
+            pProd: "0",
+            times: ["-", "08:00", "-", "-", "08:00", "08:00", "-"],
+          },
+        ]}
+        locale="ru"
+      />
+    );
+
+    expect(
+      await screen.findByText(/Точное время отправления и сбора подтвердим после бронирования/i)
+    ).toBeInTheDocument();
+    expect(await screen.findByText("08:00")).toBeInTheDocument();
+    expect(screen.queryByText(/00:00/)).not.toBeInTheDocument();
+  });
 });

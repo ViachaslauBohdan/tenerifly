@@ -16,8 +16,19 @@ describe("authorTours", () => {
     );
   });
 
-  it("falls back to English outside ru and uk", () => {
-    expect(getAuthorTourBundle("pl").ui.sectionTitle).toBe("Author tours");
+  it("provides localized author tours for all 7 supported locales and falls back to English for unknown locales", () => {
+    expect(getAuthorTourBundle("pl").ui.sectionTitle).toBe("Wycieczki autorskie");
+    expect(getAuthorTourBundle("de").ui.sectionTitle).toBe("Autorenreisen");
+    expect(getAuthorTourBundle("es").ui.sectionTitle).toBe("Tours de autor");
+    expect(getAuthorTourBundle("fr").ui.sectionTitle).toBe("Circuits d'auteur");
+    expect(getAuthorTourBundle("it").ui.sectionTitle).toBe("Author tours");
+
+    for (const locale of ["pl", "de", "es", "fr"] as const) {
+      const bundle = getAuthorTourBundle(locale);
+      expect(bundle.tours).toHaveLength(2);
+      expect(bundle.tours[0].title).not.toBe(getAuthorTourBundle("en").tours[0].title);
+      expect(bundle.tours[1].title).not.toBe(getAuthorTourBundle("en").tours[1].title);
+    }
   });
 
   it("keeps Ukrainian tour copy in Ukrainian", () => {

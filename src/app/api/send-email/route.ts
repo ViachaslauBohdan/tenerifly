@@ -53,6 +53,7 @@ export async function POST(req: Request) {
         budget,
         district,
         site,
+        pageUrl,
     } = await req.json()
     const emailOfContact = contactEmail ?? "Not set"
     const defaultRecipient = (
@@ -98,8 +99,10 @@ export async function POST(req: Request) {
             html: htmlBody,
         })
 
+        let leadId: number | undefined
+        let bitrixError: string | null = null
         try {
-            await sendBitrix24Lead({
+            leadId = await sendBitrix24Lead({
                 email,
                 subject,
                 message,
@@ -112,9 +115,12 @@ export async function POST(req: Request) {
                 budget,
                 district,
                 site,
+                pageUrl,
             })
         } catch (error) {
             console.error('Bitrix24 notification failed:', error)
+            bitrixError =
+                error instanceof Error ? error.message : 'Bitrix24 request failed'
         }
 
         // TELEGRAM SEND
@@ -133,8 +139,18 @@ ${emailOfContact}
 ${message}
         `)
 
+        if (bitrixError) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    error: bitrixError,
+                },
+                { status: 502 }
+            )
+        }
+
         if (result.data && !result.error) {
-            return NextResponse.json({ success: true })
+            return NextResponse.json({ success: true, leadId })
         }
 
         return NextResponse.json(

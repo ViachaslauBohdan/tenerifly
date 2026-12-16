@@ -10,6 +10,7 @@ import { estimateBookingTotal } from "@/features/atlantico/lib/prices";
 import { submitPaymentForm } from "@/features/atlantico/lib/paymentForm";
 import { isValidEmail } from "@/features/atlantico/lib/parse";
 import { gtagReportConversion } from "@/lib/gtag";
+import { captureUtm } from "@/lib/utm";
 import { formatTileAmount } from "@/components/TilePriceBadge";
 import type { AtlanticoEventDetails, AtlanticoPaymentForm } from "@/features/atlantico/types";
 import type { Locale } from "@/types/locale";
@@ -25,6 +26,7 @@ type AtlanticoBookingPanelProps = {
 
 export function AtlanticoBookingPanel({
   tourCode,
+  tourName,
   events,
   locale,
 }: AtlanticoBookingPanelProps) {
@@ -100,6 +102,18 @@ export function AtlanticoBookingPanel({
           phone,
           hotel: hotel.trim() || undefined,
           Notes: notes.trim() || undefined,
+          tourName,
+          optionName: selectedEvent?.name || undefined,
+          locale,
+          pageUrl: typeof window !== "undefined" ? window.location.href : undefined,
+          utm:
+            typeof window !== "undefined"
+              ? captureUtm(window.location.search ?? "", [
+                  window.sessionStorage,
+                  window.localStorage,
+                ])
+              : undefined,
+          total: total ?? undefined,
         }),
       });
       const data = (await res.json()) as {
@@ -208,7 +222,14 @@ export function AtlanticoBookingPanel({
           </select>
         </label>
       ) : tourDate ? (
-        <p className="text-xs text-gray-500">{copy.noSession}</p>
+        <div className="space-y-1 text-sm">
+          {sesTime && sesTime !== "00:00" ? (
+            <p className="font-medium text-gray-700">
+              {copy.session}: <span className="text-blue-700">{sesTime}</span>
+            </p>
+          ) : null}
+          <p className="text-xs text-gray-500">{copy.noSession}</p>
+        </div>
       ) : null}
 
       <div className="space-y-2">

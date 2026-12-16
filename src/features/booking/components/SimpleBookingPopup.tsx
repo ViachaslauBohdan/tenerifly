@@ -96,7 +96,7 @@ export function SimpleBookingPopup({
   const selectCountryFirst =
     SELECT_COUNTRY_FIRST[currentLocale] ?? SELECT_COUNTRY_FIRST.en!;
   const handleSend = async () => {
-    if (!isFormValid) return;
+    if (!isFormValid || isSending) return;
 
     setIsSending(true);
     setSendError(null);
@@ -143,12 +143,13 @@ ${comments ? `Дополнительная информация: ${comments}` : 
           budget: item.price,
           district: item.district,
           site: process.env.NEXT_PUBLIC_DOMAIN || "tenerifejoy.com",
+          pageUrl: window.location.href,
         }),
       });
 
       const data = await res.json();
 
-      if (data.success) {
+      if (res.ok && data.success) {
         setShowSuccess(true);
         saveBookingApplicantProfile({
           fullName: fullName.trim(),
@@ -175,11 +176,17 @@ ${comments ? `Дополнительная информация: ${comments}` : 
           typeof data.error === "string"
             ? data.error
             : data.error?.message ?? data.error?.error;
-        setSendError(errMsg || bookingTranslations.en.sendError);
+        const fallbackError =
+          bookingTranslations[currentLocale]?.sendError ??
+          bookingTranslations.en.sendError;
+        setSendError(errMsg || fallbackError);
       }
     } catch (error) {
       console.error("Error sending email:", error);
-      setSendError(bookingTranslations.en.sendError);
+      setSendError(
+        bookingTranslations[currentLocale]?.sendError ??
+          bookingTranslations.en.sendError
+      );
     } finally {
       setIsSending(false);
     }

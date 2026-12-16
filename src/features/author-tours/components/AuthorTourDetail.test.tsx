@@ -25,7 +25,11 @@ vi.mock("@/hooks/useTranslation", () => ({
   useTranslation: () => ({
     locale: "ua",
     switchLocale: vi.fn(),
-    createLocaleLink: (path: string) => `/ua${path.startsWith("/") ? path : `/${path}`}`,
+    createLocaleLink: (path: string) => {
+      const clean = path.startsWith("/") ? path.slice(1) : path;
+      if (!clean || clean.startsWith("#")) return `/ua${clean}`;
+      return `/ua/${clean}`;
+    },
     t: {
       selectLanguage: "Мова",
       hero: {
@@ -69,6 +73,6 @@ describe("AuthorTourDetail", () => {
     expect(screen.queryByText(/8 дней/)).not.toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "До авторських турів" })
-    ).toHaveAttribute("href", "/ua/#author-tours");
+    ).toHaveAttribute("href", "/ua#author-tours");
   });
 });

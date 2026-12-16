@@ -75,7 +75,7 @@ export function organizationAndWebsiteJsonLd(): Record<string, unknown> {
         alternateName: ["Tenerife Joy", "tenerifejoy.com"],
         description:
           "Tenerife travel: rent apartments and holiday homes, hire cars, and book tours in the Canary Islands. Plan your trip to Tenerife—flights, stays, and local experiences.",
-        inLanguage: ["en", "pl", "fr", "ru", "ua", "de", "es"],
+        inLanguage: ["en", "pl", "fr", "ru", "uk", "de", "es"],
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
     ],
