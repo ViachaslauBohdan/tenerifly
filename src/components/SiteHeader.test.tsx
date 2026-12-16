@@ -181,4 +181,40 @@ describe("SiteHeader navigation", () => {
     await user.selectOptions(selects[0], "es");
     expect(onLanguageChange).toHaveBeenCalledWith("es");
   });
+
+  it("renders mobile menu backdrop outside the header and closes via toggle or backdrop", async () => {
+    const user = userEvent.setup();
+
+    const { container } = render(<SiteHeader {...headerProps} variant="home" />);
+    const header = container.querySelector("header");
+    expect(header).not.toBeNull();
+
+    const toggleButton = container.querySelector(
+      'button[aria-controls="site-header-mobile-menu"]'
+    );
+    expect(toggleButton).not.toBeNull();
+
+    await user.click(toggleButton!);
+
+    const mobileMenu = document.getElementById("site-header-mobile-menu");
+    expect(mobileMenu).not.toBeNull();
+
+    const backdrop = container.querySelector(
+      'button[aria-label="Close menu"]:not([aria-controls="site-header-mobile-menu"])'
+    );
+    expect(backdrop).not.toBeNull();
+    expect(header!.contains(backdrop)).toBe(false);
+
+    await user.click(toggleButton!);
+    expect(document.getElementById("site-header-mobile-menu")).toBeNull();
+
+    await user.click(toggleButton!);
+    expect(document.getElementById("site-header-mobile-menu")).not.toBeNull();
+
+    const backdropAgain = container.querySelector(
+      'button[aria-label="Close menu"]:not([aria-controls="site-header-mobile-menu"])'
+    );
+    await user.click(backdropAgain!);
+    expect(document.getElementById("site-header-mobile-menu")).toBeNull();
+  });
 });
